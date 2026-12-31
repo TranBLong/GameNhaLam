@@ -1,0 +1,27 @@
+# Render Blueprint: đặt file này ở GỐC repo GitHub, rồi New > Blueprint trên Render.
+# Giả định cấu trúc repo: ./ (Vite + Phaser, có package.json), ./server (backend này).
+services:
+  - type: web
+    name: game-nha-lam
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build && cd server && npm ci
+    startCommand: cd server && npm run migrate && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: STATIC_DIR
+        value: ../dist
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: game-nha-lam-db
+          property: connectionString
+
+databases:
+  - name: game-nha-lam-db
+    plan: free
+    databaseName: gamenhalam
+    user: gamenhalam

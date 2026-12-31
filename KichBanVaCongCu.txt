@@ -1,0 +1,174 @@
+🎮 Tổng Quan Dự Án: "Game Nhà Làm"
+Thể loại: Game 2D góc nhìn từ trên xuống (Top-down), Đồ họa Pixel, Kinh dị sinh tồn theo cốt truyện.
+Định hướng: Phát triển bằng JavaScript/TypeScript (Web-based) với Phaser.js, đóng gói lên điện thoại bằng Capacitor khi cần. (Flutter/Flame chỉ là phương án dự phòng, vì phải viết lại toàn bộ.)
+Nguồn chuẩn: các file Twine (CacChuong2.html, HuongDan2.html) là bản chính thức. File này chỉ tổng hợp lại, nếu có mâu thuẫn thì theo file Twine.
+
+🛠️ 1. Hệ Thống Công Nghệ & Công Cụ (Tech Stack)
+1.1. Lập trình
+- Ngôn ngữ: JavaScript (khuyến nghị dùng TypeScript).
+- Game Engine: Phaser 3 (cố định phaser@3.90.0). Build bằng Vite.
+- Đóng gói mobile: Capacitor (Android/iOS). Phương án dự phòng: Flame (Flutter/Dart).
+- IDE: Visual Studio Code. Quản lý mã nguồn: GitHub.
+1.2. Đồ họa & thiết kế màn chơi
+- Pixel Art: Pixelorama / Libresprite.
+- Bản đồ: Tiled Map Editor.
+- Dự phòng / đã bỏ: LDtk, Krita, GIMP.
+1.3. Âm thanh
+- Tìm assets: Itch.io, OpenGameArt.org, Freesound.org.
+- Xử lý: Audacity.
+1.4. Cốt truyện & quản trị dự án
+- Kịch bản & nhánh thoại: Twine (Harlowe 3.3.9).
+- Tài liệu thiết kế (GDD) & tiến độ: Notion.
+
+📖 2. CỐT TRUYỆN CỐT LÕI (LORE & STORY)
+2.1. Thảm họa "Dark Word" - Lời Thì Thầm
+Dark Word bùng nổ không bằng bom đạn hay virus, mà bằng một dải tần số phát ra "Lời Thì Thầm". Lời Thì Thầm len vào tâm trí như suy nghĩ ngẫu nhiên, lớn dần, thao túng, xóa bỏ nhân tính, ép sóng não đồng hóa với thứ nguyên Dark Word.
+Dark Word chỉ là một tiếng thì thầm nhằm đồng hóa bộ não, nó KHÔNG xâm nhập vào thiết bị điện tử. Điện thoại, xe, loa, đài vẫn hoạt động bình thường.
+
+2.2. Nhân vật chính & Sự sống sót (Audio Masking)
+- Nhân vật chính là một cô gái đi làm, xin nghỉ một tuần về quê dọn dẹp căn nhà ba mẹ để lại.
+- Đêm thảm họa, cô đeo tai nghe nghe nhạc từ điện thoại để ngủ. Giai điệu liên tục lấp đầy thính giác, tạo "Màng Chắn Âm Thanh" (Audio Masking): não chỉ ưu tiên xử lý một nguồn âm chính, khi tập trung vào âm nhạc thì không còn chú ý đến Lời Thì Thầm nữa. Cô là một trong số ít người giữ được nhân tính.
+- Mạch cảm xúc: giọng ba mẹ trong giấc mơ ("Chạy đi con"), khung ảnh gia đình và những bài hát ba mẹ từng hay mở trong điện thoại, đoạn đi ngang căn nhà cũ ở Chương 3, và câu "Chạy đi con" lặp lại ở đoạn kết.
+
+2.3. Thực thể Obsidian
+Nạn nhân bị đồng hóa sẽ mọc tinh thể đen và trở thành quái Obsidian. Giác quan của chúng bị hủy, chỉ phản ứng với dao động trong không khí (âm thanh và chuyển động). Mục tiêu của chúng là phá hủy mọi thứ tạo ra âm thanh hoặc chuyển động, nhằm loại bỏ mọi mối nguy hoặc đồng hóa đối tượng. Với người chơi, chúng dùng đòn choáng sóng âm (Stun) để ép tắt nhạc, tạo khoảng trống cho Lời Thì Thầm xâm nhập.
+
+2.4. Mục tiêu: Quân Khu 18
+- Bản tin khẩn cuối cùng nhắc: "Quân Khu 18 hiện còn an toàn... hệ thống loa...".
+- Quân Khu 18 là một khu quân sự. Sau sự kiện Dark Word, đó là nơi cứu tất cả mọi người, các quân nhân lấy tai nghe, điện thoại, sạc dự phòng,.... để tránh mọi người bị đồng hóa
+- Loa của Quân Khu 18 phát một dải tần số làm nứt tinh thể Obsidian, nên quái không tới phá được mà phải lùi ra. Manh mối được cài ở Chương 2 (cột loa quân đội đổ, quanh đó là tinh thể vỡ).
+- Quân Khu 18 nằm ở phía bên kia quê nhà, ngược với hướng cô vừa chạy, cách chỗ xe chết máy 500 km. Đường đi phải quay lại băng qua quê nhà. Nhiệm vụ: vượt 500 km để tới nơi.
+
+2.5. Cấu trúc các chương
+- Mở đầu (cắt cảnh): Xem thời sự → Một đêm khó ngủ → Ngày mới kinh hoàng → Cuộc chạy trốn → Bình tĩnh (xe hết xăng, bắt đầu game).
+- Chương 1: Bãi cát dài (còn 500 km). Hướng dẫn từng bước: di chuyển (W/A/S/D), chạy nước rút (Shift), đèn pin (F), nhặt đồ (E), túi đồ (I), tránh/thoát đòn sóng âm (Q, Space, chuột phải), bắn (chuột trái), nạp đạn (R), xe và đổ xăng. Boss: Weakest.
+- Chương 2: Vùng quê ven biển (còn 447 km). Tự do khám phá, kể chuyện chủ yếu bằng môi trường, ít lời thoại (nhân vật chỉ lẩm bẩm vài câu khi tới gần vật thể đặc biệt). Đặc sản: cá. Boss: Armor.
+- Chương 3: Vùng nông quê nhà (còn 387 km). Đi ngang căn nhà ba mẹ. Khi tới gần khu boss, xe bị Beast boss phá hỏng, từ đây đi bộ. Sau khi hạ Beast boss, mở khóa sạc điện thoại bằng sạc dự phòng (phím P).
+- Chương 4: Thành phố hoang tàn (còn 303 km). Hai lựa chọn:
+  + Đi thẳng xuyên thành phố: bỏ qua Huge boss, nhiều vật tư và đạn, nhưng quái đông, nhiều vật cản, đi bộ rất lâu (khoảng 302 km, chỉ chừa lại 1 km cuối).
+  + Đi tàu hỏa: nhanh (tàu đưa cô tới sát Quân Khu 18, chỉ còn khoảng 1 km), có vật tư/đạn trên tàu, nhưng phải diệt 50 quái trên tàu và đối đầu Huge boss.
+- Chương 5: Con đường sa mạc (còn 1 km). Nhân vật kiệt sức sau trận Huge boss hoặc chặng đi bộ dài: tốc độ đi/chạy giảm một nửa (2 / 4 km/h), tầm nhìn thu hẹp một nửa, tốc độ bắn chậm một nửa (vẫn bắn được). Cảnh sinh tồn ~60 giây trước bầy quái hình người (Zombies boss, 3 km/h, bao vây nên cô không đi tiếp được 1 km còn lại; không phải trận đánh để giết). Hết 60 giây, tiếng loa Quân Khu 18 vọng tới, bầy quái lùi ra, đội trinh sát đón cô.
+- Kết: được đưa vào trụ sở, học cách sống chung với Dark Word. Đêm đó cô tháo tai nghe, nghe tiếng ồn trắng và một giọng quen thuộc: "Chạy đi con." (là ký ức hay Lời Thì Thầm? Để ngỏ). Sau đó là Credit.
+
+🕹️ 3. CƠ CHẾ CHƠI GAME & BẢNG CHỈ SỐ
+3.1. Điều khiển
+- W/A/S/D: di chuyển. Shift: chạy nhanh (chạy tối đa 5 giây, sau đó nghỉ 10 giây thực, trong lúc nghỉ không chạy được).
+- Chuột trái: bắn / tương tác theo ngữ cảnh (chọn vật phẩm trong rương, vứt vật phẩm trong túi đồ).
+- Chuột phải: bật/tắt nhạc điện thoại (đeo/tháo tai nghe).
+- E: tương tác / nhặt đồ / lên-xuống xe; giữ E 3-5 giây để đổ xăng.
+- I: túi đồ. F: bật/tắt đèn pin. R: nạp đạn (3 giây).
+- Q: lướt né (khoảng 3 m, hồi 5 giây).
+- Space: giã liên tục để thoát choáng (QTE).
+- P: sạc điện thoại bằng sạc dự phòng (mở khóa từ Chương 3).
+
+Điều khiển cảm ứng (bản mobile):
+- Bên trái: joystick ảo, đẩy hết cỡ là chạy.
+- Bên phải: nút Bắn (tự ngắm quái gần nhất), Nhạc, Tương tác (E), Né (Q).
+- Góc trên: Túi đồ, Đèn pin, Nạp đạn, Sạc.
+- Khi bị choáng: hiện một nút lớn để bấm liên tục thay cho Space.
+
+3.2. Thời gian trong game
+10 phút thực = 1 giờ trong game (1 ngày game = 4 giờ thực). Riêng thời lượng hồi chiêu, tụ lực, nạp đạn, choáng, nghỉ sau khi chạy và đồng hồ Chương 5 tính theo giây thực.
+
+3.3. Chỉ số nhân vật
+- Giá trị khởi điểm khi bắt đầu game: HP 100, Thanh Não 0%, Pin điện thoại 100% (vừa được sạc đầy trong xe lúc chạy trốn).
+- HP: 100. Về 0 → Game Over.
+- Tốc độ: đi 4 km/h, chạy 8 km/h.
+- Pin điện thoại: tụt khi BẬT nhạc. Hết pin → nhạc tắt.
+- Thanh Não (Brain Sync): -1%/giây khi bật nhạc; +2%/giây khi tắt hoặc hết pin; +15% mỗi lần bị stun. Từ 50%: màn hình nhiễu, Lời Thì Thầm văng vẳng. Từ 75%: tầm nhìn mờ dần, điều khiển hơi trễ. Chạm 100% → Game Over (mất trí, biến thành quái).
+- Túi đồ: tối đa 15 kg.
+- Sạc dự phòng: 20000 mAh / 45 W, đủ sạc đầy điện thoại khoảng 3 lần (mỗi lần đầy = 24 giờ game, khoảng 4 giờ chơi thật). Sạc đầy bằng Pin dự phòng (P) mất 8 giờ game (khoảng 80 phút thực).
+
+3.4. Xe (Sedan gia đình)
+- Thanh xăng: bình 40 L, tiêu thụ 10 km/L (đầy bình đi được khoảng 400 km). Tốc độ tối đa 80 km/h (giảm từ 180 km/h để quãng đường đi xe không quá ngắn so với tỉ lệ thời gian). Cốp/hộc 10 ô chứa đồ.
+- Xe bắt đầu game trong tình trạng hết xăng. Đoạn đi xe từ điểm dừng (còn 500 km) tới điểm xe hỏng ở cuối Chương 3 (còn khoảng 303 km) dài khoảng 197 km (Chương 1: 53 km, Chương 2: 60 km, Chương 3: khoảng 84 km), nên cần đặt tối thiểu 4 Can xăng (mỗi can 5 L = 50 km, tổng 200 km), khuyến nghị 5 can để có xăng dư: Chương 1 tối thiểu 2 can (đi hết 53 km tới Chương 2, dư 47 km), Chương 2 tối thiểu 1 can (đi hết 60 km tới Chương 3, dư 37 km), khuyến nghị 2 can (dư 87 km, đủ đi hết Chương 3), Chương 3 tối thiểu 1 can (nếu nhặt tối thiểu thì 37 km dư + 50 km = 87 km, đủ đi hết khoảng 84 km). Đổ xong vào xe thì can biến mất, nên đổ ngay để đỡ nặng túi 15 kg. Về cốt truyện: lúc chạy trốn bình xăng chỉ còn khoảng nửa bình (khoảng 200 km), đủ để cô chạy từ nhà tới điểm chết máy (113-197 km, tùy vị trí căn nhà trong Chương 3).
+- Chỉ đi được trên đường. Hết xăng thì xe dừng giữa đường.
+- Gần cuối Chương 3 xe bị Beast boss phá hỏng, không dùng được nữa.
+- Sạc điện thoại: chỉ sạc được khi xe còn xăng. Ngồi trong xe còn xăng, điện thoại tự nạp đầy qua cổng sạc xe (không tốn thêm xăng); xe hết xăng thì không sạc được. Quy tắc này áp dụng từ đầu game cho tới khi xe hỏng ở Chương 3, sau đó dùng sạc dự phòng (P). Chương 1-2 chưa mở khóa P nên muốn sạc phải đổ xăng cho xe, tạo lý do để người chơi ưu tiên Can xăng (chốt khi playtest).
+
+3.5. Cơ chế đối kháng điện thoại (Risk vs Reward)
+BẬT nhạc: kích hoạt Audio Masking, Thanh Não giảm dần. Nhược điểm: pin tụt, nhân vật "điếc" với âm thanh môi trường (không nghe tiếng bước chân, tiếng gầm).
+TẮT nhạc: tiết kiệm pin, nghe rõ môi trường. Nhược điểm: Lời Thì Thầm văng vẳng, Thanh Não tăng nhanh.
+Phần thưởng khi tắt nhạc (từ Chương 2): nghe được tiếng chuông gió của Hộp tiếp tế (xem 3.6) trong phạm vi khoảng 10 m, hiện biểu tượng chỉ hướng. Nhờ vậy người chơi có lý do chủ động tắt nhạc một lúc (khi xung quanh vắng quái) thay vì luôn bật.
+
+3.6. Hệ thống vật phẩm (4 loại)
+1. Đồ ăn: hồi 10% HP, nặng 0,5 kg.
+2. Đạn: dùng cho súng ngắn. Mỗi băng đạn 15 viên, nặng 0,3 kg; HUD hiển thị "số viên đạn trong súng / số viên đạn mang theo" (ví dụ 6/12, đếm theo viên, không theo băng).
+3. Can xăng: 5 L (đi thêm khoảng 50 km), nặng 4 kg. Nạp vào xe bằng cách đứng sát xe và giữ E 3-5 giây.
+4. Pin dự phòng: nặng 0,5 kg, nạp pin cho điện thoại (phím P). Nhân vật mang theo 1 cái từ đầu, có thể nhặt thêm từ Chương 3 trở đi.
+
+Vật phẩm đặc biệt: Hộp tiếp tế (từ Chương 2). Hộp đồ do người sống sót để lại, treo một chuông gió rất nhỏ, chỉ nghe được khi TẮT nhạc trong phạm vi khoảng 10 m, không thu hút quái. Chứa 1 băng đạn, hoặc 2 đồ ăn, hoặc 1 Pin dự phòng (từ Chương 3).
+
+3.7. Vũ khí
+Súng Glock 19: sát thương 100 mỗi phát, tầm hiệu quả dưới 50 m, 15 viên/băng, tốc độ bắn 0,4 giây/phát (Chương 5: 0,8 giây/phát), nạp đạn R mất 3 giây. Súng nặng 0,7 kg, tính vào giới hạn túi 15 kg.
+
+3.8. Quái vật & Boss
+Quái Obsidian thường: 50 HP, tốc độ 2 km/h, hành vi Wander (đi ngẫu nhiên, hay dừng giật cục), chỉ tấn công khi cảm nhận dao động (âm thanh, chuyển động) trong phạm vi 2 m. Hai đòn:
+- Sóng âm (freq): tụ lực 3 giây (trong lúc tụ lực máu của quái tăng gấp 3 = 150 HP, đứng yên), tầm 5 m, bất động 3 giây sau đòn, xác suất dùng 85%. Người chơi trúng đòn bị Stun 1,5-2 giây, văng tai nghe, tắt nhạc và tăng ngay 15% Thanh Não (không trừ HP). Có thể né bằng cách rời khỏi tầm 5 m trong 3 giây tụ lực (đi bộ + Q) hoặc bắn hạ quái trước khi nó tung đòn.
+- Đâm (stab): 1 giây, lao 100 km/h, -50 HP, nghỉ 3 giây, xác suất 15%.
+Cảnh báo đòn choáng: màn hình nhiễu sọc tím / đèn pin chập chờn.
+
+Boss (quy ước chung: boss KHÔNG nhân 3 máu khi tụ lực như quái thường, nên số phát cần bắn đúng bằng máu chia 100):
+- Weakest (Chương 1): 500 HP, 5 km/h (5 phát trúng), chủ động tìm người chơi; hai chiêu như quái thường (sóng âm, đâm).
+- Armor (Chương 2): giáp 600, 1500 HP, 1 km/h; thời gian choáng 3 giây; hết giáp thì sau đó giáp hồi từ từ (tốc độ hồi chốt khi playtest); hai chiêu như quái thường (sóng âm, đâm).
+- Beast (Chương 3): 300 HP, 12 km/h; khi lao (100 km/h) không thể nhắm trúng, phải né. Phá hỏng xe. Lao: tầm 5 m, chuẩn bị 1 giây, nghỉ 1 giây (chỉ bắn trúng trong lúc nghỉ), xác suất 90%. Sóng âm: tầm 5 m, phạm vi ảnh hưởng 1 m, tụ lực 1 giây, nghỉ 1 giây, máu giữ nguyên, xác suất 10%.
+- Huge (Chương 4, đường tàu): 4000 HP, đứng yên (0 km/h), phạm vi toàn map, tổng cộng 5 chiêu, mỗi chiêu 20%, nghỉ 5 giây giữa các chiêu. Chỉ gặp nếu chọn đi tàu.
+  + Tia tím: khu vực đánh boss chia thành 5 vùng hình dấu cộng (Giữa, Trên, Dưới, Trái, Phải). Đợt 1 đánh Giữa + Trên + Dưới (an toàn: Trái, Phải), đợt 2 đánh Trái + Phải (an toàn: Giữa, Trên, Dưới). Tụ lực 3 giây (vùng sắp bị đánh nhấp nháy tím), duy trì 2 giây mỗi đợt, 30 HP sát thương mỗi đợt nếu đứng trong vùng.
+  + Sóng âm: tụ lực 5 giây, không né được, người chơi vẫn bị Stun, văng tai nghe và +15% Thanh Não (cần giã Space rồi bật lại nhạc).
+  + Triệu hồi: quái Obsidian xuất hiện ngẫu nhiên, 1 con/giây trong 5 giây; những con này chủ động tiếp cận và tấn công. Boss không triệu hồi các boss trước.
+  + Hồi máu: hồi 100 HP/giây trong 5 giây (tối đa 500 HP mỗi lần, bằng 5 phát Glock), nên người chơi cần dồn sát thương nhanh.
+  + Thiên trụ: triệu hồi những trụ hình chữ nhật cản đường (thời gian triệu hồi 5 giây), mỗi trụ 500 HP, người chơi có thể phá hủy.
+- Zombies (Chương 5): không đánh để giết, đây là cảnh sinh tồn 60 giây (100 HP/cá thể, 3 km/h, bầy quái phối hợp bao vây). Người chơi bị debuff: đi 2 km/h, chạy 4 km/h, tầm nhìn một nửa, bắn chậm một nửa.
+
+3.9. Chuỗi logic chiến đấu
+[Quái Wander] → [Cảnh báo Visual Cue] → [Stun sóng âm] → [Choáng & tắt nhạc] → [QTE Space + bật lại điện thoại thủ công]
+Người chơi phải giã Space để thoát choáng, rồi bật lại điện thoại (chuột phải) trước khi Thanh Não chạm 100%.
+
+3.10. Ngân sách đạn (số đạn cần cung cấp mỗi chương)
+Giả định: Glock 100 sát thương/phát; quái thường 1 phát (2 phát khi đang tụ lực sóng âm); độ chính xác khoảng 60% (boss chậm 75%, Beast chỉ trúng trong 1 giây nghỉ nên khoảng 30%). 1 băng = 15 viên = 0,3 kg.
+- Chương 1: cần khoảng 20 viên (vài quái + Weakest 5 phát trúng). Cấp: 6/12 viên lúc nhặt súng + 1 băng (15 viên) ngoài trời; rải thêm Can xăng như mục 3.4.
+- Chương 2: cần khoảng 50 viên (khoảng 8 quái + Armor ít nhất 21 phát trúng, thêm đạn nếu giáp kịp hồi). Cấp: 4 băng.
+- Chương 3: cần khoảng 25 viên (khoảng 6 quái + Beast 3 phát trúng). Cấp: 3 băng.
+- Chương 4 đi bộ: cần khoảng 60 viên (khoảng 25 quái). Cấp: 6 băng rải trong các nhà.
+- Chương 4 đi tàu: cần khoảng 175 viên (50 quái khoảng 83 viên + Huge khoảng 90 viên, tính cả đòn hồi máu và quái triệu hồi). Cấp: 6 băng trên tàu + 4 băng ở bãi cát sau tai nạn (tổng 150 viên); phần thiếu bù bằng đạn dư từ Chương 1-3, nên người chơi bắn hụt nhiều sẽ bị thiếu đạn đúng như mô tả "bất lợi" của lựa chọn này.
+- Chương 5: không cần đạn để thắng (chỉ cầm cự 60 giây). Không cấp thêm đạn; người chơi dùng số đạn còn dư để mở đường, hết đạn vẫn sống được bằng Q và chạy.
+- Hộp tiếp tế cộng thêm (ngoài số băng ở trên): Chương 2: 2 băng (2 hộp), Chương 3: tối đa 1 băng (hộp không chứa Pin), Chương 4 đi bộ: tối đa 6 băng (6 hộp, nếu hộp không chứa đồ ăn). Xem 3.11.
+- Khối lượng: 10 băng chỉ nặng 3 kg, cộng súng 0,7 kg nên không vướng giới hạn túi 15 kg.
+
+3.11. Ngân sách vật tư khác (số lượng cần rải mỗi chương)
+- Can xăng: Chương 1: 2, Chương 2: 2 (tối thiểu 1), Chương 3: 1 (xem 3.4).
+- Đồ ăn (hồi 10% HP mỗi món): Chương 1: 3, Chương 2: 5, Chương 3: 4, Chương 4 đi bộ: 8, Chương 4 đi tàu: 4. Chương 5 không rải.
+- Pin dự phòng: nhân vật mang 1 cái từ đầu. Chương 3: rải 1 cái (đặt trong một Hộp tiếp tế). Chương 4 đi bộ: rải 1 cái (đặt trong nhà, không đặt trong Hộp tiếp tế). Chương 4 đi tàu: không cần rải thêm (chỉ có 2 pin, vẫn đủ vì không phải đi bộ). Tính toán khi đi bộ: điện thoại 100% (24 giờ game) + 3 pin x 3 lần sạc x 24 giờ = khoảng 240 giờ game, trong khi đi bộ 302 km chỉ mất khoảng 75 giờ game, phần còn lại dành cho loot, chiến đấu, đứng chờ. Nếu thấy quá dễ thì bỏ bớt 1 pin.
+- Hộp tiếp tế: Chương 2: 2 hộp (1 băng đạn mỗi hộp), Chương 3: 2 hộp (1 hộp chứa 1 Pin dự phòng, hộp còn lại chứa 1 băng đạn hoặc 2 đồ ăn), Chương 4 đi bộ: 6 hộp (1 hộp mỗi đoạn 50 km, chứa 1 băng đạn hoặc 2 đồ ăn, không chứa pin). Các hộp tính thêm, không nằm trong số đồ ăn và băng đạn ở trên.
+
+🔄 4. VÒNG LẶP LỐI CHƠI CỐT LÕI
+1. Lái xe trên con đường 500 km hướng về Quân Khu 18.
+2. Biến cố dừng chân: xe hết xăng hoặc cạn kiệt tài nguyên/pin.
+3. Khám phá ven đường (Top-down): xuống xe vào nhà, trạm dừng, loot Đồ ăn / Đạn / Can xăng / Pin dự phòng, chiến đấu hoặc né Obsidian.
+4. Hồi phục: đổ xăng bằng can, sạc pin điện thoại (trong xe chỉ sạc được khi xe còn xăng).
+5. Tiếp tục hành trình, gặp boss cuối mỗi chương.
+Sau khi xe hỏng ở Chương 3, vòng lặp chuyển thành đi bộ: tự nhặt đồ, tự sạc bằng pin dự phòng, tự quản trọng lượng túi.
+
+🏆 5. ĐIỀU KIỆN THẮNG / THUA
+CHIẾN THẮNG: sống sót qua Chương 5 (cảnh 60 giây), vào vùng phủ sóng của Hệ Thống Loa Quân Khu 18.
+THẤT BẠI (Game Over):
+- HP = 0.
+- Thanh Não đạt 100%.
+- Ở Chương 5: bị bầy quái chạm tới (HP về 0) hoặc Thanh Não đầy trong lúc cầm cự.
+(Hết xăng, hết pin hay kẹt giữa quái không phải điều kiện thua riêng, chỉ dẫn tới thua gián tiếp qua HP hoặc Thanh Não.)
+
+Lưu game và hồi sinh (đề xuất, chỉnh khi playtest):
+- Tự động lưu tại: đầu mỗi chương; Chương 1 sau khi hạ con quái đầu tiên (hết phần hướng dẫn chiến đấu); ngay trước cửa khu vực đánh boss; Chương 4 đi bộ: cuối mỗi đoạn 50 km; Chương 4 đi tàu: ngay trước khi tàu chạy và ngay trước khu vực Huge boss.
+- Điểm lưu ghi: vị trí, HP, Thanh Não, pin điện thoại, xăng xe, số đạn, túi đồ và trạng thái các vật phẩm đã nhặt.
+- Khi Game Over: chọn "Thử lại" để quay về điểm lưu gần nhất. Chương 5 đếm lại đồng hồ 60 giây từ đầu. Không có hình phạt khác.
+
+📝 6. GHI CHÚ ĐỒNG BỘ
+- Các con số ở trên là bản cân bằng ban đầu, có thể chỉnh sau khi chơi thử.
+- Thống nhất tên gọi: dùng "Chương" (không dùng "Ải") và "băng đạn" (không dùng "hộp đạn").
+- Cần chốt khi playtest: (1) Xe tối đa 80 km/h: 197 km mất khoảng 25 phút thực khi lái (Chương 1-3), còn đi bộ khoảng 302 km mất khoảng 12,6 giờ thực. Nếu thấy đoạn xe vẫn quá ngắn thì giảm tiếp xuống 60 km/h. (2) Ngân sách đạn ở mục 3.10 là con số khởi điểm, chỉnh theo độ chính xác thực tế của người chơi.
+- Chương 4 đi bộ: quãng đường 302 km (khoảng 12,6 giờ chơi thật) chia thành 6 đoạn, mỗi đoạn khoảng 50 km (khoảng 2 giờ). Mỗi đoạn là một map ghép từ các khối thành phố dựng sẵn và xáo trộn khác nhau để tái sử dụng, có thanh "Còn X km" và điểm lưu ở cuối mỗi đoạn.
+- Chương 5: ở 2 km/h, 1 km cuối mất khoảng 5 phút thực nếu đi thẳng, nên lý do không đi tiếp được phải đến từ bầy quái bao vây (chặn đường), không phải từ khoảng cách. Cần chốt khi playtest: tốc độ bầy 3 km/h, độ rộng vòng vây và độ khó đồng hồ 60 giây.
+- Tách 2 tỉ lệ: thanh "Còn X km" dùng thời gian game; di chuyển và chiến đấu trên map dùng giây thực và pixel/giây (đi 64, chạy 128, quái thường 32), tầm đánh cũng quy ra pixel. Giữ nguyên quan hệ nhanh/chậm giữa các thực thể; chỉnh khi playtest.
+- Chương 5: với nghỉ 10 giây, tốc độ trung bình của cô khoảng 2,7 km/h, chậm hơn bầy quái (3 km/h). Cần playtest, có thể giảm bầy quái còn 2,5 km/h.
+- Phần hướng dẫn trong game (HuongDan2.html) dùng cùng bộ phím và chỉ số với file này, gồm cả quy tắc sạc trong xe (chỉ khi còn xăng) và mục "Lưu game và Game Over".
+- KhoiDauCuaAcMong.twee đã được gộp vào file cốt truyện nên không còn cần dùng riêng.

@@ -1,0 +1,353 @@
+:: StoryTitle
+CacChuong2
+
+
+:: StoryData
+{
+  "ifid": "CFCFFA2A-A151-415B-9B45-74D7E724E9CD",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Khởi đầu",
+  "zoom": 0.6
+}
+
+
+:: Bình_tĩnh {"position":"850,300","size":"100,100"}
+(Hình ảnh: Chiếc xe khựng lại giữa đoạn đường cát vắng, kim xăng về vạch E)
+
+Hự... hự... kít...
+
+Chiếc xe rùng mình rồi lịm dần. Động cơ đã hết xăng.
+
+Sự im lặng đột ngột khiến cô bừng tỉnh. Cơn hoảng loạn qua đi, sự bình tĩnh quay trở lại. Cô nhìn quanh: một con đường cát hoang vắng, vài chiếc xe bị bỏ lại, và rất xa, bóng những thực thể Obsidian đang lảng vảng.
+
+Những câu chữ trong bản tin tối qua bỗng lóe lên trong đầu:
+
+"...Quân Khu 18 hiện còn an toàn... hệ thống loa..."
+
+Cô lục hộc xe, tìm thấy tấm bản đồ giấy cũ của ba. Quân Khu 18 nằm ở phía bên kia quê nhà, ngược với hướng cô vừa chạy, cách chỗ xe chết máy 500 km.
+
+Nhân vật: Ngược hướng rồi... 500 km. Nhưng mình chẳng còn cách nào khác.
+
+Cô siết chặt vô lăng, kiểm tra số pin còn lại của điện thoại. Mục tiêu đã rõ ràng.
+
+(*Giá trị khởi điểm khi game bắt đầu: Máu 100, Thanh Não 0%, Pin điện thoại 100% (vừa được sạc đầy trong xe lúc chạy trốn). Xe hết xăng nên không còn sạc được nữa.*)
+
+(*MÀN HÌNH CHUYỂN ĐEN. Game bắt đầu: người chơi điều khiển nhân vật*)
+[[Chương 1]]
+
+
+:: Can xăng {"position":"1750,450","size":"100,100"}
+(*Can xăng nằm trong gara của nhà*)
+Nhân vật: Có xăng dự phòng. Xin lỗi... và cảm ơn gia đình nhà này.
+[[Quay lại ->Giai đoạn 3]]
+
+
+:: Chương 1 {"position":"1000,300","size":"100,100"}
+Chương 1: Bãi cát dài (Còn 500km)
+(Khung cảnh: khu vực đầy cát, ít nhà, dân cư thưa thớt, ít quái vật, người chơi làm quen)
+(*Vật tư chương này: 2 Can xăng, 3 đồ ăn (dưa hấu), 6/12 viên đạn lúc nhặt súng cộng 1 băng đạn (15 viên) ngoài trời. Lưu game tự động ở đầu chương và sau khi hạ con quái đầu tiên.*)
+Tất cả các bảng thông báo hướng dẫn phải được thực hiện xong mới cho phép tiếp tục game.
+(*Sau phần hướng dẫn, người chơi đi tiếp và tự do nhặt đồ. Ngoài Can xăng ở nhà đầu tiên, rải thêm ít nhất 1 Can xăng nữa ở các gara khác và 1 băng đạn (15 viên) ngoài trời, để đủ xăng đi hết khoảng 53 km tới Chương 2. Can xăng nặng 4kg nên người chơi nên đổ vào xe ngay, đổ xong can biến mất.*)
+[[Bắt đầu hướng dẫn ->Giai đoạn 1]]
+
+
+:: Chương 2 {"position":"2050,300","size":"100,100"}
+Chương 2: Vùng quê ven biển (Còn 447km)
+Giới thiệu: mỗi vùng có đặc sản khác nhau. Chương 1 là dưa hấu, Chương 2 là cá.
+Vì phần hướng dẫn đã hết nên từ chương này người chơi tự do khám phá. Mật độ nhà và vật phẩm nhiều hơn chương trước (vật tư: 2 Can xăng, 5 đồ ăn (cá khô), 4 băng đạn, cộng 2 Hộp tiếp tế mỗi hộp 1 băng đạn; lưu game tự động ở đầu chương và trước khu vực boss). Chương này ít lời thoại. Câu chuyện chủ yếu được kể qua môi trường, nhân vật chỉ lẩm bẩm vài câu khi tới gần các vật thể đặc biệt (hiển thị khi người chơi đứng gần).
+(*Rải ít nhất 1 Can xăng trong chương này (cùng 47 km xăng còn dư từ Chương 1) để đi hết khoảng 60 km tới Chương 3, khi đó xăng dư còn khoảng 37 km. Khuyến nghị rải 2 can để xăng dư lên khoảng 87 km, đủ đi hết Chương 3 (84 km).*)
+(*Khi vào ngôi nhà đầu tiên, trong bếp có cá khô treo trên dây, mùi mặn của biển lẫn mùi ẩm mốc*)
+Nhân vật: Cá khô... Hồi nhỏ ba hay mang về từ chợ biển. Ăn được không nhỉ? ...Thôi, cứ lấy.
+(*Khi tới gần tờ lịch dừng ở ngày thảm họa*)
+Nhân vật: Ngày hôm đó. Hình như ai cũng đang định làm gì đó vào ngày mai.
+(*Khi tới gần chiếc radio cũ bị đập nát*)
+Nhân vật: Ngay cả radio cũng không được tha. Chắc chúng ghét mọi thứ phát ra tiếng... Mình phải cẩn thận với điện thoại.
+(*Khi tới gần tấm ảnh gia đình bỏ lại trên bàn ăn dang dở*)
+Nhân vật: Họ vừa ăn cơm với nhau... Giống nhà mình ngày xưa.
+(*Nhân vật đứng nhìn một lúc, không nói gì thêm, rồi lặng lẽ đặt tấm ảnh lại chỗ cũ*)
+Nhân vật: Mình xin phép đi tiếp.
+(*Tại ngôi nhà ven biển có Hộp tiếp tế đầu tiên, khi người chơi tới gần, hiển thị thông báo "Hình như có tiếng chuông rất khẽ. Thử tắt nhạc (chuột phải) để lắng nghe". Đây là lần đầu giới thiệu cơ chế Hộp tiếp tế (chỉ nghe thấy khi tắt nhạc), bên trong có 1 băng đạn. Rải thêm 1 Hộp tiếp tế nữa ở nơi khác trong chương (cũng chứa 1 băng đạn), tổng cộng 2 hộp.*)
+Nhân vật: Có tiếng chuông gió rất nhỏ... Chắc ai đó còn sống đã để lại thứ gì. Muốn nghe rõ thì phải tháo tai nghe, nhưng như vậy thì nguy hiểm lắm...
+(*Khi tới gần cột loa quân đội bị đổ, xung quanh là những mảnh tinh thể đen vỡ vụn*)
+Nhân vật: Lạ thật... Chúng đập nát mọi thứ phát ra tiếng, vậy mà quanh cái loa quân đội này toàn tinh thể vỡ. Âm thanh của nó làm gì chúng vậy?
+(*Trước khi vào khu vực boss*)
+Nhân vật: Biển yên quá... yên đến mức đáng sợ. Mình phải cẩn thận.
+Boss chương này là Armor boss.
+[[Tiếp tục về phía quê nhà ->Chương 3]]
+
+
+:: Chương 3 {"position":"2200,300","size":"100,100"}
+Chương 3: Vùng nông quê nhà (Còn 387km)
+(Đường về cắt ngang quê của cô, vì Quân Khu 18 nằm ở hướng ngược lại)
+(*Vật tư chương này: tối thiểu 1 Can xăng, 4 đồ ăn, 3 băng đạn, cộng 2 Hộp tiếp tế (một hộp chứa 1 Pin dự phòng). Lưu game tự động ở đầu chương và trước khu vực boss.*)
+Nhân vật: Lại về đây rồi... Mong là nhà còn đứng vững.
+(*Chương 3 dài khoảng 84 km (387 → 303 km), xe chỉ hỏng ở gần cuối. Xăng dư từ Chương 1-2 là khoảng 37 km (nếu chỉ nhặt tối thiểu) đến 87 km (nếu nhặt đủ khuyến nghị), nên rải ít nhất 1 Can xăng trong chương này để người chơi nhặt tối thiểu vẫn đi hết. Rải 2 Hộp tiếp tế: một hộp chứa 1 Pin dự phòng, hộp còn lại chứa 1 băng đạn hoặc 2 đồ ăn.*)
+(*Cũng như chương 2, nhân vật nhặt vật phẩm. Khi đi qua căn nhà của ba mẹ, người chơi có thể bước vào sân. Cửa nhà bị phá nát, bên trong tối om.*)
+Nhân vật: Con xin lỗi... chưa kịp dọn dẹp. Con đã hứa sẽ quay lại, nhưng bây giờ chưa phải lúc.
+(*Nhân vật nhìn căn nhà một lúc, siết chặt khung ảnh trong túi rồi đi tiếp. Không có lựa chọn nào khác.*)
+
+(*Khi tới gần khu vực đánh boss, một vệt sáng lướt ngang qua, cắt đôi chiếc xe. Hiển thị thông báo "Xe đã bị hỏng". Xe không thể di chuyển được nữa.*)
+Nhân vật: Cái gì vừa lướt qua vậy? Nhanh quá, mình không nhìn kịp... Xe hỏng rồi. Đành đi bộ thôi.
+(*Người chơi chiến đấu với Beast boss. Sau khi tiêu diệt boss:*)
+Nhân vật: Xe của ba... Con xin lỗi. May mà mình mang theo sạc dự phòng. Mong nó giúp mình đến được nơi đó.
+(*Hiển thị thông báo "Nhấn phím P để sạc điện thoại"*)
+[[Tiếp tục đi bộ ->Chương 4]]
+
+
+:: Chương 4 {"position":"2350,300","size":"100,100"}
+Chương 4: Thành phố hoang tàn (Còn lại 303km)
+(Nơi có nhiều vật tư nhất nhưng cũng nguy hiểm nhất, vì đây từng là nơi tập trung đông người)
+Nhân vật: Cuối cùng cũng tới thành phố. Có thể có nhiều vật tư, nhưng quái vật cũng đông. Mình nên đi thẳng, hay tìm đường khác?
+(*Hiển thị 2 lựa chọn cho người chơi*)
+[[Lựa chọn 1: Đi thẳng ->Chương 4.1]]
+[[Lựa chọn 2: Đi đường khác ->Chương 4.2]]
+
+
+:: Chương 4.1 {"position":"2500,200","size":"100,100"}
+(set: $beatHuge to false)
+Lựa chọn 1: Đi thẳng xuyên thành phố
+- Lợi thế:
++ Bỏ qua Huge boss
++ Trong nhà có rất nhiều vật tư và đạn
+- Bất lợi:
++ Quái rất đông
++ Nhiều vật cản
++ Đi bộ rất lâu mới tới màn tiếp theo
+
+Nhân vật: Thôi, cứ đi thẳng. Kiên trì sẽ tới nơi thôi.
+(*Quãng đường đi bộ khoảng 302 km (khoảng 12,6 giờ chơi thật) được chia thành 6 đoạn, mỗi đoạn khoảng 50 km (khoảng 2 giờ chơi thật). Mỗi đoạn là một map ghép từ các khối thành phố dựng sẵn, xáo trộn khác nhau để tái sử dụng. Hiển thị thanh "Còn X km" và có điểm lưu ở cuối mỗi đoạn. Rải trong các nhà: 1 Pin dự phòng, 8 đồ ăn và 6 băng đạn. Rải thêm 6 Hộp tiếp tế (mỗi đoạn 50 km có 1 hộp, chứa 1 băng đạn hoặc 2 đồ ăn).*)
+(*Nếu người chơi đi bộ hết quãng đường còn lại (khoảng 302 km, chỉ chừa lại 1 km cuối), bỏ qua Huge boss và tới Chương 5*)
+[[Tiếp tục ->Chương 5]]
+
+
+:: Chương 4.2 {"position":"2500,400","size":"100,100"}
+Lựa chọn 2: Đi đường khác bằng tàu hỏa
+Nhân vật nhớ ra có ga tàu hỏa gần đây và quyết định đến xem thử.
+- Lợi thế:
++ Nhanh
++ Trên tàu có vật tư và đạn
+- Bất lợi:
++ Có thể thiếu đạn hoặc vật tư
++ Không tiêu diệt đủ quái (50 con) thì không qua được màn
++ Phải đối mặt với Huge boss
+[[Tới ga tàu ->Cảnh 4.2.1]]
+
+
+:: Chương 5 {"position":"3400,300","size":"100,100"}
+Chương 5: Con đường sa mạc (Còn 1 km)
+(if: $beatHuge is true)[(*Sau khi đánh bại Huge boss, nhân vật tiếp tục tiến về phía trước.*)](else:)[(*Sau khi vượt qua quãng đường dài xuyên thành phố, nhân vật tiến vào sa mạc.*)]
+(*Sau khi vượt qua quãng đường dài và đối đầu những thực thể khó nhằn, cơ thể nhân vật đã tới giới hạn. Cô thở dốc, kiệt sức hoàn toàn. Debuff cố định suốt Chương 5: tốc độ đi và chạy giảm một nửa (2 km/h / 4 km/h), tầm nhìn thu hẹp một nửa, tốc độ bắn chậm đi một nửa (thời gian chờ giữa hai phát gấp đôi). Cô vẫn bắn được nhưng không còn sức để chiến đấu.*)
+Nhân vật: Chỉ còn một km nữa thôi... Mặt đất... hình như đang rung rất khẽ...
+
+(*Từ phía sau xuất hiện một bầy quái Obsidian hình người. Chúng không phải quái thường: chúng bắt được tiếng thở dốc và nhịp tim của một con mồi đã kiệt sức, rồi tập hợp thành một đàn lớn, phối hợp bao vây.*)
+(*Bầy quái di chuyển 3 km/h: nhanh hơn cô khi đi bộ (2 km/h) nhưng chậm hơn khi chạy (4 km/h). Vì Shift chỉ chạy được 5 giây rồi phải nghỉ 10 giây nên tốc độ trung bình của cô chỉ khoảng 2,7 km/h: cô kéo giãn được khoảng cách khi chạy, nhưng bầy quái sẽ áp sát khi cô nghỉ. Đàn quái bao vây nên cô không thể đi tiếp 1 km còn lại, chỉ có thể cầm cự. Người chơi dùng súng và Q để mở đường, không thể diệt hết bầy.*)
+(*Người chơi phải cầm cự khoảng 60 giây (hiển thị đồng hồ đếm). Lưu game tự động ở đầu chương; nếu Game Over thì đồng hồ đếm lại từ 60 giây. Cần giữ nhạc điện thoại bật và tránh bị chạm vào. Nếu Thanh Não đạt 100% hoặc máu về 0 thì Game Over. Khi Thanh Não vượt 50%, giọng ba mẹ "Chạy đi con" lẫn vào Lời Thì Thầm để đánh lừa người chơi tháo tai nghe.*)
+
+(*Khi đếm ngược về 0: tiếng loa khổng lồ của Quân Khu 18 vọng tới theo gió, ngày càng to. Loa của quân khu phát một dải tần số làm nứt tinh thể Obsidian. Tinh thể trên người bầy quái rạn ra, chúng chững lại rồi lùi dần ra ngoài vùng phủ sóng.*)
+Nhân vật: Là loa... Tiếng loa rung xuyên cả qua tai nghe... Là Quân Khu 18! Mình tới nơi rồi...
+(*Một đội trinh sát quân đội tới đón cô.*)
+[[Tất cả đã kết thúc? ->Kết thúc]]
+
+
+:: Cuộc_chạy_trốn {"position":"700,300","size":"100,100"}
+(Hình ảnh: Nhân vật chính hé nhìn qua rèm cửa sổ ra đường phố)
+
+(*Hiển thị thông báo "Ngó qua cửa sổ"*)
+
+Cô khẽ vén rèm. Khung cảnh vùng quê thanh bình hôm qua đã thành địa ngục. Hàng xóm của cô không còn là con người nữa. Thân thể họ mọc ra những khối tinh thể đen sắc nhọn, họ di chuyển giật cục, điên cuồng đập phá mọi thứ phát ra tiếng động, và lao vào bất cứ thứ gì còn cử động. Khói lửa bốc lên khắp nơi.
+
+Nhân vật: Quê mình... mọi người... Ba, mẹ ơi, con phải làm sao đây...
+
+Cô nhớ lại bản tin, nhớ lại giọng ba mẹ trong giấc mơ. Tay run run, cô vơ vội chiếc sạc dự phòng và khung ảnh gia đình trên bàn, nhét vào túi.
+
+(*Nhân vật chạy đến gara, lên xe. Bình xăng chỉ còn khoảng nửa bình nhưng cô không để ý*)
+
+Nhân vật: Ba mẹ ơi, con xin lỗi... Con sẽ quay lại.
+
+Chiếc xe lao vút đi trong vô định. Cô cứ thế nhấn ga, chạy khỏi vùng quê rực lửa mà không biết mình đang đi đâu. Xung quanh chỉ có tiếng nhạc từ điện thoại làm bạn.
+[[Tiếp tục ->Bình_tĩnh]]
+
+
+:: Cảnh 4.2.1 {"position":"2650,400","size":"100,100"}
+(Nhân vật vừa tới thành phố)
+Nhân vật: Mình nhớ ở đây có ga tàu. Lên xem thử vậy.
+(*Nhân vật đi vào ga*)
+[[Cảnh 4.2.2]]
+
+
+:: Cảnh 4.2.2 {"position":"2800,400","size":"100,100"}
+Cảnh 4.2.2: Ở ga tàu
+Nhân vật: Có tàu thật. Không ngờ lại may mắn thế này.
+(*Nhân vật di chuyển lên tàu*)
+[[Cảnh 4.2.3]]
+
+
+:: Cảnh 4.2.3 {"position":"2950,400","size":"100,100"}
+Cảnh 4.2.3: Khi ở trên tàu
+Nhân vật: Lạ thật, từ nãy giờ không thấy quái vật nào. Chúng đi đâu hết rồi? ...Thôi kệ, không có càng tốt.
+(*Hiển thị thông báo "Đến đầu tàu kiểm tra". Trên tàu có rất nhiều đồ để nhặt (chủ yếu là đạn): 6 băng đạn và 4 đồ ăn. Lưu game tự động ngay trước khi tàu chạy.*)
+Nhân vật: Có lẽ còn người sống sót ở đây. Mình nên tìm họ không? ...Thôi. Chắc họ đi rồi. Mình nên tiếp tục.
+(*Khi nhân vật tới giữa toa tàu trống, chuyển sang cảnh 4.2.4*)
+[[Cảnh 4.2.4]]
+
+
+:: Cảnh 4.2.4 {"position":"3100,400","size":"100,100"}
+Cảnh 4.2.4: Ở giữa toa tàu trống không mái che
+(*Tàu đột ngột chạy*)
+Nhân vật: Gì vậy? Sao tàu lại chạy? ...Cửa bị khóa rồi à?
+(*Quái vật từ trên trời rơi xuống. Hiển thị thông báo "Hãy tiêu diệt hết quái vật" (50 con).
+Sau khi tiêu diệt đủ, màn hình rung lắc dữ dội, xảy ra một vụ tai nạn, chuyển sang cảnh 4.2.5.*)
+Nhân vật: Sợ lắm... nhưng không còn đường nào khác.
+[[Cảnh 4.2.5]]
+
+
+:: Cảnh 4.2.5 {"position":"3250,400","size":"100,100"}
+Cảnh 4.2.5: Bãi cát
+(*Khi nhân vật tỉnh lại, cô thấy mình đang ở bãi cát, xung quanh là đạn rơi ra từ tàu (4 băng đạn). Lưu game tự động trước khi tiến vào khu vực Huge boss.*)
+Nhân vật: Mình đang ở đâu thế này? ...Đi tiếp thôi, sắp tới nơi rồi.
+(*Tiến vào khu vực đánh Huge boss. Sau khi đánh bại Huge boss, chuyển sang Chương 5. Chuyến tàu đã đưa cô vượt gần hết quãng đường còn lại, chỉ còn khoảng 1 km tới Quân Khu 18.*)
+Nhân vật: Nó không giống bất kỳ thứ gì mình từng thấy... Chắc nó mới là thứ đã điều khiển đám quái vật.
+(set: $beatHuge to true)
+[[Tiếp tục ->Chương 5]]
+
+
+:: Giai đoạn 1 {"position":"1150,300","size":"100,100"}
+(Nhân vật đứng cạnh chiếc xe hết xăng)
+Nhân vật: Xe hết xăng rồi. Chắc phải đi vòng quanh xem có xăng ở đâu không... Mong là có.
+[[Cách di chuyển ->Giai đoạn 2]]
+
+
+:: Giai đoạn 2 {"position":"1300,300","size":"100,100"}
+(Hướng dẫn di chuyển)
+(*Hiển thị thông báo "Nhấn E để xuống xe". Nhân vật xuống xe.
+Hiển thị thông báo "Nhấn W, S, A, D để đi lên, xuống, trái phải".
+Hiển thị thông báo "Giữ Shift để chạy nước rút (tối đa 5 giây, sau đó nghỉ 10 giây)". Nhân vật chỉ có thể nhấn Shift.
+Nhân vật lấy đèn pin từ hộc xe. Hiển thị thông báo "Nhấn F để bật đèn". Nhân vật chỉ có thể nhấn F (bầu trời khá tím vì tác động của Dark Word nên cần đèn pin).
+Sau đó nhân vật được tự do khám phá.*)
+[[Sau khi vào nhà người dân ->Giai đoạn 3]]
+
+
+:: Giai đoạn 3 {"position":"1450,300","size":"100,100"}
+(Trong nhà người dân)
+(*Trong nhà tối hơn bên ngoài do điện bị hỏng. Nhân vật nhặt những đồ cần thiết và hiển thị hộp thoại tương ứng. Khi tới gần sẽ hiển thị nút để nhấn.*)
+[[Tủ lạnh]]
+[[Súng]]
+[[Can xăng]]
+(*Sau khi thu thập xong, hiển thị thông báo "Nhấn I để mở túi đồ (tối đa 15 kg)". Người chơi phải mở túi đồ một lần.*)
+(*Sau khi mở túi, hiển thị thông báo "Nhấp chuột trái vào một vật phẩm trong túi để vứt (dùng khi túi quá nặng)". Bước này chỉ giới thiệu, không bắt buộc vứt, tránh việc vứt nhầm vật phẩm khan hiếm.*)
+(*Sau khi thu thập hết đồ trong nhà mới cho phép nhân vật ra khỏi nhà. Nếu chưa đủ mà vẫn muốn ra, hiển thị thông báo "Bạn chưa thu thập hết đồ trong nhà".*)
+[[Cách tấn công ->Giai đoạn 4]]
+
+
+:: Giai đoạn 4 {"position":"1600,300","size":"100,100"}
+(Khi ra khỏi nhà, một con quái vật Obsidian xuất hiện và dùng sóng âm)
+(*Khi quái xuất hiện, màn hình nhiễu sọc tím báo hiệu đòn sắp tới. Game chậm lại, hiển thị thông báo "Nhấn Q để lướt né". Người chơi phải nhấn Q một lần.*)
+(*Quái tung đòn sóng âm lần thứ hai và đòn này được lập trình để trúng. Nhân vật bị choáng, văng tai nghe, nhạc tắt, Thanh Não tăng. Hiển thị thông báo "Giã Space liên tục để tỉnh lại", sau đó "Nhấn chuột phải để bật lại nhạc".*)
+(*Quái bị bất động 3 giây sau đòn. Hiển thị thông báo "Nhấn chuột trái để bắn". Lúc này game đứng yên đến khi người chơi bắn quái vật Obsidian.*)
+(*Sau khi bắn hạ quái, hiển thị thông báo "Nhấn R để nạp đạn (mất 3 giây)". Sau đó nhân vật di chuyển tự do đến khi tới gần xe.*)
+[[Hướng dẫn xe ->Giai đoạn 5]]
+
+
+:: Giai đoạn 5 {"position":"1750,300","size":"100,100"}
+(Khi tới gần xe)
+(*Hiển thị thông báo "Giữ E để đổ xăng, nhấn E để lên xe".
+Khi lên xe, hiển thị thông báo "Xe có thể đi mọi hướng, nhưng chỉ đi được trên đường, không đi được trên các địa hình khác". Sau đó hiển thị thông báo "Khi xe còn xăng, ngồi trong xe điện thoại sẽ tự sạc (xe hết xăng thì không sạc được)".*)
+[[Khu vực đánh boss ->Giai đoạn 6]]
+
+
+:: Giai đoạn 6 {"position":"1900,300","size":"100,100"}
+(Khi tới khu vực đánh boss, phải xuống xe trước khi vào)
+(*Hiển thị thông báo "Xuống xe trước khi vào khu vực đánh boss".
+Con boss đầu tiên là Weakest boss. Sau khi người chơi tiêu diệt, game cho phép qua chương tiếp theo.*)
+(*Sau khi tiêu diệt boss*)
+Nhân vật: Con này khỏe hơn hẳn mấy con khác. Chắc là một cá thể đặc biệt. Mình phải cẩn thận hơn.
+[[Chương 2]]
+
+
+:: Khởi đầu {"position":"100,300","size":"100,100"}
+(set: $beatHuge to false)
+(Màn hình đen, chữ trắng)
+Deadline này nối tiếp deadline khác. Cuối cùng, cô cũng xin được một tuần nghỉ.
+
+Cô không đi đâu xa. Cô về quê, về căn nhà ba mẹ để lại, để dọn dẹp và tìm lại vài ngày yên tĩnh. Vùng quê này khá yên bình, tuy không giàu nhưng gia đình nào cũng đủ đầy, mọi người sống với nhau rất vui vẻ.
+[[Bắt đầu ->Xem_thời_sự]]
+
+
+:: Kết thúc {"position":"3550,300","size":"100,100"}
+(Màn hình chuyển sáng. Cô được đưa vào bên trong vùng phủ sóng của loa)
+Người dẫn thoại: Sau khi được đưa về trụ sở, cô được hướng dẫn các nội quy để Dark Word không xâm nhập vào bên trong, rồi cùng mọi người tham gia các hoạt động tìm người sống sót, kiếm thức ăn, tìm nguyên liệu, xây dựng, trồng trọt... Mỗi ngày trôi qua, cô và mọi người học cách sống chung với Dark Word.
+
+Đêm đó, lần đầu tiên sau rất lâu, cô tháo tai nghe ra. Chỉ còn tiếng ồn trắng của hệ thống loa bao quanh, dịu như tiếng mưa.
+
+Rồi dưới lớp tiếng ồn ấy, rất khẽ, một giọng nói quen thuộc cất lên:
+
+"Chạy đi con."
+
+Cô không chắc đó là ký ức, hay là Lời Thì Thầm.
+
+(*Đoạn Credit xuất hiện*)
+
+
+:: Một_đêm_khó_ngủ {"position":"400,300","size":"100,100"}
+(Hình ảnh: Phòng ngủ với chiếc đèn nhỏ, nhân vật chính trằn trọc trên giường)
+
+Đêm buông xuống. Vùng quê vốn phải yên tĩnh, nhưng đêm nay có gì đó rất sai. Một thứ âm thanh ù ù bắt đầu xuất hiện, rồi hóa thành những tiếng thì thầm rất khẽ, không rõ lời. Nó không phát ra từ đâu cả, mà như vang lên ngay trong đầu, khiến cô đau âm ỉ.
+
+Không chịu nổi nữa, cô bật dậy, với lấy chiếc điện thoại đặt trên bàn, mở danh sách nhạc cô vẫn nghe mỗi đêm. Cô đeo tai nghe, bấm PLAY.
+
+Một giai điệu mộc mạc, bài hát ba mẹ từng hay mở, vang lên, lấp đầy thính giác. Não cô bận theo giai điệu ấy, nên những tiếng thì thầm dần chìm đi. Cô nhắm mắt và dần chìm vào giấc ngủ.
+
+(*Hiển thị thông báo "Nhấn chuột phải để đeo tai nghe" khi người chơi tới gần điện thoại. Màn hình mờ dần*)
+[[Sáng hôm sau ->Ngày_mới_kinh_hoàng]]
+
+
+:: Ngày_mới_kinh_hoàng {"position":"550,300","size":"100,100"}
+(Màn hình đen. Giọng ba mẹ vọng lại, rất nhỏ)
+Ba mẹ: Chạy đi con. Chạy ngay đi.
+
+(Hình ảnh: Ánh nắng bình minh yếu ớt hắt qua khe cửa sổ)
+
+Cô giật mình tỉnh giấc. Đầu óc tỉnh táo lạ thường, bản nhạc trong tai nghe vẫn đang chạy. Cô đưa tay lên, tháo tai nghe ra.
+
+NGAY LẬP TỨC!
+
+Lời Thì Thầm ập thẳng vào đầu, dồn dập, hỗn loạn, càng lúc càng gần. Đầu cô đau nhói như sắp nứt ra.
+
+(*Hiển thị thanh Thanh Não nhích lên. Hiển thị thông báo "Hãy đeo tai nghe ngay (chuột phải)"*)
+
+Theo bản năng, cô đeo tai nghe lại. Tai cô được giải thoát, nhưng tim vẫn đập thình thịch.
+
+Nhân vật: ...Bản tin nói đúng. Chỉ cần đầu mình mải nghe nhạc thì nó không lọt vào được. Nhạc đã cứu mình.
+[[Nhìn ra ngoài ->Cuộc_chạy_trốn]]
+
+
+:: Súng {"position":"1600,450","size":"100,100"}
+(*Súng và đạn nằm trong chiếc ba lô quân nhân bỏ lại trong nhà. Khi nhặt được súng*)
+Nhân vật: Ba lô của bộ đội... Có súng... Mình chưa từng bắn bao giờ. Nhưng bây giờ thì phải học thôi. Bên cạnh còn có đạn.
+(*Sau khi nhặt xong hiển thị 6/12 (số viên đạn trong súng / số viên đạn mang theo, đếm theo viên, không theo băng)*)
+[[Quay lại ->Giai đoạn 3]]
+
+
+:: Tủ lạnh {"position":"1450,450","size":"100,100"}
+(*Hiển thị thông báo "Nhấn E để mở tủ lạnh"*)
+Nhân vật: Dưa hấu... chỉ còn mỗi nó là chưa hỏng. Cũng đủ rồi.
+(*Thông báo "Nhấp chuột trái để chọn vật phẩm". Sau khi chọn, hiển thị "Nhấn E để đóng"*)
+[[Quay lại ->Giai đoạn 3]]
+
+
+:: Xem_thời_sự {"position":"250,300","size":"100,100"}
+(Hình ảnh: Phòng khách ở quê, nhân vật chính nằm trên ghế sofa sau một ngày dọn nhà. Chiếc TV thông minh đang phát bản tin thời sự buổi tối)
+
+Tiếng biên tập viên đều đều vang lên. Cô ngồi trên sofa, vừa gấp quần áo vừa lơ đãng nghe bản tin. Đột nhiên, màn hình TV nhiễu mạnh, hình ảnh bị cắt ngang, thay bằng một phông nền đỏ.
+
+Giọng phát thanh viên hốt hoảng, thở gấp, xen lẫn tiếng rè:
+
+"Thông báo khẩn cho toàn thể người dân... hiện tượng 'Lời Thì Thầm' đang lan rộng... (nhiễu)... đừng để thính giác của quý vị im lặng, hãy nghe nhạc... (nhiễu)... Quân Khu 18 hiện còn an toàn..., hệ thống loa..., những chỗ khác đã bị thât..... (mất tín hiệu)"
+
+Cô nhìn màn hình đen một lúc rồi tắt TV.
+
+Nhân vật: Chắc lại là trò đùa nào đó... Nghe nhạc ư? Thôi, mình mệt quá rồi, ngủ thôi.
+
+(*Người chơi di chuyển nhân vật về phòng ngủ*)
+[[Về phòng ngủ ->Một_đêm_khó_ngủ]]

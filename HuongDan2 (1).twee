@@ -1,0 +1,501 @@
+:: StoryTitle
+HuongDan2
+
+
+:: StoryData
+{
+  "ifid": "6B1DFD36-F3AA-4797-9AB4-944DFC4D2F6E",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Start",
+  "tag-colors": {
+    "Hướng-dẫn": "green",
+    "Liên-quan-đến-nhân-vật": "blue",
+    "Thông-tin": "blue"
+  },
+  "zoom": 0.6
+}
+
+
+:: Armor boss [Thông-tin] {"position":"2500,1575","size":"100,100"}
+Là con boss duy nhất có giáp, phải phá vỡ bộ giáp mới có thể tấn công trực tiếp vào máu của nó. Nó di chuyển khá chậm, nên chỉ cần chú ý khoảng cách.
+
+Chỉ số:
+Giáp: 600
+Thời gian choáng: 3 giây
+Hồi giáp: khi hết giáp, sau đó giáp hồi từ từ
+Máu: 1500
+Tốc độ trôi: 1km/h
+Hai chiêu: Tấn công bằng tần số và đâm
+
+
+:: Beast boss [Thông-tin] {"position":"2675,1550","size":"100,100"}
+Là con boss có hình thù giống con sói, có máu thấp nhất trong tất cả các boss nhưng tốc độ cực cao. Nó có kỹ năng giống Obsidian hình người, nhưng dùng đòn lao nhiều hơn tấn công bằng tần số.
+
+Cách đánh: Khi đang lao, nó không thể bị bắn trúng. Chỉ trúng được trong 1 giây nghỉ sau mỗi lần lao, nên người chơi phải canh thời điểm thay vì bắn liên tục.
+
+Chỉ số:
+Máu: 300
+Tốc độ trôi: 12km/h
+
+Kỹ năng:
+1. Lao: giống đòn đâm của quái Obsidian hình người, nhưng xa hơn và nhanh hơn (100km/h).
++ Khoảng cách tấn công: 5m
++ Thời gian chuẩn bị: 1 giây
++ Thời gian nghỉ: 1 giây
++ Tỷ lệ sử dụng: 90%
+
+2. Tấn công bằng tần số: giống quái Obsidian hình người, nhưng máu giữ nguyên và phạm vi nhỏ hơn, bù lại thời gian tụ lực và thời gian nghỉ ngắn hơn.
++ Khoảng cách tấn công: 5m
++ Phạm vi ảnh hưởng: 1m
++ Thời gian tụ lực: 1 giây
++ Thời gian nghỉ: 1 giây
++ Tỷ lệ sử dụng: 10%
+
+
+:: Boss [Thông-tin] {"position":"2775,1350","size":"100,100"}
+Ở cuối mỗi chương sẽ luôn có những con Obsidian đột biến, khác với những con còn lại. Chúng được gọi chung là Boss giữ cửa, tùy ngoại hình mà có tên khác nhau. Gồm 5 con boss:
+[[Chương 1 ->Weakest boss]]
+[[Chương 2 ->Armor boss]]
+[[Chương 3 ->Beast boss]]
+[[Chương 4 (chỉ khi đi tàu) ->Huge boss]]
+[[Chương 5 ->Zombies boss]]
+
+
+:: Băng đạn [Thông-tin] {"position":"2925,750","size":"100,100"}
+Cung cấp đạn cho súng.
+
+Chỉ số:
+15 viên/băng đạn
+Mỗi băng đạn nặng 0,3kg
+
+
+:: Bắn hạ quái vật obsidian [Thông-tin] {"position":"3200,1675","size":"100,100"}
+Khi quái vật bị bắn hạ, nó không thể phát ra âm thanh làm rối loạn nhân vật chính.
+
+
+:: Bắn quái vật obsidian [Hướng-dẫn] {"position":"1300,1500","size":"100,100"}
+Bạn có thể dùng súng để bắn hạ quái vật. Quái vật sẽ tan biến và không thể tấn công bạn nữa.
+
+
+:: Can xăng [Thông-tin] {"position":"3075,1075","size":"100,100"}
+Dùng để đổ xăng vào xe, rải rác trong các gara xe của các nhà. Xe bắt đầu trong tình trạng hết xăng, nên hãy thu thập đủ Can xăng trước khi lên đường.
+
+Chỉ số:
+Dung tích: 5 lít (đi thêm được khoảng 50 km)
+Cân nặng: 4kg
+Đổ xong vào xe thì can biến mất, nên đổ ngay để đỡ nặng túi.
+
+
+:: Chỉ số của người chơi [Thông-tin] {"position":"2075,900","size":"100,100"}
+Nhân vật chính sở hữu 3 chỉ số sinh tồn cốt lõi:
+- Thanh Máu (HP): giảm khi bị tấn công, về 0 = Game Over.
+- Pin điện thoại: tụt dần khi BẬT nhạc bảo vệ tâm trí. Hết pin = nhạc tự tắt.
+- Thanh Não (Brain Sync): tăng nhanh khi TẮT nhạc hoặc khi điện thoại HẾT pin do Lời Thì Thầm xâm nhập. Chạm 100% = Game Over.
+[[Chi tiết Thanh Não ->Thanh Não]]
+
+Chỉ số:
+Máu: 100hp
+Thanh Não ban đầu: 0%
+Pin điện thoại ban đầu: 100%
+Tốc độ: 4km/h
+Tốc độ chạy nước rút: 8km/h (tối đa 5 giây, nghỉ 10 giây)
+
+
+:: Chỉ số của quái vật [Thông-tin] {"position":"3100,1200","size":"100,100"}
+Là thực thể được tạo từ Obsidian, một loại tinh thể sắc bén nhưng dễ vỡ. Các bộ phận của chúng lơ lửng rời rạc nhưng vẫn kết nối lại thành hình dạng của vật chủ bị xâm chiếm. Các giác quan của chúng đã bị hủy hoàn toàn dưới sự kiểm soát của tinh thể Obsidian và Dark Word, nên chúng chỉ tấn công dựa vào dao động trong không khí (âm thanh và chuyển động). Khi cảm nhận được dao động trong phạm vi 2m, chúng sẽ phát động tấn công. Chúng có 2 cách tấn công:
+- Tấn công bằng tần số: chúng bước vào trạng thái tụ lực và đưa cơ thể vào tư thế phòng thủ, máu gấp 3 lần so với trạng thái tự do. Sau khi tấn công chúng bị bất động 3 giây. Tỷ lệ sử dụng 85%. Người bị dính đòn sẽ bị choáng và bị Dark Word xâm chiếm.
+- Tấn công bằng đâm: chúng lướt đến vật tạo ra âm thanh. Sau khi tấn công chúng bị bất động 3 giây. Tỷ lệ sử dụng 15%.
+
+Chỉ số chung:
+Máu: 50hp
+Tốc độ trôi: 2km/h
+
+Chỉ số tấn công tần số:
+Máu: 50hp x 3 = 150hp
+Tốc độ trôi: 0km/h
+Thời gian tụ lực: 3 giây
+Phạm vi tấn công: 5m
+Thời gian bất động: 3 giây
+Tỷ lệ sử dụng: 85%
+
+Chỉ số đâm:
+Máu: 50hp
+Thời gian tụ lực: 1 giây
+Tốc độ lướt: 100km/h
+Thời gian bất động: 3 giây
+Tỷ lệ sử dụng: 15%
+
+
+:: Chọn vật phẩm [Hướng-dẫn] {"position":"975,1575","size":"100,100"}
+Bạn có thể lấy bất kỳ vật phẩm nào trong rương. Có 4 loại tài nguyên: Đồ ăn, Đạn, Can xăng và Pin dự phòng.
+
+
+:: ClickPhai [Hướng-dẫn] {"position":"1450,875","size":"100,100"}
+Nhấn chuột phải để đeo tai nghe (bật nhạc điện thoại). Nhấn chuột phải lần nữa để tháo tai nghe (tắt nhạc).
+[[Cơ chế phòng vệ ->Đeo tai nghe]]
+[[Tiết kiệm pin ->Tháo tai nghe]]
+
+
+:: ClickTrai [Hướng-dẫn] {"position":"1200,1325","size":"100,100"}
+Chuột trái là nút hành động tùy theo ngữ cảnh:
+[[Trong chiến đấu (bắn quái) ->Bắn quái vật obsidian]]
+[[Khi đang mở rương ->Chọn vật phẩm]]
+[[Khi đang mở túi đồ ->Vứt vật phẩm]]
+
+
+:: Cố gắng tỉnh táo lại [Thông-tin] {"position":"3450,1400","size":"100,100"}
+Nhấn giã phím Spacebar liên tục để tỉnh lại khỏi trạng thái choáng, sau đó tự bật lại nhạc điện thoại (chuột phải) trước khi Thanh Não chạm 100%.
+
+
+:: Dark Word [Thông-tin] {"position":"2475,1325","size":"100,100"}
+Một thảm họa bùng nổ từ dải tần số nhận thức giả lập phát ra "Lời Thì Thầm". Đây chỉ là một tiếng thì thầm đi thẳng vào não bộ, thao túng tâm lý với mục đích đồng hóa bộ não của sinh vật, biến họ thành quái vật Obsidian. Dark Word không xâm nhập vào thiết bị điện tử.
+
+Cách duy nhất để tránh là nghe nhạc liên tục trong tai. Não bộ chỉ ưu tiên xử lý một nguồn âm chính, nên khi chú ý vào âm nhạc, nó không còn để ý đến Lời Thì Thầm nữa (Audio Masking). Phần lớn mọi người bị đồng hóa khi đang ngủ, vì lúc đó không có gì lấp đầy thính giác của họ.
+
+
+:: Huge boss [Thông-tin] {"position":"2800,1525","size":"100,100"}
+Là con boss kỳ lạ nhất. Nó không mang hình dạng của bất kỳ sinh vật nào trên Trái Đất, chỉ là một khối bát diện đều lơ lửng giữa không trung, phát ra ánh sáng tím khi tấn công. Không ai biết nó từ đâu xuất hiện hay nhiệm vụ của nó là gì; có thể nó do Dark Word sinh ra để điều khiển quái vật tấn công những người chưa bị đồng hóa. Nó có chiêu thức đa dạng nhất trong các boss, tổng cộng 5 chiêu.
+
+Thông tin chung:
+Máu: 4000
+Tốc độ trôi: 0km/h
+Tỷ lệ sử dụng mỗi chiêu: 20%
+Phạm vi: toàn map
+Thời gian nghỉ: 5 giây
+
+Thông tin chiêu thức:
+1. Sóng âm: giống chiêu sóng âm của quái Obsidian nhưng rộng hơn, không thể tránh né. Người chơi vẫn bị choáng, văng tai nghe, tắt nhạc và tăng 15% Thanh Não, nên cần giã Space rồi bật lại nhạc.
++ Thời gian tụ lực: 5 giây
+
+2. Tia tím: có 2 đợt tấn công, boss bắn tia cực tím từ tinh thể. Khu vực chiến đấu chia thành 5 vùng hình dấu cộng: Giữa, Trên, Dưới, Trái, Phải. Đợt 1 tấn công vùng Giữa, Trên và Dưới (vùng an toàn: Trái, Phải); đợt 2 tấn công vùng Trái và Phải (vùng an toàn: Giữa, Trên, Dưới). Trong 3 giây tụ lực, các vùng sắp bị đánh nhấp nháy tím để người chơi kịp di chuyển.
++ Thời gian tụ lực: 3 giây
++ Thời gian duy trì: 2 giây (mỗi đợt)
++ Sát thương: 30hp mỗi đợt nếu đứng trong vùng bị đánh
+
+3. Triệu hồi: boss triệu hồi quái Obsidian xuất hiện ngẫu nhiên, mỗi giây một con trong 5 giây. Những con này không ngờ nghệch như quái thường, chúng chủ động tiếp cận và tấn công. May mắn là boss không triệu hồi các boss trước đó.
++ Thời gian duy trì: 5 giây
+
+4. Hồi máu: giúp boss hồi phục máu, tối đa 500 máu mỗi lần dùng (tương đương 5 phát Glock), nên người chơi cần dồn sát thương nhanh thay vì bắn dè sẻn.
++ Mỗi giây hồi 100 máu
++ Thời gian duy trì: 5 giây
+
+5. Thiên trụ: boss triệu hồi những trụ hình chữ nhật cản trở người chơi. Người chơi có thể phá hủy trụ.
++ Máu trụ: 500
++ Thời gian triệu hồi: 5 giây
+
+
+:: Hướng dẫn [Hướng-dẫn] {"position":"1375,1050","size":"100,100"}
+Các phím tương tác của nhân vật:
+[[Khi nhân vật xuống xe lần đầu ->PhimWASD]]
+[[Sau khi đã dùng xong 4 phím WASD ->PhimShift]]
+[[Khi nhân vật có súng ->ClickTrai]]
+[[Khi muốn bật/tắt nhạc điện thoại ->ClickPhai]]
+[[Khi đứng gần rương, đồ để nhặt hoặc xe ->PhimE]]
+[[Khi muốn mở túi đồ ->PhimI]]
+[[Khi trời tím hoặc vào nơi tối ->PhimF]]
+[[Khi nhân vật bắn hết đạn ->PhimR]]
+[[Khi quái vật xuất hiện trong tầm nhìn ->PhimQ]]
+[[Khi bị trúng đòn choáng sóng âm ->PhimSpace]]
+[[Khi cần sạc điện thoại bằng pin dự phòng ->PhimP]]
+[[Khi chơi trên điện thoại ->Điều khiển cảm ứng]]
+
+
+:: Hộp tiếp tế [Thông-tin] {"position":"1950,1050","size":"100,100"}
+Những hộp đồ do người sống sót để lại, có treo một chiếc chuông gió rất nhỏ. Chuông chỉ nghe được khi TẮT nhạc, trong phạm vi khoảng 10m, và khi nghe được sẽ hiện biểu tượng chỉ hướng tới hộp. Tiếng chuông rất khẽ nên không thu hút quái Obsidian.
+
+Cơ chế: tắt nhạc để tìm hộp đổi lại Thanh Não tăng 2%/giây và mất khả năng chống Lời Thì Thầm, nên hãy chắc chắn xung quanh không có quái.
+
+Vật phẩm bên trong: 1 băng đạn, hoặc 2 đồ ăn, hoặc 1 Pin dự phòng (từ Chương 3). Xuất hiện từ Chương 2.
+
+
+:: Kết quả khi bị quái vật tấn công [Thông-tin] {"position":"3300,1500","size":"100,100"}
+Chọn hành động của bạn khi đối mặt với đòn choáng sóng âm từ quái vật. Sau khi tấn công, quái vật sẽ bị bất động trong 3 giây:
+[[Cố gắng tỉnh táo lại]]
+[[Đứng yên chịu trận]]
+[[Bắn hạ quái vật obsidian]]
+
+
+:: Lên xe [Hướng-dẫn] {"position":"1600,1325","size":"100,100"}
+Nhấn E khi đứng gần xe để lên xe và di chuyển nhanh hơn, tiết kiệm thời gian. Nhấn E lần nữa để xuống xe. Khi ngồi trong xe còn xăng, điện thoại sẽ tự động được sạc đầy (không tốn thêm xăng). Xe hết xăng thì không sạc được, hãy đổ xăng trước.
+
+
+:: Lưu game và Game Over [Thông-tin] {"position":"2300,1175","size":"100,100"}
+Game tự động lưu tại các điểm lưu, bạn không cần làm gì:
+- Đầu mỗi chương.
+- Chương 1: sau khi hạ con quái đầu tiên (hết phần hướng dẫn chiến đấu).
+- Ngay trước cửa khu vực đánh boss.
+- Chương 4 đi bộ: cuối mỗi đoạn 50 km (thanh "Còn X km").
+- Chương 4 đi tàu: ngay trước khi tàu chạy và ngay trước khu vực Huge boss.
+
+Điểm lưu ghi lại vị trí, Máu, Thanh Não, Pin điện thoại, xăng của xe, số đạn và toàn bộ túi đồ lúc đó.
+
+Khi Game Over (Máu về 0 hoặc Thanh Não chạm 100%), bạn chọn "Thử lại" để quay về điểm lưu gần nhất. Ở Chương 5, đồng hồ 60 giây được đếm lại từ đầu.
+
+
+:: Mở rương [Hướng-dẫn] {"position":"1350,1325","size":"100,100"}
+Bạn có thể mở rương bằng phím E. Bên trong có thể chứa Đồ ăn, Đạn, Can xăng hoặc Pin dự phòng. Nhấn E lần nữa để đóng.
+
+
+:: Người chơi [Thông-tin] {"position":"2275,925","size":"100,100"}
+Các thông tin về người chơi:
+[[Chỉ số cốt lõi của người chơi ->Chỉ số của người chơi]]
+[[Thông tin về người chơi]]
+
+
+:: Nạp xăng cho xe [Hướng-dẫn] {"position":"1475,1425","size":"100,100"}
+Khi xe hết xăng, bạn cần đổ xăng để đi tiếp. Đứng sát hông xe và nhấn giữ E trong 3-5 giây khi có Can xăng trong túi đồ (mỗi can đổ thêm 5 lít).
+
+
+:: PhimE [Hướng-dẫn] {"position":"1475,1225","size":"100,100"}
+Phím E dùng để nhặt đồ, mở rương, lên/xuống xe. Nhấn giữ E trong 3-5 giây ở sát hông xe để nạp Can xăng vào xe.
+[[Khi ở gần rương ->Mở rương]]
+[[Khi ở gần xe (nhấn) ->Lên xe]]
+[[Khi ở gần xe (nhấn giữ) ->Nạp xăng cho xe]]
+
+
+:: PhimF [Hướng-dẫn] {"position":"900,900","size":"100,100"}
+Nhấn F để bật/tắt đèn pin. Đèn pin (lấy từ hộc xe) giúp soi sáng đường đi, nhất là khi bầu trời bị Dark Word nhuộm tím và khi vào các căn nhà mất điện.
+
+
+:: PhimI [Hướng-dẫn] {"position":"1575,550","size":"100,100"}
+Nhấn phím I để mở túi đồ và kiểm tra các vật phẩm đã thu gom. Túi đồ chứa tối đa 15 kg.
+[[Xem thêm về Túi đồ ->Túi đồ]]
+
+
+:: PhimP [Hướng-dẫn] {"position":"825,1325","size":"100,100"}
+Phím P dùng để sạc điện thoại bằng pin dự phòng khi không còn xe. Tính năng này mở khóa từ Chương 3, khi xe bị hỏng.
+
+
+:: PhimQ [Hướng-dẫn] {"position":"825,1150","size":"100,100"}
+Nhấn Q để lướt nhanh một đoạn ngắn (khoảng 3 m) theo hướng đang di chuyển, dùng để né đòn của quái vật. Hồi chiêu 5 giây.
+
+
+:: PhimR [Hướng-dẫn] {"position":"950,1400","size":"100,100"}
+Nhấn R để thay băng đạn (mất 3 giây), tránh việc thiếu hỏa lực giữa trận.
+
+
+:: PhimShift [Hướng-dẫn] {"position":"1125,825","size":"100,100"}
+Nhấn giữ phím Shift để chạy nước rút. Bạn chỉ chạy được tối đa 5 giây, sau đó nhân vật mệt và cần đi bộ 10 giây (tính theo giờ thật) để lấy lại sức.
+
+
+:: PhimSpace [Hướng-dẫn] {"position":"850,1025","size":"100,100"}
+Hãy giã phím Spacebar liên tục để thoát khỏi trạng thái choáng do đòn sóng âm. Sau khi thoát choáng, đừng quên tự bật lại nhạc điện thoại (chuột phải) trước khi Thanh Não chạm 100%.
+
+
+:: PhimWASD [Hướng-dẫn] {"position":"1300,800","size":"100,100"}
+Sử dụng các phím W, A, S, D để di chuyển lên, trái, xuống, phải.
+
+
+:: Phát âm thanh tần số thấp, cường độ cao [Thông-tin] {"position":"3125,1375","size":"100,100"}
+Xung âm chói tai làm choáng nhân vật trong 1,5 - 2 giây, làm văng tai nghe, tắt nhạc và tăng 15% Thanh Não. Khi quái chuẩn bị tung đòn, màn hình sẽ nhiễu sọc tím hoặc đèn pin chập chờn trong khoảng 2-3 giây. Người chơi có thể chọn các phương án để đối phó:
+[[Kết quả khi bị quái vật tấn công]]
+
+
+:: Pin dự phòng [Thông-tin] {"position":"2650,650","size":"100,100"}
+Dùng để sạc điện thoại khi xe không còn dùng được (phím P, mở khóa từ Chương 3). Nhân vật mang theo một cái từ đầu, có thể nhặt thêm từ Chương 3 trở đi.
+
+Chỉ số:
+Công suất sạc: 45W
+Dung lượng: 20000mAh (đủ sạc đầy điện thoại khoảng 3 lần)
+Thời gian sạc đầy: 8 giờ trong game (khoảng 80 phút chơi thật)
+Cân nặng: 0,5kg
+
+
+:: Quái vật Obsidian [Thông-tin] {"position":"2875,1125","size":"100,100"}
+Là những nạn nhân bị đồng hóa bởi Lời Thì Thầm. Mục tiêu của chúng là phá hủy mọi thứ tạo ra âm thanh hoặc chuyển động, nhằm loại bỏ mọi mối nguy hoặc đồng hóa đối tượng. Chúng tung đòn choáng chói tai để ép người chơi tắt nhạc.
+[[Chỉ số của quái vật]]
+Cách thức tấn công:
+[[Phát âm thanh tần số thấp, cường độ cao]]
+[[Đâm]]
+
+
+:: Quân khu 18 [Thông-tin] {"position":"2325,600","size":"100,100"}
+Quân Khu 18 là một khu quân sự. Sau sự kiện Dark Word, đó là nơi cứu tất cả mọi người, các quân nhân lấy tai nghe, điện thoại, sạc dự phòng,.... để tránh mọi người bị đồng hóa
+
+
+
+:: Start {"position":"1850,1375","size":"100,100"}
+Bạn có thể tra cứu các phím điều khiển hoặc thông tin về những thứ trong game tại đây:
+[[Hướng dẫn]]
+[[Thông tin]]
+
+
+:: Súng lục [Thông-tin] {"position":"3050,850","size":"100,100"}
+Vũ khí cầm tay sử dụng đạn nhặt được để tự vệ và bắn lùi quái Obsidian khi xuống xe di chuyển.
+
+Chỉ số:
+Tên: Glock 19
+Sát thương: 100 (tính theo game)
+Khoảng cách: hiệu quả dưới 50 mét
+Thời gian thay đạn: 3 giây
+Tốc độ bắn: 0,4 giây/phát (Chương 5: 0,8 giây/phát)
+Hiển thị trên màn hình: số viên đạn trong súng / số viên đạn mang theo (ví dụ 6/12, đếm theo viên, không theo băng)
+
+
+:: Thanh Não [Thông-tin] {"position":"1925,700","size":"100,100"}
+Thanh Não (Brain Sync) cho biết mức độ nhân vật bị Lời Thì Thầm đồng hóa. Chạm 100% = Game Over.
+
+Tốc độ thay đổi (có thể chỉnh khi test):
+- Bật nhạc điện thoại: giảm khoảng 1%/giây
+- Tắt nhạc hoặc hết pin: tăng khoảng 2%/giây
+- Trúng đòn sóng âm của quái: tăng ngay 15%
+
+Biểu hiện theo mức:
+- Từ 50%: màn hình nhiễu, Lời Thì Thầm văng vẳng
+- Từ 75%: tầm nhìn mờ dần, điều khiển hơi trễ
+- 100%: nhân vật mất trí, biến thành quái vật (Game Over)
+
+
+:: Thiết bị phát âm thanh [Thông-tin] {"position":"2625,1325","size":"100,100"}
+Thiết bị phát âm thanh (điện thoại, loa, đài, TV) vẫn hoạt động bình thường, Dark Word không xâm nhập vào chúng. Tuy nhiên, quái Obsidian có mục tiêu là phá hủy mọi thứ tạo ra âm thanh hoặc chuyển động, nhằm loại bỏ mọi mối nguy hoặc đồng hóa đối tượng. Vì vậy loa, đài, TV ở các vùng quê hầu hết đã bị đập nát, và điện thoại của bạn cũng là mục tiêu của chúng.
+
+
+:: Tháo tai nghe [Hướng-dẫn] {"position":"1625,700","size":"100,100"}
+Rất nguy hiểm: Thanh Não sẽ tăng dần theo thời gian (khoảng 2%/giây). Đổi lại, bạn nghe được âm thanh bên ngoài để nhận biết vị trí quái vật, nhạc tắt và pin điện thoại ngừng giảm cho đến khi bạn đeo tai nghe lại. Từ Chương 2, khi tắt nhạc bạn còn nghe được tiếng chuông gió của các Hộp tiếp tế ở gần.
+[[Xem thêm về Thanh Não ->Thanh Não]]
+[[Xem thêm về Hộp tiếp tế ->Hộp tiếp tế]]
+
+
+:: Thông tin [Thông-tin] {"position":"2625,1050","size":"100,100"}
+Nơi lưu trữ các thông tin chi tiết về thế giới và thực thể (được mở khóa dần theo chương):
+[[Người chơi]]
+[[Điện thoại]]
+[[Xe]]
+[[Can xăng]]
+[[Đồ ăn]]
+[[Túi đồ]]
+[[Súng lục]]
+[[Băng đạn]]
+[[Pin dự phòng]]
+[[Thanh Não]]
+[[Dark Word]]
+[[Quái vật Obsidian]]
+[[Thiết bị phát âm thanh]]
+[[Hộp tiếp tế]]
+[[Boss]]
+[[Thời gian trong game]]
+[[Lưu game và Game Over]]
+[[Quân khu 18]]
+
+
+:: Thông tin về người chơi [Thông-tin] {"position":"2200,750","size":"100,100"}
+Giới tính: Nữ
+Nghề nghiệp: Nhân viên văn phòng
+Nơi sinh sống: Thành phố
+Quê quán: Một vùng quê ngoại ô
+
+Hoàn cảnh:
+Cô là một nhân viên văn phòng, làm việc trong môi trường công sở có cường độ cao và thường xuyên chịu áp lực từ công việc.
+
+Gia đình:
+Sau khi ba mẹ qua đời, cô được để lại một căn nhà ở quê cùng những đồ vật gắn liền với gia đình. Cô rất trân trọng căn nhà và những kỷ vật mà ba mẹ để lại. Dù sống và làm việc ở thành phố, mỗi năm cô vẫn trở về quê một lần để dọn dẹp và chăm sóc căn nhà.
+
+Tính cách:
+Nhút nhát, ít chủ động trong giao tiếp và thường có xu hướng chịu đựng áp lực một mình. Tuy nhiên, cô là người kiên cường, có trách nhiệm và luôn cố gắng hoàn thành những việc mình đã đảm nhận.
+
+Thói quen:
+Cô có thói quen nghe nhạc bằng điện thoại và tai nghe mỗi đêm trước khi ngủ, trong đó có những bài hát ba mẹ từng hay mở. Âm nhạc giúp cô thư giãn và tạm thời quên đi những áp lực trong công việc cũng như cuộc sống.
+
+
+:: Thời gian trong game [Thông-tin] {"position":"2350,1300","size":"100,100"}
+Thời gian trong game trôi nhanh hơn thời gian thật: 10 phút chơi thật tương đương 1 giờ trong game. Vì vậy một lần sạc đầy điện thoại (24 giờ trong game) kéo dài khoảng 4 giờ chơi, và quãng đường đi bộ khoảng 302 km (75 giờ trong game, tức khoảng 12,6 giờ chơi thật). Khi lái xe (tối đa 80 km/h), mỗi 100 km mất khoảng 12,5 phút chơi thật.
+Riêng hồi chiêu, tụ lực, nạp đạn, choáng, nghỉ sau khi chạy và đồng hồ Chương 5 tính theo giây thật.
+
+
+:: Túi đồ [Thông-tin] {"position":"2125,575","size":"100,100"}
+Nơi lưu trữ vật phẩm của người chơi (mở bằng phím I). Túi đồ có giới hạn chỉ chứa được 15kg, mỗi thứ có cân nặng riêng, hãy chú ý trước khi bỏ vào túi.
+
+Cân nặng tham khảo:
+- Đồ ăn: 0,5kg
+- Băng đạn: 0,3kg
+- Can xăng: 4kg
+- Pin dự phòng: 0,5kg
+- Súng lục: 0,7kg
+
+
+:: Vứt vật phẩm [Hướng-dẫn] {"position":"1150,1525","size":"100,100"}
+Bạn có thể vứt bất kỳ vật phẩm nào để tránh mang quá nhiều đồ (giới hạn 15 kg).
+
+
+:: Weakest boss [Thông-tin] {"position":"2375,1475","size":"100,100"}
+Là con boss yếu nhất, giúp người chơi làm quen với cơ chế chơi. Chỉ số và chiêu thức giống quái bình thường, nhưng chúng chủ động tìm người chơi, tốc độ nhanh hơn và máu gấp 10 lần.
+
+Chỉ số:
+Máu: 500 (cần 5 phát Glock trúng; khác quái thường, boss không nhân 3 máu khi tụ lực)
+Tốc độ trôi: 5km/h
+Hai chiêu: Tấn công bằng tần số và đâm
+
+
+:: Xe [Thông-tin] {"position":"2775,725","size":"100,100"}
+Chiếc xe con (Sedan) của gia đình, dùng để di chuyển nhanh trên hành trình hướng về Quân Khu 18 (còn 500 km). Xe vẫn chạy tốt và có cổng sạc để sạc điện thoại (chỉ sạc được khi xe còn xăng).
+
+Xe chỉ có 1 chỉ số duy nhất là Thanh Xăng (tụt dần khi lái xe, hết xăng thì xe dừng hoàn toàn). Khi ở trên xe sẽ hiển thị thanh xăng. Bạn cũng có thể cất đồ trên xe. Xe chỉ chạy được trên đường, không đi được trên các địa hình khác. Tiếng động cơ thu hút quái Obsidian, nên đừng dừng xe quá lâu ở nơi đông quái.
+
+Chỉ số:
+Dung tích bình xăng: 40 lít
+Mức tiêu thụ: 10km/lít (đầy bình đi được khoảng 400 km)
+Tốc độ tối đa: 80km/h
+Sức chứa tối đa: 10 vật phẩm
+
+
+:: Zombies boss [Thông-tin] {"position":"2925,1525","size":"100,100"}
+Zombies boss không phải một cá thể mà là cả một bầy quái Obsidian hình người. Khác với quái thường, chúng có tri giác: chúng bắt được nhịp thở dốc và tiếng tim đập của một con mồi đã kiệt sức, rồi tập hợp lại để phối hợp bao vây.
+
+Đây không phải trận đánh để chiến thắng mà là màn sinh tồn: người chơi phải cầm cự khoảng 60 giây cho đến khi tiếng loa của Quân Khu 18 vọng tới và quân đội đến giải cứu.
+
+Bối cảnh: cô vừa kiệt sức sau trận Huge boss hoặc sau chặng đi bộ dài, chỉ còn 1 km tới Quân Khu 18 nhưng bị bầy quái bao vây nên không đi tiếp được.
+
+Debuff của người chơi trong cảnh này:
+- Tốc độ đi 2km/h, chạy nước rút 4km/h (một nửa bình thường)
+- Tầm nhìn thu hẹp một nửa
+- Tốc độ bắn chậm đi một nửa (vẫn bắn được, dùng để mở đường chứ không diệt hết bầy)
+
+Thông tin chỉ số:
+Số lượng: vô số
+Máu: 100/cá thể
+Tốc độ trôi: 3km/h (nhanh hơn lúc cô đi bộ, chậm hơn lúc cô đang chạy; khi cô phải nghỉ 10 giây, bầy quái sẽ áp sát)
+Chiêu thức: tấn công bằng tần số và đâm
+
+
+:: Đeo tai nghe [Hướng-dẫn] {"position":"1650,1025","size":"100,100"}
+Bật nhạc kích hoạt "Màng Chắn Âm Thanh" (Audio Masking), giúp não tập trung vào âm nhạc thay vì Lời Thì Thầm của Dark Word, nên bạn không bị đồng hóa. Thanh Não sẽ giảm dần (khoảng 1%/giây).
+
+Đổi lại, bạn không nghe được âm thanh bên ngoài (trạng thái "điếc") và pin điện thoại sẽ tụt dần theo thời gian.
+[[Xem thêm về Thanh Não ->Thanh Não]]
+
+
+:: Điện thoại [Thông-tin] {"position":"2475,650","size":"100,100"}
+Chiếc điện thoại của nhân vật. Cô dùng nó để nghe nhạc qua tai nghe, thói quen có từ trước thảm họa. Điện thoại không bị Dark Word xâm nhập, nó chỉ là một chiếc máy phát nhạc bình thường, nhưng trong thế giới này nó trở thành vật bảo vệ tâm trí quan trọng nhất.
+
+Khi bật nhạc, não chỉ ưu tiên xử lý âm nhạc nên không còn để ý đến Lời Thì Thầm (Audio Masking). Đổi lại, điện thoại tiêu tốn pin và nhân vật bị "điếc" với âm thanh môi trường. Điện thoại cũng phát ra âm thanh nên là mục tiêu của quái Obsidian. Khi ngồi trong xe còn xăng, điện thoại tự sạc qua cổng sạc của xe (xe hết xăng thì không sạc được). Khi không còn xe, dùng Pin dự phòng (phím P, mở khóa từ Chương 3).
+
+Chỉ số:
+Thời lượng pin: 24 giờ trong game (khoảng 4 giờ chơi thật), ban đầu 100%
+Sạc từ xe: tự động sạc đầy khi ngồi trong xe còn xăng (xe hết xăng thì không sạc)
+Sạc từ pin dự phòng: một Pin dự phòng sạc đầy điện thoại được khoảng 3 lần
+
+
+:: Đâm [Thông-tin] {"position":"2950,1325","size":"100,100"}
+Quái vật lao tới, gây giảm 50hp của nhân vật.
+
+
+:: Đồ ăn [Thông-tin] {"position":"3075,975","size":"100,100"}
+Dùng để hồi phục thanh máu, rải rác trong nhà, có tỷ lệ xuất hiện cao trong tủ lạnh. Mỗi vùng có đồ ăn đặc trưng: Chương 1 là dưa hấu, Chương 2 là cá (các vùng sau chưa quyết định).
+
+Chỉ số:
+Hồi phục: 10% máu mỗi món
+Cân nặng: 0,5kg
+
+
+:: Đứng yên chịu trận [Thông-tin] {"position":"3450,1600","size":"100,100"}
+Nếu không nhấn Spacebar và không bật lại nhạc, Thanh Não sẽ tăng liên tục (2%/giây) đến 100%, dẫn đến Game Over. Quái vật còn có thể dùng đòn Đâm (-50hp) khi bạn đang choáng.
+
+
+:: Điều khiển cảm ứng [Hướng-dẫn] {"position":"700,900","size":"100,100"}
+Trên điện thoại, bạn điều khiển bằng màn hình cảm ứng:
+- Bên trái: cần điều khiển ảo (joystick), đẩy hết cỡ là chạy.
+- Bên phải: nút Bắn (tự ngắm quái gần nhất), Nhạc, Tương tác (E), Né (Q).
+- Góc trên: Túi đồ, Đèn pin, Nạp đạn, Sạc.
+- Khi bị choáng: bấm liên tục vào nút lớn hiện trên màn hình (thay cho Spacebar).
+

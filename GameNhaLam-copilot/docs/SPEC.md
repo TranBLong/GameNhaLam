@@ -1,0 +1,36 @@
+# SPEC rút gọn: Mở đầu chơi được = Chương 1
+Top-down pixel, kinh dị sinh tồn. Nhân vật nữ, nghe nhạc để chống "Lời Thì Thầm".
+
+## Quy đổi
+- 16 px = 1 m (tầm đánh). Đi 64 px/s, chạy 128, quái 32, Weakest 80.
+- 10 phút thực = 1 giờ game. Quãng đường "Còn X km" tính theo giờ game: đi 4 km/h, chạy 8, xe 80. Xe trên map: 256 px/s.
+
+## Người chơi
+- HP 100, Thanh Não 0%, pin 100%. Túi tối đa 15 kg.
+- Chạy (Shift) tối đa 5 s, sau đó 10 s không chạy được.
+- Q: lướt 48 px, hồi 5 s. F: đèn pin. I: túi. E: nhặt/tương tác/lên xuống xe.
+- Chuột phải: bật/tắt nhạc. Bật: Não -1%/s, pin tụt (100% = 14400 s). Tắt hoặc hết pin: Não +2%/s.
+- Não >=50%: nhiễu màn hình; >=75%: mờ, điều khiển trễ; 100%: thua. HP 0: thua.
+
+## Súng (Glock 19)
+- Sát thương 100, tầm 800 px, 15 viên/băng, 0,4 s/phát, R nạp 3 s. Lúc nhặt: 6 trong súng, 12 mang theo.
+
+## Quái thường
+- HP 50, đi lang thang, phát hiện âm thanh/chuyển động trong 32 px.
+- Sóng âm (85%): tụ 3 s (HP x3 = 150, đứng yên), tầm 80 px, sau đó đứng 3 s. Trúng: choáng 1,5-2 s, tắt nhạc, Não +15%, không mất HP. Giã Space 8 lần để thoát sớm.
+- Đâm (15%): chuẩn bị 1 s, lao tối đa 80 px, -50 HP, nghỉ 3 s.
+
+## Boss Weakest
+- HP 500 (không x3 khi tụ lực), chủ động tìm người chơi, 2 chiêu như quái thường.
+
+## Vật phẩm
+- Đồ ăn +10 HP, 0,5 kg. Băng đạn 15 viên, 0,3 kg. Can xăng 5 L, 4 kg. Pin dự phòng 0,5 kg (chưa dùng ở Chương 1). Súng 0,7 kg.
+- Chương 1 rải: 2 can xăng, 3 đồ ăn (dưa hấu), 1 băng đạn ngoài trời.
+
+## Xe
+- Bình 40 L, 10 km/L, bắt đầu 0 L. Đứng cạnh xe giữ E 3 s để đổ 1 can. Chỉ chạy trên đường.
+- Ngồi trong xe còn xăng: điện thoại được sạc.
+
+## Mục tiêu Chương 1
+- Bắt đầu còn 500 km, đi 53 km tới Chương 2. Gặp Weakest ở cuối.
+- Lưu (localStorage): đầu chương, sau khi hạ quái đầu tiên, trước khu boss.
