@@ -33,6 +33,7 @@ export class PhoneSystem {
   private readonly musicKey: Phaser.Input.Keyboard.Key
   private readonly hud: PhoneHud
   private readonly musicAudio = new Audio(walkmanMusicUrl)
+  private musicSilencedByAttack = false
   isGameOver = false
 
   constructor(
@@ -40,6 +41,8 @@ export class PhoneSystem {
     private readonly player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
     private readonly isInventoryOpen: () => boolean,
     initialState?: PhoneState,
+    enableMusicKey = false,
+    private readonly onRetry?: () => void,
   ) {
     const keyboard = scene.input.keyboard
     if (!keyboard) {
@@ -65,6 +68,9 @@ export class PhoneSystem {
         this.musicEnabled = false
       })
     }
+    if (enableMusicKey) {
+      scene.input.on(Phaser.Input.Events.POINTER_DOWN, this.handleMusicPointer, this)
+    }
     scene.game.canvas.addEventListener('contextmenu', this.preventContextMenu)
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.onShutdown, this)
   }
@@ -80,7 +86,6 @@ export class PhoneSystem {
       musicEnabled: this.musicEnabled,
     }
   }
-
   update(deltaSeconds: number): void {
     if (Phaser.Input.Keyboard.JustDown(this.musicKey)) {
       this.toggleMusic()
@@ -109,17 +114,18 @@ export class PhoneSystem {
       this.showGameOver(this.hp <= 0 ? 'Bạn đã gục ngã.' : 'Lời Thì Thầm đã lấn át bạn.')
     }
   }
-
   heal(amount: number): void { this.hp = Math.min(PLAYER_MAX_HP, this.hp + amount) }
   takeDamage(amount: number): void { this.hp = Math.max(0, this.hp - amount) }
   receiveWaveAttack(brainGain: number): void {
     this.stopMusic()
+    this.musicSilencedByAttack = true
     this.mind = Math.min(MIND_GAME_OVER_PERCENT, this.mind + brainGain)
   }
   chargeBattery(percent: number): void {
     this.battery = Math.min(PLAYER_INITIAL_BATTERY, this.battery + percent)
   }
   chargePhone(deltaSeconds: number): void { this.battery = Math.min(PLAYER_INITIAL_BATTERY, this.battery + CAR_PHONE_CHARGE_PERCENT_PER_SECOND * deltaSeconds) }
+
   updateHud(
     distanceKm: number | undefined,
     sprintStatus: string,
@@ -151,37 +157,44 @@ export class PhoneSystem {
   private updateInterference(): void {
     this.hud.updateInterference(this.mind, this.isGameOver)
   }
-
   private toggleMusic(): void {
     if (this.isGameOver || this.isInventoryOpen()) return
     if (this.musicEnabled) {
       this.stopMusic()
     } else if (this.battery > 0) {
+      this.musicSilencedByAttack = false
       this.musicEnabled = true
       void this.musicAudio.play().catch(() => {
         this.musicEnabled = false
       })
     }
   }
-
+  private handleMusicPointer(pointer: Phaser.Input.Pointer): void {
+    if (
+      pointer.button !== 2 || !this.musicSilencedByAttack ||
+      this.battery <= 0 || this.isInventoryOpen()
+    ) return
+    this.toggleMusic()
+  }
   private stopMusic(): void {
     this.musicEnabled = false
     this.musicAudio.pause()
     this.musicAudio.currentTime = 0
   }
-
   private showGameOver(message: string): void {
     this.isGameOver = true
     this.player.setVelocity(0, 0)
     this.stopMusic()
-    this.hud.showGameOver(message, () => this.scene.scene.restart())
+    this.hud.showGameOver(
+      message,
+      this.onRetry ?? (() => this.scene.scene.restart()),
+    )
   }
-
   private preventContextMenu = (event: MouseEvent): void => event.preventDefault()
-
   private onShutdown(): void {
     this.stopMusic()
     this.scene.game.canvas.style.filter = ''
     this.scene.game.canvas.removeEventListener('contextmenu', this.preventContextMenu)
+    this.scene.input.off(Phaser.Input.Events.POINTER_DOWN, this.handleMusicPointer, this)
   }
 }

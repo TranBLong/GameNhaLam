@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
 import type { PhoneSystem } from './PhoneSystem'
+import { distanceToSegment } from '../chapter3/CombatGeometry'
 import {
   MAP_HEIGHT,
   MAP_WIDTH,
@@ -33,6 +34,7 @@ type Gunshot = { start: Phaser.Math.Vector2; end: Phaser.Math.Vector2; damage: n
 
 export class MonsterCombat {
   private chargeTarget?: Phaser.Math.Vector2
+  private destroyed = false
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -73,6 +75,13 @@ export class MonsterCombat {
     } else if (this.monster.state === 'wave-recover' || this.monster.state === 'charge-recover') {
       this.updateRecovery(deltaSeconds)
     }
+  }
+
+  destroy(): void {
+    if (this.destroyed) return
+    this.destroyed = true
+    this.scene.events.off('gunshot', this.onGunshot, this)
+    this.scene.events.off(Phaser.Scenes.Events.SHUTDOWN, this.onShutdown, this)
   }
 
   private updateWave(deltaSeconds: number): void {
@@ -146,7 +155,12 @@ export class MonsterCombat {
     }
     if (
       this.canTakeDamage() &&
-      this.distanceToSegment(this.monster.root, shot.start, shot.end) <= this.monster.body.radius
+      distanceToSegment(
+        this.monster.root.x,
+        this.monster.root.y,
+        shot.start,
+        shot.end,
+      ) <= this.monster.body.radius
     ) {
       const defeated = this.applyDamage
         ? this.applyDamage(shot.damage)
@@ -155,6 +169,7 @@ export class MonsterCombat {
         this.monster.state = 'dead'
         this.monster.root.destroy()
         this.scene.events.emit(this.defeatedEvent)
+        this.destroy()
         return
       }
     }
@@ -170,29 +185,7 @@ export class MonsterCombat {
     }
   }
 
-  private distanceToSegment(
-    point: Phaser.GameObjects.Container,
-    start: Phaser.Math.Vector2,
-    end: Phaser.Math.Vector2,
-  ): number {
-    const segment = end.clone().subtract(start)
-    const lengthSq = segment.lengthSq()
-    const projection = lengthSq === 0
-      ? 0
-      : Phaser.Math.Clamp(
-          ((point.x - start.x) * segment.x + (point.y - start.y) * segment.y) / lengthSq,
-          0,
-          1,
-        )
-    return Phaser.Math.Distance.Between(
-      point.x,
-      point.y,
-      start.x + projection * segment.x,
-      start.y + projection * segment.y,
-    )
-  }
-
   private onShutdown(): void {
-    this.scene.events.off('gunshot', this.onGunshot, this)
+    this.destroy()
   }
 }

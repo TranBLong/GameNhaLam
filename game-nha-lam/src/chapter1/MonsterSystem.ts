@@ -23,11 +23,12 @@ export class MonsterSystem {
   private readonly combats: MonsterCombat[]
   private stunRemaining = 0
   private spacePresses = 0
+  private requiresSpaceToEscape = false
 
   constructor(
-    scene: Phaser.Scene,
+    private readonly scene: Phaser.Scene,
     private readonly player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
-    phone: PhoneSystem,
+    private readonly phone: PhoneSystem,
     firstMonsterDefeated = false,
     spawnPositions: ReadonlyArray<{ x: number; y: number }> = [
       { x: MAP_WIDTH / 2, y: ROAD_Y },
@@ -38,36 +39,13 @@ export class MonsterSystem {
       throw new Error('Keyboard input is unavailable')
     }
     this.spaceKey = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE)
-    this.monsters = spawnPositions.map(({ x, y }) => {
-      const warning = scene.add.circle(0, 0, MONSTER_WAVE_RANGE_PX, 0xa82fd1, 0.3)
-      warning.setVisible(false)
-      const body = scene.add.circle(0, 0, MONSTER_HITBOX_RADIUS_PX, 0x7d3445)
-      const label = scene.add.text(0, 0, 'Quái', {
-        fontFamily: 'monospace',
-        fontSize: '14px',
-        color: '#ffffff',
-      }).setOrigin(0.5)
-      const root = scene.add.container(x, y, [warning, body, label]).setDepth(3)
-      const monster: MonsterActor = {
-        root,
-        body,
-        warning,
-        target: new Phaser.Math.Vector2(x, y),
-        state: firstMonsterDefeated ? 'dead' : 'wander',
-        hp: MONSTER_MAX_HP,
-        timer: 0,
-        alerted: false,
-      }
-      if (firstMonsterDefeated) root.destroy()
-      return monster
-    })
-    this.combats = this.monsters.map((monster) =>
-      new MonsterCombat(scene, player, phone, monster, (duration) => this.stun(duration)),
-    )
+    this.monsters = []
+    this.combats = []
+    spawnPositions.forEach(({ x, y }) => this.addMonster(x, y, firstMonsterDefeated))
   }
 
   get isPlayerStunned(): boolean {
-    return this.stunRemaining > 0
+    return this.stunRemaining > 0 || this.requiresSpaceToEscape
   }
 
   get status(): string {
@@ -100,12 +78,63 @@ export class MonsterSystem {
     })
   }
 
-  private stun(duration: number): void {
+  private stun(duration: number, requireSpace = false): void {
+    if (this.requiresSpaceToEscape && !requireSpace) return
     this.stunRemaining = duration
     this.spacePresses = 0
+    this.requiresSpaceToEscape = requireSpace
   }
 
-  applyStun(duration: number): void { this.stun(duration) }
+  applyStun(duration: number, requireSpace = false): void {
+    this.stun(duration, requireSpace)
+  }
+
+  addMonster(x: number, y: number, defeated = false, startY = y): void {
+    const warning = this.scene.add.circle(0, 0, MONSTER_WAVE_RANGE_PX, 0xa82fd1, 0.3)
+      .setVisible(false)
+    const body = this.scene.add.circle(0, 0, MONSTER_HITBOX_RADIUS_PX, 0x7d3445)
+    const label = this.scene.add.text(0, 0, 'Quái', {
+      fontFamily: 'monospace',
+      fontSize: '14px',
+      color: '#ffffff',
+    }).setOrigin(0.5)
+    const root = this.scene.add.container(x, startY, [warning, body, label]).setDepth(3)
+    const monster: MonsterActor = {
+      root,
+      body,
+      warning,
+      target: new Phaser.Math.Vector2(x, y),
+      state: defeated ? 'dead' : 'wander',
+      hp: MONSTER_MAX_HP,
+      timer: 0,
+      alerted: false,
+    }
+    this.monsters.push(monster)
+    if (defeated) root.destroy()
+    else if (startY !== y) {
+      this.scene.tweens.add({ targets: root, y, duration: 700, ease: 'Quad.easeIn' })
+    }
+    this.combats.push(new MonsterCombat(
+      this.scene,
+      this.player,
+      this.phone,
+      monster,
+      (duration) => this.stun(duration),
+    ))
+  }
+
+  clear(): void {
+    this.stunRemaining = 0
+    this.requiresSpaceToEscape = false
+    this.monsters.forEach((monster, index) => {
+      monster.state = 'dead'
+      this.scene.tweens.killTweensOf(monster.root)
+      monster.root.destroy()
+      this.combats[index].destroy()
+    })
+    this.monsters.length = 0
+    this.combats.length = 0
+  }
 
   private updateStun(deltaSeconds: number): void {
     if (!this.isPlayerStunned) {
@@ -115,9 +144,12 @@ export class MonsterSystem {
       this.spacePresses += 1
       if (this.spacePresses >= MONSTER_STUN_ESCAPE_SPAM_COUNT) {
         this.stunRemaining = 0
+        this.requiresSpaceToEscape = false
       }
     }
-    this.stunRemaining = Math.max(0, this.stunRemaining - deltaSeconds)
+    if (!this.requiresSpaceToEscape) {
+      this.stunRemaining = Math.max(0, this.stunRemaining - deltaSeconds)
+    }
   }
 
   private updateWander(

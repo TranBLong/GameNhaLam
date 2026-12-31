@@ -76,6 +76,10 @@ export class InventorySystem {
     return this.worldItems.state
   }
 
+  restoreWorldItems(items: WorldItemState[]): void {
+    this.worldItems.replace(items)
+  }
+
   placeGunNearPlayer(): void {
     // TODO: specify Glock's chapter location in SPEC.md.
     this.worldItems.add(
@@ -178,7 +182,6 @@ export class InventorySystem {
     this.message = `Đã ăn ${this.itemLabels.food}: +${FOOD_HP_RESTORE} HP`
     this.drawMenu()
   }
-
   private dropItem(item: Item): void {
     this.items.splice(this.items.indexOf(item), 1)
     if (item.kind === 'gun') {

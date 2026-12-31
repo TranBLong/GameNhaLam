@@ -68,6 +68,11 @@ export class WorldItemStore {
     item.label.destroy()
   }
 
+  replace(items: WorldItemState[]): void {
+    this.items.slice().forEach((item) => this.remove(item))
+    items.forEach((item) => this.add(item.kind, item.x, item.y, item.id))
+  }
+
   get state(): WorldItemState[] {
     return this.items.map((item) => ({
       id: item.id,
