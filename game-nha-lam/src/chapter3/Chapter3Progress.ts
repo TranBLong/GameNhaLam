@@ -1,6 +1,8 @@
 import type Phaser from 'phaser'
+import type { ChapterRunState } from '../ChapterRunState'
 import type { Chapter3Checkpoint } from './Chapter3CheckpointStore'
 import { Chapter3CheckpointStore } from './Chapter3CheckpointStore'
+import { ProgressStore } from '../ProgressStore'
 import type { Chapter3Systems } from './Chapter3Systems'
 import type { Chapter3Environment } from './Chapter3Environment'
 import {
@@ -35,17 +37,13 @@ export class Chapter3Progress {
     systems: Chapter3Systems,
     environment: Chapter3Environment,
   ): void {
+    if (checkpoint === 'chapter-complete') new ProgressStore().complete(3)
     this.store.save({
       checkpoint,
       x: player.x,
       y: player.y,
       remainingDistanceKm: this.remainingDistanceKm,
-      state: {
-        phone: systems.phone.state,
-        gun: systems.gun.state,
-        inventory: systems.inventory.carriedItems,
-        vehicle: systems.vehicle.state,
-      },
+      state: this.runState(systems),
       worldItems: systems.inventory.remainingWorldItems,
       openedSupplyBoxes: environment.openedSupplyBoxes,
       openingShown: this.openingShown,
@@ -53,5 +51,14 @@ export class Chapter3Progress {
       vehicleBroken: this.vehicleBroken,
       bossDefeated: this.bossDefeated,
     })
+  }
+
+  runState(systems: Chapter3Systems): ChapterRunState {
+    return {
+      phone: systems.phone.state,
+      gun: systems.gun.state,
+      inventory: systems.inventory.carriedItems,
+      vehicle: systems.vehicle.state,
+    }
   }
 }

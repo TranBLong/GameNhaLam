@@ -23,10 +23,11 @@ Là con boss duy nhất có giáp, phải phá vỡ bộ giáp mới có thể t
 Chỉ số:
 Giáp: 600
 Thời gian choáng: 3 giây
-Hồi giáp: khi hết giáp, sau đó giáp hồi từ từ
+Hồi giáp: sau 3 giây không nhận sát thương, hồi 25 giáp/giây khi giáp chưa đầy
 Máu: 1500
 Tốc độ trôi: 1km/h
 Hai chiêu: Tấn công bằng tần số và đâm
+Đòn bắn phụ: trong tầm 480px, mỗi 5 giây có 50% xác suất bắn hitscan gây 50 sát thương
 
 
 :: Beast boss [Thông-tin] {"position":"2675,1550","size":"100,100"}

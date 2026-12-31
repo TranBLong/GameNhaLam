@@ -22,6 +22,7 @@ import {
 
 const OPENING_DIALOGUE = 'Lại về đây rồi... Mong là nhà còn đứng vững.'
 const CAR_DIALOGUE = 'Cái gì vừa lướt qua vậy? Nhanh quá, mình không nhìn kịp... Xe hỏng rồi. Đành đi bộ thôi.'
+
 export class Chapter3Scene extends Phaser.Scene {
   private player!: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody
   private systems!: Chapter3Systems
@@ -32,21 +33,21 @@ export class Chapter3Scene extends Phaser.Scene {
   private readonly checkpointStore = new Chapter3CheckpointStore()
   private incomingState?: ChapterRunState
   private loadedCheckpoint?: Chapter3Checkpoint
-
   constructor() {
     super('Chapter3')
   }
-
   init(data: unknown): void {
     this.incomingState = isChapterRunState(data) ? data : undefined
     this.loadedCheckpoint = isChapter3Checkpoint(data) ? data : undefined
   }
   create(): void {
     const checkpoint = this.loadedCheckpoint ??
-      (!this.incomingState ? this.checkpointStore.load() ?? undefined : undefined)
+      (!this.incomingState
+        ? this.checkpointStore.load() ?? undefined
+        : undefined)
     this.progress.restore(checkpoint)
     if (this.progress.chapterComplete) {
-      this.scene.start('Chapter4')
+      this.scene.start('Chapter4', checkpoint?.state ?? this.incomingState)
       return
     }
     this.physics.world.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
@@ -94,7 +95,6 @@ export class Chapter3Scene extends Phaser.Scene {
       () => this.continueChapter4(),
     )
   }
-
   update(_time: number, delta: number): void {
     if (this.progress.chapterComplete) return
     const { phone, flashlight, vehicle, inventory, monsters, boss, gun, controls } = this.systems
@@ -187,9 +187,10 @@ export class Chapter3Scene extends Phaser.Scene {
 
   private continueChapter4(): void {
     if (this.progress.chapterComplete) return
+    const state = this.progress.runState(this.systems)
     this.progress.chapterComplete = true
     this.saveCheckpoint('chapter-complete')
-    this.scene.start('Chapter4')
+    this.scene.start('Chapter4', state)
   }
 
   private saveCheckpoint(checkpoint: Chapter3Checkpoint['checkpoint']): void {

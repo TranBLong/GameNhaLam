@@ -5,6 +5,7 @@ import { Chapter2Environment } from './chapter2/Chapter2Environment'
 import { createChapter2Systems } from './chapter2/Chapter2Systems'
 import type { Chapter2Systems } from './chapter2/Chapter2Systems'
 import { drawTemporaryMap } from './TemporaryMap'
+import { ProgressStore } from './ProgressStore'
 import {
   Chapter2CheckpointStore,
   isChapter2Checkpoint,
@@ -45,6 +46,7 @@ export class Chapter2Scene extends Phaser.Scene {
 
   create(): void {
     this.transitionStarted = false
+    if (this.incomingState) new ProgressStore().complete(1)
     if (!this.incomingState && !this.loadedCheckpoint) {
       this.loadedCheckpoint = this.checkpointStore.load() ?? undefined
     }
@@ -149,6 +151,7 @@ export class Chapter2Scene extends Phaser.Scene {
 
   private finishChapter(): void {
     this.chapterComplete = true
+    new ProgressStore().complete(2)
     this.player.setVelocity(0, 0)
     this.saveCheckpoint('chapter-complete')
     this.showChapterComplete()

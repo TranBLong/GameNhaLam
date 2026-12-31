@@ -122,6 +122,7 @@ export const CHAPTER2_LANDMARK_XS = [400, 760, 1120, 1480, 2520] as const
 export const CHAPTER2_LANDMARK_Y = ROAD_Y - ROAD_HEIGHT / 2 - 54
 export const CHAPTER2_SAVE_STORAGE_KEY = 'game-nha-lam-chapter2'
 export const CHAPTER3_SAVE_STORAGE_KEY = 'game-nha-lam-chapter3'
+export const PROGRESSION_STORAGE_KEY = 'game-nha-lam-progression'
 export const CHAPTER3_FUEL_CANS = 1
 export const CHAPTER3_FOOD_ITEMS = 4
 export const CHAPTER3_AMMO_MAGAZINES = 3
@@ -151,3 +152,24 @@ export const ARMOR_BOSS_STUN_SECONDS = 3
 export const ARMOR_BOSS_HITBOX_RADIUS_PX = 20
 // TODO: define landmark interaction range in SPEC.md.
 export const CHAPTER2_INTERACTION_RANGE_PX = PIXELS_PER_METER * 10
+
+export const BEAST_BOSS_MAX_HP = 300
+export const BEAST_BOSS_SPEED_KM_PER_HOUR = 12
+export const BEAST_BOSS_SPEED_PX_PER_SECOND =
+  (WEAKEST_SPEED_PX_PER_SECOND / WEAKEST_SPEED_KM_PER_HOUR) *
+  BEAST_BOSS_SPEED_KM_PER_HOUR
+export const BEAST_CHARGE_SPEED_KM_PER_HOUR = 100
+export const BEAST_CHARGE_SPEED_PX_PER_SECOND =
+  (WEAKEST_SPEED_PX_PER_SECOND / WEAKEST_SPEED_KM_PER_HOUR) *
+  BEAST_CHARGE_SPEED_KM_PER_HOUR
+export const BEAST_CHARGE_DISTANCE_PX = PIXELS_PER_METER * 5
+export const BEAST_CHARGE_PREPARE_SECONDS = 1
+export const BEAST_CHARGE_RECOVERY_SECONDS = 1
+export const BEAST_CHARGE_CHANCE_PERCENT = 90
+export const BEAST_WAVE_RANGE_PX = PIXELS_PER_METER * 5
+export const BEAST_WAVE_EFFECT_RADIUS_PX = PIXELS_PER_METER
+export const BEAST_WAVE_CHARGE_SECONDS = 1
+export const BEAST_WAVE_RECOVERY_SECONDS = 1
+export const BEAST_WAVE_CHANCE_PERCENT = 10
+
+// TODO: Huge Boss and Zombies Boss have no corresponding scene implementation yet.

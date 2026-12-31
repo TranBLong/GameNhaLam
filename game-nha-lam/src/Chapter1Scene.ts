@@ -34,7 +34,6 @@ export class Chapter1Scene extends Phaser.Scene {
   constructor() {
     super('Chapter1')
   }
-
   create(): void {
     this.checkpointStore = new CheckpointStore()
     const checkpoint = this.checkpointStore.load()
