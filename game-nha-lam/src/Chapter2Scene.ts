@@ -32,6 +32,7 @@ export class Chapter2Scene extends Phaser.Scene {
   private remainingDistanceKm = CHAPTER2_INITIAL_DISTANCE_KM
   private bossCheckpointSaved = false
   private chapterComplete = false
+  private transitionStarted = false
 
   constructor() {
     super('Chapter2')
@@ -43,6 +44,7 @@ export class Chapter2Scene extends Phaser.Scene {
   }
 
   create(): void {
+    this.transitionStarted = false
     if (!this.incomingState && !this.loadedCheckpoint) {
       this.loadedCheckpoint = this.checkpointStore.load() ?? undefined
     }
@@ -153,12 +155,37 @@ export class Chapter2Scene extends Phaser.Scene {
   }
 
   private showChapterComplete(): void {
-    this.add.text(GAME_WIDTH / 2, GAME_HEIGHT - 60, 'Hết Chương 2', {
+    this.add.text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 36, 'Hết Chương 2', {
       fontFamily: 'monospace',
       fontSize: '22px',
       color: '#ffffff',
       backgroundColor: '#171b20',
       padding: { x: 16, y: 10 },
     }).setOrigin(0.5).setScrollFactor(0).setDepth(40)
+    const continueButton = this.add.text(
+      GAME_WIDTH / 2,
+      GAME_HEIGHT / 2 + 24,
+      'Tiếp tục Chương 3',
+      {
+        fontFamily: 'monospace',
+        fontSize: '18px',
+        color: '#ffffff',
+        backgroundColor: '#315b46',
+        padding: { x: 16, y: 10 },
+      },
+    ).setOrigin(0.5).setScrollFactor(0).setDepth(41).setInteractive({ useHandCursor: true })
+    continueButton.on('pointerdown', () => {
+      if (this.transitionStarted) return
+      this.transitionStarted = true
+      const state: ChapterRunState = {
+        phone: this.systems.phone.state,
+        gun: this.systems.gun.state,
+        inventory: this.systems.inventory.carriedItems,
+        vehicle: this.systems.vehicle.state,
+      }
+      this.scene.start('Chapter3', state)
+    })
+    continueButton.on('pointerover', () => continueButton.setBackgroundColor('#47785d'))
+    continueButton.on('pointerout', () => continueButton.setBackgroundColor('#315b46'))
   }
 }

@@ -135,10 +135,12 @@ export class InventorySystem {
   }
 
   get hasFuelCan(): boolean { return this.items.some((item) => item.kind === 'fuel') }
+  get hasBackupBatteryPack(): boolean { return this.items.some((item) => item.kind === 'battery') }
   consumeFuelCan(): boolean { return this.consumeItem('fuel') }
   consumeAmmoMagazine(): boolean { return this.consumeItem('ammo') }
+  consumeBackupBatteryPack(): boolean { return this.consumeItem('battery') }
 
-  private consumeItem(kind: 'fuel' | 'ammo'): boolean {
+  private consumeItem(kind: 'fuel' | 'ammo' | 'battery'): boolean {
     const item = this.items.find((candidate) => candidate.kind === kind)
     if (!item) return false
     this.items.splice(this.items.indexOf(item), 1)

@@ -52,6 +52,8 @@ export const GLOCK_INITIAL_MAGAZINE = 6
 export const GLOCK_INITIAL_RESERVE = 12
 
 export const MONSTER_MAX_HP = 50
+// TODO: define monster hitbox size in SPEC.md; shared temporary hitbox.
+export const MONSTER_HITBOX_RADIUS_PX = 20
 export const MONSTER_DETECTION_RADIUS_PX = 32
 export const MONSTER_WAVE_CHANCE_PERCENT = 85
 export const MONSTER_CHARGE_CHANCE_PERCENT = 15
@@ -105,6 +107,10 @@ export const CAR_REFUEL_HOLD_SECONDS = 3
 
 export const CHAPTER2_INITIAL_DISTANCE_KM = 447
 export const CHAPTER2_DESTINATION_DISTANCE_KM = 387
+export const CHAPTER3_INITIAL_DISTANCE_KM = CHAPTER2_DESTINATION_DISTANCE_KM
+export const CHAPTER3_DESTINATION_DISTANCE_KM = 303
+export const CHAPTER3_LENGTH_KM =
+  CHAPTER3_INITIAL_DISTANCE_KM - CHAPTER3_DESTINATION_DISTANCE_KM
 export const CHAPTER2_PLAYER_SPAWN_X = CHAPTER1_PLAYER_SPAWN_X
 export const CHAPTER2_FUEL_CANS = 2
 export const CHAPTER2_FOOD_ITEMS = 5
@@ -115,6 +121,18 @@ export const CHAPTER2_MONSTER_COUNT = 8
 export const CHAPTER2_LANDMARK_XS = [400, 760, 1120, 1480, 2520] as const
 export const CHAPTER2_LANDMARK_Y = ROAD_Y - ROAD_HEIGHT / 2 - 54
 export const CHAPTER2_SAVE_STORAGE_KEY = 'game-nha-lam-chapter2'
+export const CHAPTER3_SAVE_STORAGE_KEY = 'game-nha-lam-chapter3'
+export const CHAPTER3_FUEL_CANS = 1
+export const CHAPTER3_FOOD_ITEMS = 4
+export const CHAPTER3_AMMO_MAGAZINES = 3
+export const CHAPTER3_HOME_X = 2200
+export const CHAPTER3_HOME_Y = 300
+export const CHAPTER3_HOME_WIDTH = 100
+export const CHAPTER3_HOME_HEIGHT = 100
+// TODO: exact supply-box positions are not specified; distribute them along the road.
+export const CHAPTER3_SUPPLY_BOX_XS = [MAP_WIDTH / 3, (MAP_WIDTH * 2) / 3] as const
+// TODO: The battery-pack charge amount is not specified; keep P inactive until defined.
+export const CHAPTER3_BACKUP_BATTERY_CHARGE_PERCENT: number | undefined = undefined
 export const ARMOR_BOSS_ARMOR = 600
 export const ARMOR_BOSS_REGEN_PER_SECOND = 25
 export const ARMOR_BOSS_REGEN_DELAY_SECONDS = 3

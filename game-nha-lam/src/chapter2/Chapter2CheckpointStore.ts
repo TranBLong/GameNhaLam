@@ -43,7 +43,7 @@ export function isChapter2Checkpoint(value: unknown): value is Chapter2Checkpoin
         Number.isFinite(entry.y) &&
         entry.y >= 0 &&
         entry.y <= MAP_HEIGHT &&
-        ['food', 'fuel', 'ammo', 'gun'].includes(String(entry.kind))
+        ['food', 'fuel', 'ammo', 'gun', 'battery'].includes(String(entry.kind))
       )
     })
   )

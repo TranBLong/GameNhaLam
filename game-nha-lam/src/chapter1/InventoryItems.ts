@@ -1,7 +1,7 @@
 import type Phaser from 'phaser'
 import { AMMO_PER_MAGAZINE } from '../config'
 
-export type ItemKind = 'food' | 'fuel' | 'ammo' | 'gun'
+export type ItemKind = 'food' | 'fuel' | 'ammo' | 'gun' | 'battery'
 export type Item = { id: number; kind: ItemKind }
 export type WorldItemState = Item & { x: number; y: number }
 export type WorldItem = Item & {
@@ -14,6 +14,7 @@ export const ITEM_LABELS: Record<ItemKind, string> = {
   fuel: 'Can xăng',
   ammo: `Băng đạn x${AMMO_PER_MAGAZINE}`,
   gun: 'Glock 19',
+  battery: 'Pin dự phòng',
 }
 export type ItemLabels = Record<ItemKind, string>
 
@@ -22,6 +23,7 @@ const ITEM_COLORS: Record<ItemKind, number> = {
   fuel: 0xc98b38,
   ammo: 0xb9c0c8,
   gun: 0x5c5c5c,
+  battery: 0x7bbbd1,
 }
 
 export function createWorldItem(

@@ -116,8 +116,15 @@ export class PhoneSystem {
     this.stopMusic()
     this.mind = Math.min(MIND_GAME_OVER_PERCENT, this.mind + brainGain)
   }
+  chargeBattery(percent: number): void {
+    this.battery = Math.min(PLAYER_INITIAL_BATTERY, this.battery + percent)
+  }
   chargePhone(deltaSeconds: number): void { this.battery = Math.min(PLAYER_INITIAL_BATTERY, this.battery + CAR_PHONE_CHARGE_PERCENT_PER_SECOND * deltaSeconds) }
-  updateHud(distanceKm: number, sprintStatus: string, inventoryStatus: string): void {
+  updateHud(
+    distanceKm: number | undefined,
+    sprintStatus: string,
+    inventoryStatus: string,
+  ): void {
     this.hud.update(
       distanceKm,
       sprintStatus,
@@ -174,6 +181,7 @@ export class PhoneSystem {
 
   private onShutdown(): void {
     this.stopMusic()
+    this.scene.game.canvas.style.filter = ''
     this.scene.game.canvas.removeEventListener('contextmenu', this.preventContextMenu)
   }
 }

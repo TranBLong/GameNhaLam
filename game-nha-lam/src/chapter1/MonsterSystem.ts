@@ -7,6 +7,7 @@ import {
   MAP_WIDTH,
   MONSTER_CHARGE_CHANCE_PERCENT,
   MONSTER_DETECTION_RADIUS_PX,
+  MONSTER_HITBOX_RADIUS_PX,
   MONSTER_MAX_HP,
   MONSTER_STUN_ESCAPE_SPAM_COUNT,
   MONSTER_WALK_SPEED_PX_PER_SECOND,
@@ -40,8 +41,7 @@ export class MonsterSystem {
     this.monsters = spawnPositions.map(({ x, y }) => {
       const warning = scene.add.circle(0, 0, MONSTER_WAVE_RANGE_PX, 0xa82fd1, 0.3)
       warning.setVisible(false)
-      // TODO: define the monster hitbox size in SPEC.md; this is temporary art.
-      const body = scene.add.circle(0, 0, 20, 0x7d3445)
+      const body = scene.add.circle(0, 0, MONSTER_HITBOX_RADIUS_PX, 0x7d3445)
       const label = scene.add.text(0, 0, 'Quái', {
         fontFamily: 'monospace',
         fontSize: '14px',

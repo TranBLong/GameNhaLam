@@ -42,11 +42,12 @@ export function isChapterRunState(value: unknown): value is ChapterRunState {
       const entry = item
       return (
         isFiniteNumber(entry.id) &&
-        ['food', 'fuel', 'ammo', 'gun'].includes(String(entry.kind))
+        ['food', 'fuel', 'ammo', 'gun', 'battery'].includes(String(entry.kind))
       )
     }) &&
     isRecord(vehicle) &&
     isFiniteNumber(vehicle.fuelLiters) &&
-    typeof vehicle.isInCar === 'boolean'
+    typeof vehicle.isInCar === 'boolean' &&
+    (vehicle.isBroken === undefined || typeof vehicle.isBroken === 'boolean')
   )
 }

@@ -30,7 +30,7 @@ export class PhoneHud {
   }
 
   update(
-    distanceKm: number,
+    distanceKm: number | undefined,
     sprintStatus: string,
     inventoryStatus: string,
     hp: number,
@@ -38,8 +38,11 @@ export class PhoneHud {
     battery: number,
     musicEnabled: boolean,
   ): void {
+    const distanceStatus = distanceKm === undefined
+      ? 'Quãng đường chưa xác định'
+      : `Còn ${distanceKm.toFixed(1)} km`
     this.statusText.setText(
-      `HP ${Math.ceil(hp)} / ${PLAYER_MAX_HP}    Não ${Math.ceil(mind)}%    Pin ${Math.ceil(battery)}%    Còn ${distanceKm.toFixed(1)} km\n` +
+      `HP ${Math.ceil(hp)} / ${PLAYER_MAX_HP}    Não ${Math.ceil(mind)}%    Pin ${Math.ceil(battery)}%    ${distanceStatus}\n` +
         `Nhạc: ${musicEnabled ? 'Bật' : 'Tắt'} (Q)    WASD di chuyển | Shift chạy | Chuột phải lướt\n` +
         `${sprintStatus}    ${inventoryStatus}`,
     )

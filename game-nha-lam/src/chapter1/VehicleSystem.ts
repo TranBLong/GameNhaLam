@@ -1,22 +1,18 @@
 import Phaser from 'phaser'
 import {
   CAR_FUEL_TANK_LITERS,
-  CAR_SPEED_KM_PER_HOUR,
-  CAR_SPEED_PX_PER_SECOND,
   CAR_REFUEL_HOLD_SECONDS,
   FUEL_CAN_CAPACITY_LITERS,
-  FUEL_DRAIN_PER_1_KM,
-  GAME_HOUR_SECONDS,
-  MAP_WIDTH,
-  ROAD_HEIGHT,
   ROAD_Y,
 } from '../config'
+import { driveVehicle } from './VehicleDriving'
 
 export type VehicleMovement = { isMoving: boolean; speedKmPerHour: number }
-export type VehicleState = { fuelLiters: number; isInCar: boolean }
+export type VehicleState = { fuelLiters: number; isInCar: boolean; isBroken?: boolean }
 
 export class VehicleSystem {
   private readonly car: Phaser.GameObjects.Rectangle
+  private readonly brokenParts: Phaser.GameObjects.Rectangle[] = []
   private readonly keyE: Phaser.Input.Keyboard.Key
   private readonly keyW: Phaser.Input.Keyboard.Key
   private readonly keyA: Phaser.Input.Keyboard.Key
@@ -28,10 +24,11 @@ export class VehicleSystem {
   private refuelCompleted = false
   private fuelLiters = 0
   private isInCar = false
+  private isBroken = false
   private message = ''
 
   constructor(
-    scene: Phaser.Scene,
+    private readonly scene: Phaser.Scene,
     private readonly player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
     private readonly hasFuelCan: () => boolean,
     private readonly consumeFuelCan: () => boolean,
@@ -52,35 +49,39 @@ export class VehicleSystem {
       player.displayHeight,
       0x526a7a,
     ).setDepth(2)
+    let shouldBreakDown = false
     if (initialState) {
       this.fuelLiters = initialState.fuelLiters
+      shouldBreakDown = initialState.isBroken ?? false
       if (initialState.isInCar) {
         this.isInCar = true
         this.car.setPosition(this.player.x, this.player.y)
         this.player.setVisible(false).setPosition(this.car.x, this.car.y)
       }
     }
+    if (shouldBreakDown) this.breakDownAt(this.player.x, this.player.y)
   }
 
   get state(): VehicleState {
-    return { fuelLiters: this.fuelLiters, isInCar: this.isInCar }
+    return {
+      fuelLiters: this.fuelLiters,
+      isInCar: this.isInCar,
+      isBroken: this.isBroken,
+    }
   }
-
   get isDriving(): boolean {
     return this.isInCar
   }
-
   get isNearVehicle(): boolean {
-    return this.isInCar ||
+    return !this.isBroken && (this.isInCar ||
       Phaser.Math.Distance.Between(this.player.x, this.player.y, this.car.x, this.car.y) <=
-        this.player.displayWidth / 2 + this.car.displayWidth / 2
+        this.player.displayWidth / 2 + this.car.displayWidth / 2)
   }
-
   get isPhoneCharging(): boolean {
-    return this.isInCar && this.fuelLiters > 0
+    return !this.isBroken && this.isInCar && this.fuelLiters > 0
   }
-
   get status(): string {
+    if (this.isBroken) return 'Xe đã bị hỏng'
     if (this.isInCar) return `Đang trên xe: ${this.fuelLiters.toFixed(1)} / ${CAR_FUEL_TANK_LITERS} L | E xuống xe`
     if (this.refuelCompleted) return `${this.message} | Xe: ${this.fuelLiters.toFixed(1)} L`
     if (this.interactionActive && !this.refuelCompleted) {
@@ -93,8 +94,11 @@ export class VehicleSystem {
     }
     return `Xe: ${this.fuelLiters.toFixed(1)} / ${CAR_FUEL_TANK_LITERS} L`
   }
-
   update(deltaSeconds: number, controlsBlocked: boolean): VehicleMovement {
+    if (this.isBroken) {
+      this.wasEPressed = this.keyE.isDown
+      return { isMoving: false, speedKmPerHour: 0 }
+    }
     const pressed = this.keyE.isDown
     if (this.isInCar) {
       if (pressed && !this.wasEPressed && !controlsBlocked) this.exitCar()
@@ -122,7 +126,6 @@ export class VehicleSystem {
     this.wasEPressed = pressed
     return { isMoving: false, speedKmPerHour: 0 }
   }
-
   private updateRefueling(deltaSeconds: number): void {
     if (
       this.refuelCompleted ||
@@ -142,13 +145,30 @@ export class VehicleSystem {
     this.refuelCompleted = true
     this.message = 'Đã đổ một can xăng'
   }
-
   private enterCar(): void {
     this.isInCar = true
     this.player.setVisible(false).setVelocity(0, 0)
     this.player.setPosition(this.car.x, this.car.y)
   }
-
+  breakDownAt(x: number, y: number): void {
+    if (this.isBroken) return
+    this.isBroken = true
+    this.interactionActive = false
+    this.car.setPosition(x, y)
+    const halfWidth = this.car.displayWidth / 2
+    const height = this.car.displayHeight
+    if (this.isInCar) {
+      this.isInCar = false
+      this.player.setVisible(true).setVelocity(0, 0).setPosition(x, y)
+    }
+    this.car.destroy()
+    this.brokenParts.push(
+      this.scene.add.rectangle(x - halfWidth / 2, y, halfWidth, height, 0x526a7a)
+        .setDepth(2).setAngle(-8),
+      this.scene.add.rectangle(x + halfWidth / 2, y, halfWidth, height, 0x526a7a)
+        .setDepth(2).setAngle(8),
+    )
+  }
   private exitCar(): void {
     this.isInCar = false
     this.player.setVisible(true).setVelocity(0, 0)
@@ -157,39 +177,16 @@ export class VehicleSystem {
       this.car.y + this.car.displayHeight / 2 + this.player.displayHeight / 2,
     )
   }
-
   private drive(deltaSeconds: number, controlsBlocked: boolean): VehicleMovement {
-    if (controlsBlocked || this.fuelLiters <= 0) {
-      return { isMoving: false, speedKmPerHour: 0 }
-    }
-    const direction = new Phaser.Math.Vector2(
-      Number(this.keyD.isDown) - Number(this.keyA.isDown),
-      Number(this.keyS.isDown) - Number(this.keyW.isDown),
+    const result = driveVehicle(
+      this.car,
+      this.player,
+      { w: this.keyW, a: this.keyA, s: this.keyS, d: this.keyD },
+      deltaSeconds,
+      controlsBlocked,
+      this.fuelLiters,
     )
-    if (direction.lengthSq() === 0) return { isMoving: false, speedKmPerHour: 0 }
-    direction.normalize()
-    const previousX = this.car.x
-    const previousY = this.car.y
-    this.car.x = Phaser.Math.Clamp(
-      this.car.x + direction.x * CAR_SPEED_PX_PER_SECOND * deltaSeconds,
-      this.car.displayWidth / 2,
-      MAP_WIDTH - this.car.displayWidth / 2,
-    )
-    this.car.y = Phaser.Math.Clamp(
-      this.car.y + direction.y * CAR_SPEED_PX_PER_SECOND * deltaSeconds,
-      ROAD_Y - ROAD_HEIGHT / 2 + this.car.displayHeight / 2,
-      ROAD_Y + ROAD_HEIGHT / 2 - this.car.displayHeight / 2,
-    )
-    this.player.setPosition(this.car.x, this.car.y)
-    const isMoving = this.car.x !== previousX || this.car.y !== previousY
-    if (isMoving) {
-      this.fuelLiters = Math.max(
-        0,
-        this.fuelLiters -
-          ((CAR_SPEED_KM_PER_HOUR * deltaSeconds) / GAME_HOUR_SECONDS) *
-            FUEL_DRAIN_PER_1_KM,
-      )
-    }
-    return { isMoving, speedKmPerHour: isMoving ? CAR_SPEED_KM_PER_HOUR : 0 }
+    this.fuelLiters = result.fuelLiters
+    return result.movement
   }
 }
