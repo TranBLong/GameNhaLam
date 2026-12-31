@@ -2,12 +2,11 @@ import Phaser from 'phaser'
 import { GAME_HEIGHT, GAME_WIDTH } from '../config'
 import type { Chapter5Horde } from './Chapter5Horde'
 import { showChapter5Credits } from './Chapter5Credits'
+import { audioManager } from '../AudioManager'
 export class Chapter5Ending {
   private readonly objects: Phaser.GameObjects.GameObject[] = []
   private button?: Phaser.GameObjects.Text
   private squad?: Phaser.GameObjects.Container
-  private audioContext?: AudioContext
-  private noiseSource?: AudioBufferSourceNode
   private destroyed = false
 
   constructor(private readonly scene: Phaser.Scene) {
@@ -24,10 +23,10 @@ export class Chapter5Ending {
     this.scene.events.off(Phaser.Scenes.Events.SHUTDOWN, this.destroy, this)
     if (this.squad) this.scene.tweens.killTweensOf(this.squad)
     this.squad?.destroy()
-    this.stopWhiteNoise()
     this.clearObjects()
   }
   private showRescue(): void {
+    audioManager.playSfx('vehicle', 1500)
     const soldier1 = this.scene.add.rectangle(-24, 0, 26, 50, 0x465b43)
     const soldier2 = this.scene.add.rectangle(18, 8, 26, 50, 0x596b4d)
     const label = this.scene.add.text(0, -38, 'ĐỘI TRINH SÁT', {
@@ -87,11 +86,10 @@ export class Chapter5Ending {
       GAME_WIDTH / 2, GAME_HEIGHT / 2 + 22, '"Chạy đi con."',
       { fontFamily: 'monospace', fontSize: '26px', color: '#ffffff' },
     ).setOrigin(0.5).setScrollFactor(0).setDepth(47))
-    this.startWhiteNoise()
+    audioManager.playSfx('tinnitus', 1000, 0.35)
     this.addButton('Xem danh đề', () => this.showCredits())
   }
   private showCredits(): void {
-    this.stopWhiteNoise()
     this.clearObjects()
     showChapter5Credits(this.scene)
   }
@@ -122,6 +120,7 @@ export class Chapter5Ending {
     this.addButton(action, onAction)
   }
   private showAnnouncement(): void {
+    audioManager.playSfx('bossWarning', 1500)
     this.objects.push(this.scene.add.rectangle(
       0, 0, GAME_WIDTH, GAME_HEIGHT, 0x080b0c, 0.74,
     ).setOrigin(0).setScrollFactor(0).setDepth(45))
@@ -163,34 +162,4 @@ export class Chapter5Ending {
     this.button = undefined
   }
 
-  private startWhiteNoise(): void {
-    try {
-      const context = new AudioContext()
-      const buffer = context.createBuffer(1, context.sampleRate, context.sampleRate)
-      const samples = buffer.getChannelData(0)
-      for (let index = 0; index < samples.length; index += 1) {
-        samples[index] = Math.random() * 2 - 1
-      }
-      const source = context.createBufferSource()
-      const volume = context.createGain()
-      source.buffer = buffer
-      source.loop = true
-      volume.gain.value = 0.025
-      source.connect(volume).connect(context.destination)
-      source.start()
-      this.audioContext = context
-      this.noiseSource = source
-    } catch (error) {
-      console.error('Không thể phát tiếng ồn trắng.', error)
-    }
-  }
-
-  private stopWhiteNoise(): void {
-    this.noiseSource?.stop()
-    this.noiseSource = undefined
-    this.audioContext?.close().catch((error) => {
-      console.error('Không thể dừng tiếng ồn trắng.', error)
-    })
-    this.audioContext = undefined
-  }
 }

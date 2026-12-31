@@ -1,5 +1,5 @@
 import Phaser from 'phaser'
-import walkmanMusicUrl from '../../../assets/walkman_music.mp3'
+import { audioManager } from '../AudioManager'
 import { PhoneHud } from './PhoneHud'
 import {
   BATTERY_FULL_DURATION_SECONDS,
@@ -32,7 +32,6 @@ export class PhoneSystem {
   private interferenceActive = false
   private readonly musicKey: Phaser.Input.Keyboard.Key
   private readonly hud: PhoneHud
-  private readonly musicAudio = new Audio(walkmanMusicUrl)
   private musicSilencedByAttack = false
   isGameOver = false
 
@@ -54,6 +53,7 @@ export class PhoneSystem {
       this.mind = initialState.mind
       this.battery = initialState.battery
       this.musicEnabled = initialState.musicEnabled
+      audioManager.setSettings({ musicEnabled: initialState.musicEnabled })
     }
     this.hud = new PhoneHud(scene)
     scene.time.addEvent({
@@ -62,11 +62,8 @@ export class PhoneSystem {
       callback: this.updateInterference,
       callbackScope: this,
     })
-    this.musicAudio.loop = true
     if (this.musicEnabled && this.battery > 0) {
-      void this.musicAudio.play().catch(() => {
-        this.musicEnabled = false
-      })
+      audioManager.playWalkman()
     }
     if (enableMusicKey) {
       scene.input.on(Phaser.Input.Events.POINTER_DOWN, this.handleMusicPointer, this)
@@ -115,7 +112,14 @@ export class PhoneSystem {
     }
   }
   heal(amount: number): void { this.hp = Math.min(PLAYER_MAX_HP, this.hp + amount) }
-  takeDamage(amount: number): void { this.hp = Math.max(0, this.hp - amount) }
+  takeDamage(amount: number): void {
+    this.hp = Math.max(0, this.hp - amount)
+    this.hud.showDamage()
+    this.player.setTexture('player-hit')
+    this.scene.time.delayedCall(140, () => {
+      if (this.player.active) this.player.setTexture('player-idle')
+    })
+  }
   receiveWaveAttack(brainGain: number): void {
     this.stopMusic()
     this.musicSilencedByAttack = true
@@ -164,9 +168,8 @@ export class PhoneSystem {
     } else if (this.battery > 0) {
       this.musicSilencedByAttack = false
       this.musicEnabled = true
-      void this.musicAudio.play().catch(() => {
-        this.musicEnabled = false
-      })
+      audioManager.setSettings({ musicEnabled: true })
+      audioManager.playWalkman()
     }
   }
   private handleMusicPointer(pointer: Phaser.Input.Pointer): void {
@@ -178,8 +181,8 @@ export class PhoneSystem {
   }
   stopMusic(): void {
     this.musicEnabled = false
-    this.musicAudio.pause()
-    this.musicAudio.currentTime = 0
+    audioManager.setSettings({ musicEnabled: false })
+    audioManager.stopWalkman()
   }
   private showGameOver(message: string): void {
     this.isGameOver = true
@@ -192,7 +195,8 @@ export class PhoneSystem {
   }
   private preventContextMenu = (event: MouseEvent): void => event.preventDefault()
   private onShutdown(): void {
-    this.stopMusic()
+    audioManager.stopWalkman()
+    audioManager.stopSceneAudio()
     this.scene.game.canvas.style.filter = ''
     this.scene.game.canvas.removeEventListener('contextmenu', this.preventContextMenu)
     this.scene.input.off(Phaser.Input.Events.POINTER_DOWN, this.handleMusicPointer, this)

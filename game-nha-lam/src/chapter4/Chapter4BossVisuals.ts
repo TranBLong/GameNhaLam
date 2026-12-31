@@ -3,12 +3,15 @@ import { CHAPTER4_HUGE_BOSS_MAX_HP, MAP_HEIGHT, MAP_WIDTH } from '../config'
 
 export class Chapter4BossVisuals {
   readonly body: Phaser.GameObjects.Arc
+  private readonly visual: Phaser.GameObjects.Image
   private readonly label: Phaser.GameObjects.Text
   private readonly status: Phaser.GameObjects.Text
   private readonly notice: Phaser.GameObjects.Text
 
   constructor(scene: Phaser.Scene) {
-    this.body = scene.add.circle(MAP_WIDTH / 2, MAP_HEIGHT / 2, 68, 0x341f47).setDepth(4)
+    this.body = scene.add.circle(MAP_WIDTH / 2, MAP_HEIGHT / 2, 68, 0x341f47).setAlpha(0).setDepth(4)
+    this.visual = scene.add.image(MAP_WIDTH / 2, MAP_HEIGHT / 2, 'huge-boss')
+      .setDepth(4).setScale(1.55)
     this.label = scene.add.text(this.body.x, this.body.y, 'Huge Boss', {
       fontFamily: 'monospace', fontSize: '18px', color: '#ffffff',
     }).setOrigin(0.5).setDepth(5)
@@ -51,6 +54,7 @@ export class Chapter4BossVisuals {
 
   destroy(): void {
     this.body.destroy()
+    this.visual.destroy()
     this.label.destroy()
     this.status.destroy()
     this.notice.destroy()

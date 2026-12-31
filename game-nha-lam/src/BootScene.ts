@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { createPixelArtTextures } from './PixelArtFactory'
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -6,7 +7,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.createTexture('player', 28, 28, 0xe8d7c2)
+    createPixelArtTextures(this)
     this.createTexture('road-marker', 12, 12, 0xf4d35e)
     this.scene.start('MainMenu')
   }

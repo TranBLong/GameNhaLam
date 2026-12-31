@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import type { PhoneSystem } from './PhoneSystem'
 import { MonsterCombat } from './MonsterCombat'
 import type { MonsterActor } from './MonsterCombat'
@@ -93,12 +94,14 @@ export class MonsterSystem {
     const warning = this.scene.add.circle(0, 0, MONSTER_WAVE_RANGE_PX, 0xa82fd1, 0.3)
       .setVisible(false)
     const body = this.scene.add.circle(0, 0, MONSTER_HITBOX_RADIUS_PX, 0x7d3445)
+      .setAlpha(0)
+    const visual = this.scene.add.image(0, 0, 'monster').setDepth(1)
     const label = this.scene.add.text(0, 0, 'Quái', {
       fontFamily: 'monospace',
       fontSize: '14px',
       color: '#ffffff',
     }).setOrigin(0.5)
-    const root = this.scene.add.container(x, startY, [warning, body, label]).setDepth(3)
+    const root = this.scene.add.container(x, startY, [warning, body, visual, label]).setDepth(3)
     const monster: MonsterActor = {
       root,
       body,
@@ -168,6 +171,7 @@ export class MonsterSystem {
       (this.player.body.velocity.lengthSq() > 0 || vehicleMoving || monster.alerted)
     ) {
       monster.alerted = false
+      audioManager.playSfx('monsterAttack', 1500, 0.6)
       this.beginAttack(monster)
       return
     }
@@ -182,13 +186,16 @@ export class MonsterSystem {
     direction.normalize().scale(MONSTER_WALK_SPEED_PX_PER_SECOND * deltaSeconds)
     monster.root.x += direction.x
     monster.root.y += direction.y
+    audioManager.playSfx('monsterWalk', 900, 0.45)
   }
 
   private beginAttack(monster: MonsterActor): void {
     const roll = Math.floor(Math.random() * PLAYER_MAX_MIND) + 1
     if (roll <= MONSTER_WAVE_CHANCE_PERCENT) {
+      audioManager.playSfx('bossWarning', 500)
       this.combats[this.monsters.indexOf(monster)].startWaveCharge()
     } else if (roll <= MONSTER_WAVE_CHANCE_PERCENT + MONSTER_CHARGE_CHANCE_PERCENT) {
+      audioManager.playSfx('monsterAttack', 500)
       this.combats[this.monsters.indexOf(monster)].startChargePrepare()
     }
   }

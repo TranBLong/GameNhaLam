@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import type { PhoneSystem } from '../chapter1/PhoneSystem'
 import { MonsterCombat } from '../chapter1/MonsterCombat'
 import type { MonsterActor } from '../chapter1/MonsterCombat'
@@ -42,13 +43,14 @@ export class ArmorBoss {
     this.spawnX = MAP_WIDTH - player.displayWidth * CHAPTER_EXIT_MARGIN_PLAYER_WIDTHS
     const warning = this.scene.add.circle(0, 0, MONSTER_WAVE_RANGE_PX, 0xa82fd1, 0.3)
       .setVisible(false)
-    const body = this.scene.add.circle(0, 0, ARMOR_BOSS_HITBOX_RADIUS_PX, 0x7d8b94)
+    const body = this.scene.add.circle(0, 0, ARMOR_BOSS_HITBOX_RADIUS_PX, 0x7d8b94).setAlpha(0)
+    const visual = this.scene.add.image(0, 0, 'armor-boss').setDepth(1)
     this.label = this.scene.add.text(0, 0, '', {
       fontFamily: 'monospace',
       fontSize: '14px',
       color: '#ffffff',
     }).setOrigin(0.5)
-    const root = this.scene.add.container(this.spawnX, ROAD_Y, [warning, body, this.label])
+    const root = this.scene.add.container(this.spawnX, ROAD_Y, [warning, body, visual, this.label])
       .setDepth(4)
     this.actor = {
       root,
@@ -93,7 +95,10 @@ export class ArmorBoss {
 
   update(deltaSeconds: number): void {
     const playerDetected = isBossPlayerDetected(this.actor.root, this.player)
-    if (!this.activated && playerDetected) this.activated = true
+    if (!this.activated && playerDetected) {
+      this.activated = true
+      audioManager.playSfx('bossWarning', 1000)
+    }
     if (!this.activated || this.actor.state === 'dead') return
     this.updateArmorRegen(deltaSeconds)
     if (this.actor.state !== 'wander') {
@@ -116,7 +121,11 @@ export class ArmorBoss {
   }
 
   private takeDamage(damage: number): boolean {
+    const armorBefore = this.armor.value
     if (!this.armor.takeDamage(damage)) this.hp = Math.max(0, this.hp - damage)
+    if (armorBefore > 0 && this.armor.value === 0) {
+      audioManager.playSfx('monsterAttack', 1000)
+    }
     this.updateLabel()
     return this.hp <= 0
   }
@@ -131,6 +140,7 @@ export class ArmorBoss {
 
   private beginAttack(): void {
     const roll = Math.floor(Math.random() * PLAYER_MAX_MIND) + 1
+    audioManager.playSfx('monsterAttack', 700)
     if (roll <= MONSTER_WAVE_CHANCE_PERCENT) {
       this.combat.startWaveCharge()
     } else if (roll <= MONSTER_WAVE_CHANCE_PERCENT + MONSTER_CHARGE_CHANCE_PERCENT) {

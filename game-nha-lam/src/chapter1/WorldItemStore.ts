@@ -65,6 +65,7 @@ export class WorldItemStore {
   remove(item: WorldItem): void {
     this.items.splice(this.items.indexOf(item), 1)
     item.marker.destroy()
+    item.visual.destroy()
     item.label.destroy()
   }
 

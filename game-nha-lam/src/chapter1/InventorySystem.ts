@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import {
   CHAPTER1_AMMO_MAGAZINES,
   CHAPTER1_FOOD_ITEMS,
@@ -107,6 +108,7 @@ export class InventorySystem {
   private toggle(): void {
     this.isOpen = !this.isOpen
     if (this.isOpen) {
+      audioManager.playSfx('pickup', 250)
       this.drawMenu()
     } else {
       this.menu.close()
@@ -124,6 +126,7 @@ export class InventorySystem {
       return
     }
     this.items.push({ id: nearest.id, kind: nearest.kind })
+    audioManager.playSfx('pickup', 120)
     if (nearest.kind === 'gun') {
       this.onGunPickup()
     }
@@ -178,12 +181,14 @@ export class InventorySystem {
 
   private consumeFood(item: Item): void {
     this.items.splice(this.items.indexOf(item), 1)
+    audioManager.playSfx('pickup', 250)
     this.onEatFood()
     this.message = `Đã ăn ${this.itemLabels.food}: +${FOOD_HP_RESTORE} HP`
     this.drawMenu()
   }
   private dropItem(item: Item): void {
     this.items.splice(this.items.indexOf(item), 1)
+    audioManager.playSfx('pickup', 250)
     if (item.kind === 'gun') {
       this.onGunDrop()
     }

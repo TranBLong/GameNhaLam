@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import {
   AMMO_PER_MAGAZINE,
   GLOCK_DAMAGE,
@@ -113,6 +114,7 @@ export class GunSystem {
       this.reserve += AMMO_PER_MAGAZINE
     }
     if (this.reserve > 0) {
+      audioManager.playSfx('reload', 2000)
       this.reloadRemaining = GLOCK_RELOAD_SECONDS
     }
   }
@@ -137,6 +139,7 @@ export class GunSystem {
     }
     this.lastShotAt = now
     this.magazine -= 1
+    audioManager.playSfx('gun', 150)
     this.fireTrace()
   }
 
@@ -160,8 +163,29 @@ export class GunSystem {
       Phaser.Math.Distance.Between(start.x, start.y, target.x, target.y),
     )
     const end = start.clone().add(direction.scale(distance))
+    this.player.setTint(0xffe7a0)
+    this.scene.time.delayedCall(70, () => {
+      if (this.player.active) this.player.clearTint()
+    })
+    const flash = this.scene.add.circle(start.x, start.y, 7, 0xffd36a, 0.9).setDepth(6)
+    this.scene.tweens.add({
+      targets: flash,
+      alpha: 0,
+      scale: 2.2,
+      duration: 90,
+      onComplete: () => flash.destroy(),
+    })
     const trace = this.scene.add
-      .line(0, start.x, start.y, end.x, end.y, 0xf6e27f, 0.9)
+      .line(
+        start.x,
+        start.y,
+        0,
+        0,
+        end.x - start.x,
+        end.y - start.y,
+        0xf6e27f,
+        0.9,
+      )
       .setOrigin(0, 0)
       .setDepth(5)
     this.scene.tweens.add({

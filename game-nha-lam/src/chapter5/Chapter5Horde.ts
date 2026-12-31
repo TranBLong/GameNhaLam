@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import type { PhoneSystem } from '../chapter1/PhoneSystem'
 import type { MonsterSystem } from '../chapter1/MonsterSystem'
 import {
@@ -65,6 +66,7 @@ export class Chapter5Horde {
 
   retreat(onComplete: () => void): void {
     if (this.stopped) return
+    audioManager.playSfx('tinnitus', 1000)
     this.stopped = true
     let remaining = this.members.length
     if (remaining === 0) {
@@ -153,12 +155,14 @@ export class Chapter5Horde {
     })
     if (direction.lengthSq() === 0) return
     direction.normalize().scale(OBSIDIAN_SPEED * deltaSeconds)
+    audioManager.playSfx('monsterWalk', 1400, 0.28)
     member.actor.root.x = Phaser.Math.Clamp(member.actor.root.x + direction.x, 0, MAP_WIDTH)
     member.actor.root.y = Phaser.Math.Clamp(member.actor.root.y + direction.y, 0, MAP_HEIGHT)
   }
 
   private beginAttack(member: Chapter5HordeMember): void {
     const roll = Math.floor(Math.random() * PLAYER_MAX_MIND) + 1
+    audioManager.playSfx('monsterAttack', 900, 0.45)
     if (roll <= MONSTER_WAVE_CHANCE_PERCENT) member.combat.startWaveCharge()
     else if (roll <= MONSTER_WAVE_CHANCE_PERCENT + MONSTER_CHARGE_CHANCE_PERCENT) {
       member.combat.startChargePrepare()

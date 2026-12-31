@@ -1,15 +1,25 @@
 import Phaser from 'phaser'
 import { GAME_HEIGHT, GAME_WIDTH } from './config'
 import { ProgressStore } from './ProgressStore'
+import { fadeInScene } from './SceneTransitions'
+import { AudioSettingsOverlay } from './AudioSettingsOverlay'
+import { audioManager } from './AudioManager'
 
 export class MainMenuScene extends Phaser.Scene {
   private readonly progress = new ProgressStore()
+  private readonly audioSettings = new AudioSettingsOverlay(this)
 
   constructor() {
     super('MainMenu')
   }
 
   create(): void {
+    fadeInScene(this)
+    audioManager.unlock()
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      audioManager.stopAmbience()
+      audioManager.stopSceneAudio()
+    })
     this.drawBackground()
     this.add.text(GAME_WIDTH / 2, 130, 'GAME NHÀ LÀM', {
       fontFamily: 'monospace',
@@ -37,13 +47,23 @@ export class MainMenuScene extends Phaser.Scene {
     this.addButton(GAME_HEIGHT / 2 + 175, 'Thông tin / Hướng dẫn', () => {
       this.scene.start('Chapter1')
     })
+    this.addButton(GAME_HEIGHT / 2 + 245, 'Cài đặt âm thanh', () => {
+      this.audioSettings.show()
+    })
   }
 
   private drawBackground(): void {
-    this.add.rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, 0x121714).setOrigin(0)
-    this.add.rectangle(0, GAME_HEIGHT * 0.62, GAME_WIDTH, GAME_HEIGHT * 0.38, 0x202820)
+    this.add.rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, 0x0b1110).setOrigin(0)
+    this.add.rectangle(0, GAME_HEIGHT * 0.62, GAME_WIDTH, GAME_HEIGHT * 0.38, 0x1a2521)
       .setOrigin(0)
-    this.add.rectangle(0, GAME_HEIGHT * 0.78, GAME_WIDTH, 8, 0x545844).setOrigin(0)
+    this.add.rectangle(0, GAME_HEIGHT * 0.78, GAME_WIDTH, 8, 0x3b463b).setOrigin(0)
+    for (let x = 40; x < GAME_WIDTH; x += 150) {
+      const dead = x % 300 === 40
+      this.add.image(x, GAME_HEIGHT * 0.58, dead ? 'tree-dead' : 'tree-pine')
+        .setDepth(1).setScale(dead ? 0.7 : 0.85).setAlpha(0.9)
+    }
+    const moon = this.add.circle(GAME_WIDTH - 150, 120, 54, 0x9da8a0, 0.14).setDepth(1)
+    moon.setStrokeStyle(3, 0xadb7ad, 0.25)
     this.add.text(44, GAME_HEIGHT - 54, 'TÍN HIỆU KHẨN CẤP: QUÂN KHU 18', {
       fontFamily: 'monospace',
       fontSize: '13px',
@@ -68,7 +88,11 @@ export class MainMenuScene extends Phaser.Scene {
     button.setInteractive({ useHandCursor: true })
     button.on('pointerover', () => button.setBackgroundColor('#59694f'))
     button.on('pointerout', () => button.setBackgroundColor('#39463a'))
-    button.on('pointerdown', action)
+    button.on('pointerdown', () => {
+      button.setBackgroundColor('#713d36')
+      button.setScale(0.96)
+      this.time.delayedCall(80, action)
+    })
   }
 
   private confirmNewGame(): void {

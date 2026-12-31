@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import {
   CAR_FUEL_TANK_LITERS,
   CAR_REFUEL_HOLD_SECONDS,
@@ -11,7 +12,7 @@ export type VehicleMovement = { isMoving: boolean; speedKmPerHour: number }
 export type VehicleState = { fuelLiters: number; isInCar: boolean; isBroken?: boolean }
 
 export class VehicleSystem {
-  private readonly car: Phaser.GameObjects.Rectangle
+  private readonly car: Phaser.GameObjects.Image
   private readonly brokenParts: Phaser.GameObjects.Rectangle[] = []
   private readonly keyE: Phaser.Input.Keyboard.Key
   private readonly keyW: Phaser.Input.Keyboard.Key
@@ -42,12 +43,10 @@ export class VehicleSystem {
     this.keyS = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.S)
     this.keyD = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D)
     // TODO: specify car's chapter location in SPEC.md.
-    this.car = scene.add.rectangle(
+    this.car = scene.add.image(
       player.x + player.displayWidth * 2,
       ROAD_Y,
-      player.displayWidth * 2,
-      player.displayHeight,
-      0x526a7a,
+      'vehicle',
     ).setDepth(2)
     let shouldBreakDown = false
     if (initialState) {
@@ -143,15 +142,18 @@ export class VehicleSystem {
       CAR_FUEL_TANK_LITERS - this.fuelLiters,
     )
     this.refuelCompleted = true
+    audioManager.playSfx('vehicle', 500)
     this.message = 'Đã đổ một can xăng'
   }
   private enterCar(): void {
+    audioManager.playSfx('vehicle', 500)
     this.isInCar = true
     this.player.setVisible(false).setVelocity(0, 0)
     this.player.setPosition(this.car.x, this.car.y)
   }
   breakDownAt(x: number, y: number): void {
     if (this.isBroken) return
+    audioManager.playSfx('monsterAttack', 1000)
     this.isBroken = true
     this.interactionActive = false
     this.car.setPosition(x, y)
@@ -170,6 +172,7 @@ export class VehicleSystem {
     )
   }
   private exitCar(): void {
+    audioManager.playSfx('vehicle', 500)
     this.isInCar = false
     this.player.setVisible(true).setVelocity(0, 0)
     this.player.setPosition(

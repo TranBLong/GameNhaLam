@@ -16,6 +16,9 @@ import {
 } from './config'
 import { ChapterEntryStore } from './ChapterEntryStore'
 import { ProgressStore } from './ProgressStore'
+import { addAtmosphere } from './Atmosphere'
+import { fadeInScene } from './SceneTransitions'
+import { audioManager } from './AudioManager'
 
 export class Chapter4Scene extends Phaser.Scene {
   private incomingCheckpoint?: Chapter4Checkpoint
@@ -33,6 +36,12 @@ export class Chapter4Scene extends Phaser.Scene {
   }
 
   create(): void {
+    fadeInScene(this)
+    audioManager.startAmbience(4)
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      audioManager.stopAmbience()
+      audioManager.stopSceneAudio()
+    })
     const checkpoint = this.getCheckpoint()
     if (checkpoint.phase === 'complete' && checkpoint.route) {
       new ProgressStore().complete(4)
@@ -47,6 +56,7 @@ export class Chapter4Scene extends Phaser.Scene {
     }
     this.physics.world.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
     this.cameras.main.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
+    addAtmosphere(this, 4)
     this.player = this.physics.add.sprite(
       checkpoint.x, checkpoint.y, 'player',
     ).setCollideWorldBounds(true).setDepth(4)

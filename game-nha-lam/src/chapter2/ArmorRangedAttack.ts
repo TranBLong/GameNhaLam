@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import {
   ARMOR_BOSS_CHARGE_PREPARE_SECONDS,
   ARMOR_BOSS_SHOT_CHANCE_PERCENT,
@@ -46,11 +47,13 @@ export class ArmorRangedAttack {
       Math.random() * 100 >= ARMOR_BOSS_SHOT_CHANCE_PERCENT
     ) return false
     this.lockedTarget = new Phaser.Math.Vector2(this.player.x, this.player.y)
+    audioManager.playSfx('bossWarning', 1000)
     this.prepareRemaining = ARMOR_BOSS_CHARGE_PREPARE_SECONDS
     return true
   }
 
   private fire(): void {
+    audioManager.playSfx('monsterAttack', 800)
     const target = this.lockedTarget
     if (!target) throw new Error('Armor Boss shot has no locked target')
     this.lockedTarget = undefined

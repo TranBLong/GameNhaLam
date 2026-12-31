@@ -85,6 +85,9 @@ export class Chapter4Environment {
   private drawHouse(point: Point, index: number): void {
     const { x, y } = point
     this.objects.push(this.scene.add.rectangle(x, y, 170, 130, 0x665c50).setDepth(-2))
+    this.objects.push(this.scene.add.rectangle(x, y - 62, 174, 14, 0x332f2a).setDepth(-1))
+    this.objects.push(this.scene.add.rectangle(x - 58, y + 18, 20, 32, 0x1d2421).setDepth(1))
+    this.objects.push(this.scene.add.rectangle(x + 48, y - 12, 30, 22, 0x718b86).setDepth(1))
     this.addBlock(x, y - 62, 174, 12, 0x332f2a)
     this.addBlock(x - 82, y, 12, 130, 0x332f2a)
     this.addBlock(x + 82, y, 12, 130, 0x332f2a)

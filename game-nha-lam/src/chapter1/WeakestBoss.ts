@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import type { PhoneSystem } from './PhoneSystem'
 import { MonsterCombat } from './MonsterCombat'
 import type { MonsterActor } from './MonsterCombat'
@@ -33,13 +34,14 @@ export class WeakestBoss {
     const warning = scene.add.circle(0, 0, MONSTER_WAVE_RANGE_PX, 0xa82fd1, 0.3)
     warning.setVisible(false)
     // TODO: define Weakest's hitbox size in SPEC.md; this is temporary art.
-    const body = scene.add.circle(0, 0, 20, 0x9b273d)
+    const body = scene.add.circle(0, 0, 20, 0x9b273d).setAlpha(0)
+    const visual = scene.add.image(0, 0, 'weakest').setDepth(1)
     const label = scene.add.text(0, 0, 'Weakest', {
       fontFamily: 'monospace',
       fontSize: '14px',
       color: '#ffffff',
     }).setOrigin(0.5)
-    const root = scene.add.container(this.spawnX, ROAD_Y, [warning, body, label]).setDepth(4)
+    const root = scene.add.container(this.spawnX, ROAD_Y, [warning, body, visual, label]).setDepth(4)
     this.boss = {
       root,
       body,
@@ -79,6 +81,7 @@ export class WeakestBoss {
     const playerDetected = isBossPlayerDetected(this.boss.root, this.player)
     if (!this.activated && playerDetected) {
       this.activated = true
+      audioManager.playSfx('bossWarning', 1000)
     }
     if (!this.activated || this.boss.state === 'dead') return
     if (this.boss.state !== 'wander') {
@@ -101,6 +104,7 @@ export class WeakestBoss {
 
   private beginAttack(): void {
     const roll = Math.floor(Math.random() * PLAYER_MAX_MIND) + 1
+    audioManager.playSfx('monsterAttack', 700)
     if (roll <= MONSTER_WAVE_CHANCE_PERCENT) {
       this.combat.startWaveCharge()
     } else if (roll <= MONSTER_WAVE_CHANCE_PERCENT + MONSTER_CHARGE_CHANCE_PERCENT) {

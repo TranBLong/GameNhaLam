@@ -27,12 +27,14 @@ export class Chapter5HordeMember {
       .setVisible(false)
     const body = scene.add.circle(0, 0, MONSTER_HITBOX_RADIUS_PX, 0x171719)
       .setStrokeStyle(3, 0x514b55)
+      .setAlpha(0)
+    const visual = scene.add.image(0, 0, 'obsidian-boss').setDepth(1).setScale(0.55)
     const label = scene.add.text(0, 0, 'Obsidian', {
       fontFamily: 'monospace',
       fontSize: '11px',
       color: '#e6e1e8',
     }).setOrigin(0.5)
-    const root = scene.add.container(x, y, [warning, body, label]).setDepth(3)
+    const root = scene.add.container(x, y, [warning, body, visual, label]).setDepth(3)
     this.actor = {
       root,
       body,

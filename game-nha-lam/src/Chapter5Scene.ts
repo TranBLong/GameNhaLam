@@ -16,6 +16,9 @@ import { Chapter5Ending } from './chapter5/Chapter5Ending'
 import { createChapter5Systems } from './chapter5/Chapter5Systems'
 import type { Chapter5Systems } from './chapter5/Chapter5Systems'
 import { Chapter5Visibility } from './chapter5/Chapter5Visibility'
+import { addAtmosphere } from './Atmosphere'
+import { fadeInScene } from './SceneTransitions'
+import { audioManager } from './AudioManager'
 
 export class Chapter5Scene extends Phaser.Scene {
   private player!: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody
@@ -36,11 +39,18 @@ export class Chapter5Scene extends Phaser.Scene {
   }
 
   create(): void {
+    fadeInScene(this)
+    audioManager.startAmbience(5)
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      audioManager.stopAmbience()
+      audioManager.stopSceneAudio()
+    })
     const state = this.startState()
     this.checkpointStore.save(state)
     this.physics.world.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
     this.cameras.main.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
     this.drawDesert()
+    addAtmosphere(this, 5)
     this.player = this.physics.add.sprite(MAP_WIDTH / 2, ROAD_Y, 'player')
       .setCollideWorldBounds(true).setDepth(4)
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12)
@@ -146,8 +156,8 @@ export class Chapter5Scene extends Phaser.Scene {
     }
     ground.fillStyle(0x927340, 0.7)
     for (let x = 120; x < MAP_WIDTH; x += 360) {
-      ground.fillCircle(x, ROAD_Y - 220, 30)
-      ground.fillCircle(x + 160, ROAD_Y + 245, 44)
+      this.add.image(x, ROAD_Y - 220, 'rock').setDepth(-1).setScale(1.1)
+      this.add.image(x + 160, ROAD_Y + 245, 'rock').setDepth(-1).setScale(1.35)
     }
   }
 

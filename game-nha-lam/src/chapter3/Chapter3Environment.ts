@@ -68,13 +68,14 @@ export class Chapter3Environment {
   }
 
   private drawHome(scene: Phaser.Scene): void {
-    scene.add.rectangle(
-      CHAPTER3_HOME_X,
-      CHAPTER3_HOME_Y,
-      CHAPTER3_HOME_WIDTH,
-      CHAPTER3_HOME_HEIGHT,
-      0x57443c,
-    ).setDepth(1)
+    scene.add.rectangle(CHAPTER3_HOME_X, CHAPTER3_HOME_Y,
+      CHAPTER3_HOME_WIDTH, CHAPTER3_HOME_HEIGHT, 0x57443c).setDepth(1)
+    scene.add.rectangle(CHAPTER3_HOME_X, CHAPTER3_HOME_Y - 58,
+      CHAPTER3_HOME_WIDTH + 12, 16, 0x302722).setDepth(2)
+    scene.add.rectangle(CHAPTER3_HOME_X - 28, CHAPTER3_HOME_Y - 10,
+      18, 26, 0x1a1d1b).setDepth(3)
+    scene.add.rectangle(CHAPTER3_HOME_X + 28, CHAPTER3_HOME_Y - 10,
+      18, 26, 0x1a1d1b).setDepth(3)
     scene.add.rectangle(
       CHAPTER3_HOME_X,
       CHAPTER3_HOME_Y,

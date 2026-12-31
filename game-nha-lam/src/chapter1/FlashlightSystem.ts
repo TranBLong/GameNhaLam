@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import { FLASHLIGHT_ANGLE_DEG, FLASHLIGHT_RANGE_PX } from '../config'
 
 export class FlashlightSystem {
@@ -24,6 +25,7 @@ export class FlashlightSystem {
   update(): void {
     if (Phaser.Input.Keyboard.JustDown(this.keyF)) {
       this.enabled = !this.enabled
+      audioManager.playSfx(this.enabled ? 'flashlightOn' : 'flashlightOff', 250)
     }
     this.glow.clear()
     if (!this.enabled) return

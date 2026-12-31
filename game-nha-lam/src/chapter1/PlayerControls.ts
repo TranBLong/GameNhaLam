@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import {
   DASH_COOLDOWN_SECONDS,
   DASH_DISTANCE_PX,
@@ -33,6 +34,7 @@ export class PlayerControls {
   private pendingMovement = new Phaser.Math.Vector2()
   private lastMovementDirection = new Phaser.Math.Vector2(1, 0)
   private controlDelayRemaining = 0
+  private footstepElapsed = 0
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -110,6 +112,12 @@ export class PlayerControls {
         this.sprintCooldown = SPRINT_COOLDOWN_SECONDS
       }
     }
+    this.updateFootsteps(deltaSeconds, canMove && this.appliedMovement.lengthSq() > 0, sprinting)
+    this.updatePlayerVisual(
+      this.appliedMovement,
+      sprinting,
+      this.dashCooldown > 0,
+    )
 
     return {
       x: this.appliedMovement.x,
@@ -121,6 +129,22 @@ export class PlayerControls {
       speedKmPerHour: (sprinting ? RUN_SPEED_KM_PER_HOUR : WALK_SPEED_KM_PER_HOUR) *
         this.speedMultiplier,
     }
+  }
+
+  private updateFootsteps(
+    deltaSeconds: number,
+    isMoving: boolean,
+    sprinting: boolean,
+  ): void {
+    if (!isMoving) {
+      this.footstepElapsed = 0
+      return
+    }
+    this.footstepElapsed += deltaSeconds
+    const interval = sprinting ? 0.28 : 0.46
+    if (this.footstepElapsed < interval) return
+    this.footstepElapsed = 0
+    audioManager.playSfx('footsteps', sprinting ? 220 : 380, sprinting ? 0.75 : 0.55)
   }
 
   private updateSprint(deltaSeconds: number): void {
@@ -137,7 +161,24 @@ export class PlayerControls {
     }
   }
 
+  private updatePlayerVisual(
+    movement: Phaser.Math.Vector2,
+    sprinting: boolean,
+    recentlyDashed: boolean,
+  ): void {
+    if (movement.x !== 0) this.player.setFlipX(movement.x < 0)
+    const key = recentlyDashed
+      ? 'player-dash'
+      : !movement.lengthSq()
+        ? 'player-idle'
+        : sprinting
+          ? 'player-run'
+          : 'player-walk'
+    if (this.player.texture.key !== key) this.player.setTexture(key)
+  }
+
   private dash(): void {
+    audioManager.playSfx('footsteps', 500, 0.8)
     this.player.setPosition(
       Phaser.Math.Clamp(
         this.player.x + this.lastMovementDirection.x * DASH_DISTANCE_PX,

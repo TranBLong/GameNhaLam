@@ -13,6 +13,9 @@ import { TutorialSystem } from './chapter1/TutorialSystem'
 import type { ChapterRunState } from './ChapterRunState'
 import { drawTemporaryMap } from './TemporaryMap'
 import { CHAPTER1_DESTINATION_DISTANCE_KM, CHAPTER1_INITIAL_DISTANCE_KM, CHAPTER1_PLAYER_SPAWN_X, CHAPTER_EXIT_MARGIN_PLAYER_WIDTHS, FOOD_HP_RESTORE, GAME_HOUR_SECONDS, MAP_HEIGHT, MAP_WIDTH, ROAD_HEIGHT, ROAD_Y } from './config'
+import { addAtmosphere } from './Atmosphere'
+import { fadeInScene } from './SceneTransitions'
+import { audioManager } from './AudioManager'
 
 export class Chapter1Scene extends Phaser.Scene {
   private player!: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody
@@ -35,6 +38,12 @@ export class Chapter1Scene extends Phaser.Scene {
     super('Chapter1')
   }
   create(): void {
+    fadeInScene(this)
+    audioManager.startAmbience(1)
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      audioManager.stopAmbience()
+      audioManager.stopSceneAudio()
+    })
     this.checkpointStore = new CheckpointStore()
     const checkpoint = this.checkpointStore.load()
     this.firstMonsterDefeated = checkpoint?.firstMonsterDefeated ?? false
@@ -44,6 +53,7 @@ export class Chapter1Scene extends Phaser.Scene {
     this.physics.world.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
     this.cameras.main.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
     drawTemporaryMap(this)
+    addAtmosphere(this, 1)
     this.player = this.physics.add.sprite(
       CHAPTER1_PLAYER_SPAWN_X,
       ROAD_Y,

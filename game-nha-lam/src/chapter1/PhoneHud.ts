@@ -10,6 +10,7 @@ export class PhoneHud {
   private readonly statusText: Phaser.GameObjects.Text
   private readonly panel: Phaser.GameObjects.Rectangle
   private readonly brainNoise: Phaser.GameObjects.Graphics
+  private readonly bars: Phaser.GameObjects.Graphics
 
   constructor(private readonly scene: Phaser.Scene) {
     this.panel = scene.add
@@ -26,6 +27,7 @@ export class PhoneHud {
       })
       .setScrollFactor(0)
       .setDepth(11)
+    this.bars = scene.add.graphics().setScrollFactor(0).setDepth(12)
     this.brainNoise = scene.add.graphics().setScrollFactor(0).setDepth(20)
   }
 
@@ -46,7 +48,36 @@ export class PhoneHud {
         `Nhạc: ${musicEnabled ? 'Bật' : 'Tắt'} (Q)    WASD di chuyển | Shift chạy | Chuột phải lướt\n` +
         `${sprintStatus}    ${inventoryStatus}`,
     )
-    this.panel.setSize(GAME_WIDTH - 24, this.statusText.height + 22)
+    this.panel.setSize(GAME_WIDTH - 24, 104)
+    this.drawBars(hp, mind, battery)
+  }
+
+  private drawBars(hp: number, mind: number, battery: number): void {
+    this.bars.clear()
+    const y = 76
+    const entries = [
+      { x: 28, label: 'HP', value: hp / PLAYER_MAX_HP, color: 0xa84d4d },
+      { x: 250, label: 'NAO', value: mind / 100, color: 0x9b5da1 },
+      { x: 472, label: 'PIN', value: battery / 100, color: 0x78a79a },
+    ] as const
+    entries.forEach((entry) => {
+      this.bars.fillStyle(0x090b0d, 0.95)
+      this.bars.fillRect(entry.x, y, 190, 12)
+      this.bars.fillStyle(entry.color, 1)
+      this.bars.fillRect(entry.x + 2, y + 2, Math.floor(186 * entry.value), 8)
+    })
+  }
+
+  showDamage(): void {
+    const flash = this.scene.add.rectangle(
+      0, 0, GAME_WIDTH, GAME_HEIGHT, 0x8f1d2e, 0.28,
+    ).setOrigin(0).setScrollFactor(0).setDepth(25)
+    this.scene.tweens.add({
+      targets: flash,
+      alpha: 0,
+      duration: 180,
+      onComplete: () => flash.destroy(),
+    })
   }
 
   setBrainNoiseVisible(visible: boolean): void {

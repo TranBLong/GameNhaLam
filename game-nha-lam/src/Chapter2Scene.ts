@@ -23,6 +23,9 @@ import {
   MAP_WIDTH,
   ROAD_Y,
 } from './config'
+import { addAtmosphere } from './Atmosphere'
+import { fadeInScene } from './SceneTransitions'
+import { audioManager } from './AudioManager'
 
 export class Chapter2Scene extends Phaser.Scene {
   private player!: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody
@@ -46,6 +49,12 @@ export class Chapter2Scene extends Phaser.Scene {
   }
 
   create(): void {
+    fadeInScene(this)
+    audioManager.startAmbience(2)
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      audioManager.stopAmbience()
+      audioManager.stopSceneAudio()
+    })
     this.transitionStarted = false
     if (this.incomingState) new ProgressStore().complete(1)
     if (!this.incomingState && !this.loadedCheckpoint) {
@@ -61,6 +70,7 @@ export class Chapter2Scene extends Phaser.Scene {
     this.physics.world.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
     this.cameras.main.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
     drawTemporaryMap(this)
+    addAtmosphere(this, 2)
     this.player = this.physics.add.sprite(
       this.loadedCheckpoint?.x ?? CHAPTER2_PLAYER_SPAWN_X,
       this.loadedCheckpoint?.y ?? ROAD_Y,

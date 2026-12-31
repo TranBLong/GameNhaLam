@@ -20,9 +20,12 @@ export class Chapter2Environment {
     CHAPTER2_LANDMARK_XS.forEach((x, index) => {
       const y = CHAPTER2_LANDMARK_Y
       const color = index === 0 ? 0x80683c : 0x51483e
-      scene.add.rectangle(x, y, 92, 64, color).setDepth(1)
-      scene.add.rectangle(x, y - 34, 100, 8, 0x342f2b).setDepth(1)
-      scene.add.circle(x, y, 7, index === 4 ? 0xe7cf7a : 0xb9a77d).setDepth(2)
+      scene.add.rectangle(x, y, 92, 64, color).setDepth(-1)
+      scene.add.rectangle(x, y - 34, 100, 12, 0x342f2b).setDepth(-1)
+      scene.add.rectangle(x - 32, y + 18, 20, 28, 0x1d2423).setDepth(1)
+      scene.add.rectangle(x + 28, y - 8, 22, 18, 0x7f9da0).setDepth(1)
+      scene.add.image(x, y - 2, index === 4 ? 'item-battery' : 'rock')
+        .setDepth(2).setScale(index === 4 ? 0.8 : 0.55)
       scene.add.text(x, y + 44, LANDMARKS[index].title, {
         fontFamily: 'monospace',
         fontSize: '12px',

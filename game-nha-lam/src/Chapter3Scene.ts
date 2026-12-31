@@ -19,6 +19,9 @@ import {
   MAP_WIDTH,
   ROAD_Y,
 } from './config'
+import { addAtmosphere } from './Atmosphere'
+import { fadeInScene } from './SceneTransitions'
+import { audioManager } from './AudioManager'
 
 const OPENING_DIALOGUE = 'Lại về đây rồi... Mong là nhà còn đứng vững.'
 const CAR_DIALOGUE = 'Cái gì vừa lướt qua vậy? Nhanh quá, mình không nhìn kịp... Xe hỏng rồi. Đành đi bộ thôi.'
@@ -41,6 +44,12 @@ export class Chapter3Scene extends Phaser.Scene {
     this.loadedCheckpoint = isChapter3Checkpoint(data) ? data : undefined
   }
   create(): void {
+    fadeInScene(this)
+    audioManager.startAmbience(3)
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      audioManager.stopAmbience()
+      audioManager.stopSceneAudio()
+    })
     const checkpoint = this.loadedCheckpoint ??
       (!this.incomingState
         ? this.checkpointStore.load() ?? undefined
@@ -53,6 +62,7 @@ export class Chapter3Scene extends Phaser.Scene {
     this.physics.world.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
     this.cameras.main.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
     drawTemporaryMap(this)
+    addAtmosphere(this, 3)
     this.player = this.physics.add.sprite(
       checkpoint?.x ?? CHAPTER2_PLAYER_SPAWN_X,
       checkpoint?.y ?? ROAD_Y,

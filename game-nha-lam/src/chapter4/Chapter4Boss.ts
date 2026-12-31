@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import type { MonsterSystem } from '../chapter1/MonsterSystem'
 import type { PhoneSystem } from '../chapter1/PhoneSystem'
 import { distanceToSegment } from '../chapter3/CombatGeometry'
@@ -57,6 +58,7 @@ export class Chapter4Boss {
         this.player.x, this.player.y, this.visuals.body.x, this.visuals.body.y,
       ) <= BOSS_DETECTION_RADIUS_PX
       if (!this.active) return
+      audioManager.playSfx('bossWarning', 1500)
     }
     if (!this.skill) {
       this.skillCooldown = Math.max(0, this.skillCooldown - deltaSeconds)
@@ -88,6 +90,11 @@ export class Chapter4Boss {
       Math.floor(roll / (100 / CHAPTER4_HUGE_BOSS_SKILL_CHANCE_PERCENT)),
     )
     this.skill = skills[index]
+    if (this.skill === 'wave') audioManager.playSfx('tinnitus', 1000)
+    if (this.skill === 'laser') audioManager.playSfx('bossWarning', 1000)
+    if (this.skill === 'summon') audioManager.playSfx('monsterAttack', 1200)
+    if (this.skill === 'heal') audioManager.playSfx('heart', 1000)
+    if (this.skill === 'pillars') audioManager.playSfx('vehicle', 1000)
     this.stage = 0
     this.interval = 0
     if (this.skill === 'wave') {
@@ -141,6 +148,7 @@ export class Chapter4Boss {
     } else if (this.stage === 1 && this.timer <= 0) {
       this.stage = 2
       this.timer = CHAPTER4_HUGE_BOSS_LASER_WAVE_SECONDS
+      audioManager.playSfx('tinnitus', 800)
       this.arena.damageIfInDanger(1)
     } else if (this.stage === 2 && this.timer <= 0) {
       this.finishSkill()
@@ -177,6 +185,7 @@ export class Chapter4Boss {
     this.arena.hitBy(shot)
     if (distanceToSegment(this.visuals.body.x, this.visuals.body.y, shot) > 68) return
     this.hp = Math.max(0, this.hp - shot.damage)
+    audioManager.playSfx(this.hp === 0 ? 'bossDefeat' : 'hit', 180)
     if (this.hp === 0) {
       this.ended = true
       this.arena.clear()

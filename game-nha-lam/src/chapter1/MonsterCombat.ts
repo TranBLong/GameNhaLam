@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import type { PhoneSystem } from './PhoneSystem'
 import { distanceToSegment } from '../chapter3/CombatGeometry'
 import {
@@ -98,6 +99,7 @@ export class MonsterCombat {
       this.player.y,
     )
     if (distance <= MONSTER_WAVE_RANGE_PX) {
+      audioManager.playSfx('wave', 500)
       this.phone.receiveWaveAttack(MONSTER_STUN_BRAIN_GAIN_PERCENT)
       this.stunPlayer(this.waveStunDuration ??
         Phaser.Math.FloatBetween(MONSTER_STUN_MIN_SECONDS, MONSTER_STUN_MAX_SECONDS))
@@ -166,8 +168,27 @@ export class MonsterCombat {
       const defeated = this.applyDamage
         ? this.applyDamage(shot.damage)
         : (this.monster.hp -= shot.damage) <= 0
+      audioManager.playSfx(defeated ? 'bossDefeat' : 'hit', defeated ? 700 : 120, defeated ? 0.8 : 0.45)
       if (defeated) {
         this.monster.state = 'dead'
+        this.scene.cameras.main.shake(120, 0.004)
+        for (let index = 0; index < 8; index += 1) {
+          const spark = this.scene.add.rectangle(
+            this.monster.root.x + Phaser.Math.Between(-12, 12),
+            this.monster.root.y + Phaser.Math.Between(-12, 12),
+            Phaser.Math.Between(3, 7),
+            Phaser.Math.Between(3, 7),
+            index % 2 === 0 ? 0xc75d52 : 0xd4bd88,
+          ).setDepth(6)
+          this.scene.tweens.add({
+            targets: spark,
+            x: spark.x + Phaser.Math.Between(-36, 36),
+            y: spark.y + Phaser.Math.Between(-36, 36),
+            alpha: 0,
+            duration: 260,
+            onComplete: () => spark.destroy(),
+          })
+        }
         if (this.destroyOnDefeat) this.monster.root.destroy()
         this.scene.events.emit(this.defeatedEvent)
         this.destroy()

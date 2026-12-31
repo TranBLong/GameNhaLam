@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { audioManager } from '../AudioManager'
 import type { PhoneSystem } from '../chapter1/PhoneSystem'
 import { isBossPlayerDetected } from '../BossDetection'
 import { distanceToSegment, segmentIntersectsCircle } from './CombatGeometry'
@@ -35,7 +36,8 @@ export class BeastBoss {
   ) {
     const warning = scene.add.circle(0, 0, BEAST_WAVE_EFFECT_RADIUS_PX, 0xa82fd1, 0.35)
       .setVisible(false)
-    const body = scene.add.circle(0, 0, MONSTER_HITBOX_RADIUS_PX, 0x7d3445)
+    const body = scene.add.circle(0, 0, MONSTER_HITBOX_RADIUS_PX, 0x7d3445).setAlpha(0)
+    const visual = scene.add.image(0, 0, 'beast-boss').setDepth(1)
     const label = scene.add.text(0, 0, 'Quái thú', {
       fontFamily: 'monospace',
       fontSize: '14px',
@@ -44,7 +46,7 @@ export class BeastBoss {
     this.root = scene.add.container(
       MAP_WIDTH - player.displayWidth * CHAPTER_EXIT_MARGIN_PLAYER_WIDTHS,
       ROAD_Y,
-      [warning, body, label],
+      [warning, body, visual, label],
     ).setDepth(4)
     this.body = body
     this.warning = warning
@@ -68,7 +70,10 @@ export class BeastBoss {
 
   update(deltaSeconds: number): void {
     const playerDetected = isBossPlayerDetected(this.root, this.player)
-    if (!this.activated && playerDetected) this.activated = true
+    if (!this.activated && playerDetected) {
+      this.activated = true
+      audioManager.playSfx('monsterAttack', 1200)
+    }
     if (!this.activated || this.state === 'dead') return
     if (this.state === 'charge-prepare') {
       this.updateTimer(deltaSeconds, () => this.beginCharge())
@@ -103,6 +108,7 @@ export class BeastBoss {
   private beginAttack(direction: Phaser.Math.Vector2): void {
     const roll = Math.random() * 100
     if (roll < BEAST_CHARGE_CHANCE_PERCENT && direction.length() <= BEAST_CHARGE_DISTANCE_PX) {
+      audioManager.playSfx('bossWarning', 800)
       this.state = 'charge-prepare'
       this.timer = BEAST_CHARGE_PREPARE_SECONDS
       this.chargeDirection = direction.normalize()
@@ -121,6 +127,7 @@ export class BeastBoss {
   }
 
   private beginCharge(): void {
+    audioManager.playSfx('monsterWalk', 1000)
     this.state = 'charge'
     this.chargeRemaining = BEAST_CHARGE_DISTANCE_PX
     this.chargeHit = false
@@ -160,6 +167,7 @@ export class BeastBoss {
   }
 
   private finishWave(): void {
+    audioManager.playSfx('wave', 700)
     this.warning.setVisible(false)
     if (
       Phaser.Math.Distance.Between(
@@ -188,6 +196,7 @@ export class BeastBoss {
     this.hp -= shot.damage
     if (this.hp > 0) return
     this.state = 'dead'
+    audioManager.playSfx('bossDefeat', 1200)
     this.root.destroy()
     this.scene.events.emit('beast-defeated')
   }
