@@ -8,7 +8,7 @@ Top-down pixel, kinh dị sinh tồn. Nhân vật nữ, nghe nhạc để chốn
 ## Người chơi
 - HP 100, Thanh Não 0%, pin 100%. Túi tối đa 15 kg.
 - Chạy (Shift) tối đa 5 s, sau đó 10 s không chạy được.
-- Q: lướt 48 px, hồi 5 s. F: đèn pin. I: túi. E: nhặt/tương tác/lên xuống xe.
+- Q: lướt 48 px, hồi 5 s. F: đèn pin (hình nón 60°, dài 240 px, rọi theo con trỏ). I: túi. E: nhặt/tương tác/lên xuống xe.
 - Chuột phải: bật/tắt nhạc. Bật: Não -1%/s, pin tụt (100% = 14400 s). Tắt hoặc hết pin: Não +2%/s.
 - Não >=50%: nhiễu màn hình; >=75%: mờ, điều khiển trễ; 100%: thua. HP 0: thua.
 
@@ -17,11 +17,11 @@ Top-down pixel, kinh dị sinh tồn. Nhân vật nữ, nghe nhạc để chốn
 
 ## Quái thường
 - HP 50, đi lang thang, phát hiện âm thanh/chuyển động trong 32 px.
-- Sóng âm (85%): tụ 3 s (HP x3 = 150, đứng yên), tầm 80 px, sau đó đứng 3 s. Trúng: choáng 1,5-2 s, tắt nhạc, Não +15%, không mất HP. Giã Space 8 lần để thoát sớm.
+- Sóng âm (85%): tụ 3 s (HP x3 = 150, đứng yên), tầm 160 px, sau đó đứng 3 s. Trúng: choáng 1,5-2 s, tắt nhạc, Não +15%, không mất HP. Giã Space 8 lần để thoát sớm.
 - Đâm (15%): chuẩn bị 1 s, lao tối đa 80 px, -50 HP, nghỉ 3 s.
 
 ## Boss Weakest
-- HP 500 (không x3 khi tụ lực), chủ động tìm người chơi, 2 chiêu như quái thường.
+- HP 500 (không x3 khi tụ lực), chủ động tìm người chơi khi người chơi cách 480 px theo chiều ngang, 2 chiêu như quái thường.
 
 ## Vật phẩm
 - Đồ ăn +10 HP, 0,5 kg. Băng đạn 15 viên, 0,3 kg. Can xăng 5 L, 4 kg. Pin dự phòng 0,5 kg (chưa dùng ở Chương 1). Súng 0,7 kg.

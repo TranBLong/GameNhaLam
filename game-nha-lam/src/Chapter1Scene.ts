@@ -106,7 +106,7 @@ export class Chapter1Scene extends Phaser.Scene {
       showChapterEnding(this)
     })
     if (!checkpoint) this.saveCheckpoint('chapter-start')
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.player.setVelocity(0))
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off('monster-defeated').off('boss-defeated'))
   }
 
   update(_time: number, delta: number): void {

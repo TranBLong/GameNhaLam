@@ -1,0 +1,241 @@
+diff --git a/GameNhaLam-copilot/docs/SPEC.md b/GameNhaLam-copilot/docs/SPEC.md
+index 81961e1..26dedbd 100644
+--- a/GameNhaLam-copilot/docs/SPEC.md
++++ b/GameNhaLam-copilot/docs/SPEC.md
+@@ -8,7 +8,7 @@ Top-down pixel, kinh dị sinh tồn. Nhân vật nữ, nghe nhạc để chốn
+ ## Người chơi
+ - HP 100, Thanh Não 0%, pin 100%. Túi tối đa 15 kg.
+ - Chạy (Shift) tối đa 5 s, sau đó 10 s không chạy được.
+-- Q: lướt 48 px, hồi 5 s. F: đèn pin. I: túi. E: nhặt/tương tác/lên xuống xe.
++- Q: lướt 48 px, hồi 5 s. F: đèn pin (hình nón 60°, dài 240 px, rọi theo con trỏ). I: túi. E: nhặt/tương tác/lên xuống xe.
+ - Chuột phải: bật/tắt nhạc. Bật: Não -1%/s, pin tụt (100% = 14400 s). Tắt hoặc hết pin: Não +2%/s.
+ - Não >=50%: nhiễu màn hình; >=75%: mờ, điều khiển trễ; 100%: thua. HP 0: thua.
+ 
+@@ -17,11 +17,11 @@ Top-down pixel, kinh dị sinh tồn. Nhân vật nữ, nghe nhạc để chốn
+ 
+ ## Quái thường
+ - HP 50, đi lang thang, phát hiện âm thanh/chuyển động trong 32 px.
+-- Sóng âm (85%): tụ 3 s (HP x3 = 150, đứng yên), tầm 80 px, sau đó đứng 3 s. Trúng: choáng 1,5-2 s, tắt nhạc, Não +15%, không mất HP. Giã Space 8 lần để thoát sớm.
++- Sóng âm (85%): tụ 3 s (HP x3 = 150, đứng yên), tầm 160 px, sau đó đứng 3 s. Trúng: choáng 1,5-2 s, tắt nhạc, Não +15%, không mất HP. Giã Space 8 lần để thoát sớm.
+ - Đâm (15%): chuẩn bị 1 s, lao tối đa 80 px, -50 HP, nghỉ 3 s.
+ 
+ ## Boss Weakest
+-- HP 500 (không x3 khi tụ lực), chủ động tìm người chơi, 2 chiêu như quái thường.
++- HP 500 (không x3 khi tụ lực), chủ động tìm người chơi khi người chơi cách 480 px theo chiều ngang, 2 chiêu như quái thường.
+ 
+ ## Vật phẩm
+ - Đồ ăn +10 HP, 0,5 kg. Băng đạn 15 viên, 0,3 kg. Can xăng 5 L, 4 kg. Pin dự phòng 0,5 kg (chưa dùng ở Chương 1). Súng 0,7 kg.
+diff --git a/game-nha-lam/src/Chapter1Scene.ts b/game-nha-lam/src/Chapter1Scene.ts
+index 786ebcc..f1782f6 100644
+--- a/game-nha-lam/src/Chapter1Scene.ts
++++ b/game-nha-lam/src/Chapter1Scene.ts
+@@ -106,7 +106,7 @@ export class Chapter1Scene extends Phaser.Scene {
+       showChapterEnding(this)
+     })
+     if (!checkpoint) this.saveCheckpoint('chapter-start')
+-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.player.setVelocity(0))
++    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off('monster-defeated').off('boss-defeated'))
+   }
+ 
+   update(_time: number, delta: number): void {
+diff --git a/game-nha-lam/src/chapter1/FlashlightSystem.ts b/game-nha-lam/src/chapter1/FlashlightSystem.ts
+index 9744035..ed40b98 100644
+--- a/game-nha-lam/src/chapter1/FlashlightSystem.ts
++++ b/game-nha-lam/src/chapter1/FlashlightSystem.ts
+@@ -1,22 +1,19 @@
+ import Phaser from 'phaser'
+-import { FLASHLIGHT_RANGE_PX } from '../config'
++import { FLASHLIGHT_ANGLE_DEG, FLASHLIGHT_RANGE_PX } from '../config'
+ 
+ export class FlashlightSystem {
+   private readonly keyF: Phaser.Input.Keyboard.Key
+-  private readonly glow: Phaser.GameObjects.Arc
++  private readonly glow: Phaser.GameObjects.Graphics
+   private enabled = false
+ 
+   constructor(
+-    scene: Phaser.Scene,
++    private readonly scene: Phaser.Scene,
+     private readonly player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
+   ) {
+     const keyboard = scene.input.keyboard
+     if (!keyboard) throw new Error('Keyboard input is unavailable')
+     this.keyF = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.F)
+-    this.glow = scene.add
+-      .circle(player.x, player.y, FLASHLIGHT_RANGE_PX, 0xffdf8a, 0.08)
+-      .setDepth(-0.5)
+-      .setVisible(false)
++    this.glow = scene.add.graphics().setDepth(-0.5)
+   }
+ 
+   get status(): string {
+@@ -26,8 +23,18 @@ export class FlashlightSystem {
+   update(): void {
+     if (Phaser.Input.Keyboard.JustDown(this.keyF)) {
+       this.enabled = !this.enabled
+-      this.glow.setVisible(this.enabled)
+     }
+-    this.glow.setPosition(this.player.x, this.player.y)
++    this.glow.clear()
++    if (!this.enabled) return
++
++    // Hướng đèn = góc từ nhân vật tới con trỏ (tính theo tọa độ thế giới)
++    const pointer = this.scene.input.activePointer
++    const target = this.scene.cameras.main.getWorldPoint(pointer.x, pointer.y)
++    const angle = Phaser.Math.Angle.Between(this.player.x, this.player.y, target.x, target.y)
++    const half = Phaser.Math.DegToRad(FLASHLIGHT_ANGLE_DEG / 2)
++
++    this.glow.fillStyle(0xffdf8a, 0.25)
++    this.glow.slice(this.player.x, this.player.y, FLASHLIGHT_RANGE_PX, angle - half, angle + half)
++    this.glow.fillPath()
+   }
+ }
+diff --git a/game-nha-lam/src/chapter1/GunSystem.ts b/game-nha-lam/src/chapter1/GunSystem.ts
+index 59e82e9..519c46b 100644
+--- a/game-nha-lam/src/chapter1/GunSystem.ts
++++ b/game-nha-lam/src/chapter1/GunSystem.ts
+@@ -124,7 +124,7 @@ export class GunSystem {
+     const target = this.scene.input.activePointer.positionToCamera(
+       this.scene.cameras.main,
+     ) as Phaser.Math.Vector2
+-    const start = this.player.getCenter()
++    const start = new Phaser.Math.Vector2(this.player.x, this.player.y)
+     const direction = target.clone().subtract(start)
+     if (direction.lengthSq() === 0) {
+       direction.set(1, 0)
+diff --git a/game-nha-lam/src/chapter1/InventoryMenu.ts b/game-nha-lam/src/chapter1/InventoryMenu.ts
+index 687ed92..06b786b 100644
+--- a/game-nha-lam/src/chapter1/InventoryMenu.ts
++++ b/game-nha-lam/src/chapter1/InventoryMenu.ts
+@@ -29,7 +29,7 @@ export class InventoryMenu {
+         .text(left + 24, top + 92 + index * 30, `${item.label} — ${item.weight} kg`, {
+           fontFamily: 'monospace', fontSize: '18px', color: '#f5f2e9',
+         })
+-        .setInteractive({ useHandCursor: true })
++        .setInteractive({ useHandCursor: true }).setScrollFactor(0)
+       row.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+         this.onItemClick(item.id, pointer.button)
+       })
+diff --git a/game-nha-lam/src/chapter1/MonsterSystem.ts b/game-nha-lam/src/chapter1/MonsterSystem.ts
+index fe41a91..2e14abb 100644
+--- a/game-nha-lam/src/chapter1/MonsterSystem.ts
++++ b/game-nha-lam/src/chapter1/MonsterSystem.ts
+@@ -82,7 +82,7 @@ export class MonsterSystem {
+       return
+     }
+     if (this.monster.state === 'wander') {
+-      this.updateWander(deltaSeconds)
++      this.updateWander(deltaSeconds, vehicleMoving)
+     } else {
+       this.combat.update(deltaSeconds)
+     }
+@@ -108,7 +108,7 @@ export class MonsterSystem {
+     this.stunRemaining = Math.max(0, this.stunRemaining - deltaSeconds)
+   }
+ 
+-  private updateWander(deltaSeconds: number): void {
++  private updateWander(deltaSeconds: number, vehicleMoving: boolean): void {
+     const distance = Phaser.Math.Distance.Between(
+       this.monster.root.x,
+       this.monster.root.y,
+diff --git a/game-nha-lam/src/chapter1/PhoneSystem.ts b/game-nha-lam/src/chapter1/PhoneSystem.ts
+index 74a81ba..982808b 100644
+--- a/game-nha-lam/src/chapter1/PhoneSystem.ts
++++ b/game-nha-lam/src/chapter1/PhoneSystem.ts
+@@ -185,7 +185,7 @@ export class PhoneSystem {
+         padding: { x: 24, y: 12 },
+       })
+       .setOrigin(0.5)
+-      .setInteractive({ useHandCursor: true })
++      .setInteractive({ useHandCursor: true }).setScrollFactor(0)
+     retry.on('pointerdown', () => this.scene.scene.restart())
+     this.scene.add.container(0, 0, [shade, title, reason, retry]).setScrollFactor(0).setDepth(30)
+   }
+diff --git a/game-nha-lam/src/chapter1/TutorialSystem.ts b/game-nha-lam/src/chapter1/TutorialSystem.ts
+index c65af6e..4c439be 100644
+--- a/game-nha-lam/src/chapter1/TutorialSystem.ts
++++ b/game-nha-lam/src/chapter1/TutorialSystem.ts
+@@ -33,7 +33,7 @@ export class TutorialSystem {
+         backgroundColor: '#f4d35e',
+         padding: { x: 24, y: 12 },
+       },
+-    ).setOrigin(0.5).setInteractive({ useHandCursor: true })
++    ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setScrollFactor(0)
+     const skipButton = scene.add.text(
+       GAME_WIDTH - GAME_WIDTH / 12,
+       GAME_HEIGHT * 0.8,
+@@ -45,7 +45,7 @@ export class TutorialSystem {
+         backgroundColor: '#424242',
+         padding: { x: 16, y: 12 },
+       },
+-    ).setOrigin(0.5).setInteractive({ useHandCursor: true })
++    ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setScrollFactor(0)
+     this.overlay = scene.add.container(0, 0, [shade, this.content, this.nextButton, skipButton])
+       .setScrollFactor(0)
+       .setDepth(30)
+diff --git a/game-nha-lam/src/chapter1/WeakestBoss.ts b/game-nha-lam/src/chapter1/WeakestBoss.ts
+index 416c3eb..584169c 100644
+--- a/game-nha-lam/src/chapter1/WeakestBoss.ts
++++ b/game-nha-lam/src/chapter1/WeakestBoss.ts
+@@ -9,6 +9,7 @@ import {
+   MONSTER_DETECTION_RADIUS_PX,
+   MONSTER_WAVE_CHANCE_PERCENT,
+   MONSTER_WAVE_RANGE_PX,
++  WEAKEST_AGGRO_RADIUS_PX,
+   PLAYER_MAX_MIND,
+   ROAD_Y,
+   WEAKEST_MAX_HP,
+@@ -64,7 +65,7 @@ export class WeakestBoss {
+ 
+   get isEnteringBossArea(): boolean {
+     return !this.activated &&
+-      this.player.x >= this.spawnX - MONSTER_DETECTION_RADIUS_PX
++      this.player.x >= this.spawnX - WEAKEST_AGGRO_RADIUS_PX
+   }
+ 
+   get status(): string {
+diff --git a/game-nha-lam/src/config.ts b/game-nha-lam/src/config.ts
+index 46bba40..f22ae1a 100644
+--- a/game-nha-lam/src/config.ts
++++ b/game-nha-lam/src/config.ts
+@@ -39,8 +39,8 @@ export const MIND_INTERFERENCE_SHAKE_INTENSITY = 0.002
+ 
+ export const GLOCK_DAMAGE = 100
+ export const GLOCK_RANGE_PX = 800
+-// TODO: SPEC does not define flashlight range; temporarily use Glock range.
+-export const FLASHLIGHT_RANGE_PX = GLOCK_RANGE_PX
++export const FLASHLIGHT_RANGE_PX = 240
++export const FLASHLIGHT_ANGLE_DEG = 60
+ export const GLOCK_MAGAZINE_SIZE = 15
+ export const GLOCK_FIRE_INTERVAL_SECONDS = 0.4
+ export const GLOCK_RELOAD_SECONDS = 3
+@@ -53,7 +53,7 @@ export const MONSTER_WAVE_CHANCE_PERCENT = 85
+ export const MONSTER_CHARGE_CHANCE_PERCENT = 15
+ export const MONSTER_WAVE_HP_MULTIPLIER = 3
+ export const MONSTER_WAVE_CHARGE_SECONDS = 3
+-export const MONSTER_WAVE_RANGE_PX = 80
++export const MONSTER_WAVE_RANGE_PX = 160
+ export const MONSTER_WAVE_RECOVERY_SECONDS = 3
+ export const MONSTER_STUN_MIN_SECONDS = 1.5
+ export const MONSTER_STUN_MAX_SECONDS = 2
+@@ -66,6 +66,7 @@ export const MONSTER_CHARGE_RECOVERY_SECONDS = 3
+ 
+ export const WEAKEST_MAX_HP = 500
+ export const WEAKEST_WAVE_HP_MULTIPLIER = 1
++export const WEAKEST_AGGRO_RADIUS_PX = 480
+ 
+ export const ITEM_WEIGHTS_KG = {
+   food: 0.5,
+diff --git a/game-nha-lam/tsconfig.json b/game-nha-lam/tsconfig.json
+index 206b5e0..bd5ca0a 100644
+--- a/game-nha-lam/tsconfig.json
++++ b/game-nha-lam/tsconfig.json
+@@ -17,7 +17,7 @@
+     /* Linting */
+     "noUnusedLocals": true,
+     "noUnusedParameters": true,
+-    "erasableSyntaxOnly": true,
++    "erasableSyntaxOnly": false,
+     "noFallthroughCasesInSwitch": true
+   },
+   "include": ["src"]

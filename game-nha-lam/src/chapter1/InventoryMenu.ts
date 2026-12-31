@@ -29,7 +29,7 @@ export class InventoryMenu {
         .text(left + 24, top + 92 + index * 30, `${item.label} — ${item.weight} kg`, {
           fontFamily: 'monospace', fontSize: '18px', color: '#f5f2e9',
         })
-        .setInteractive({ useHandCursor: true })
+        .setInteractive({ useHandCursor: true }).setScrollFactor(0)
       row.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
         this.onItemClick(item.id, pointer.button)
       })

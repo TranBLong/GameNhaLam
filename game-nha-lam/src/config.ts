@@ -39,8 +39,8 @@ export const MIND_INTERFERENCE_SHAKE_INTENSITY = 0.002
 
 export const GLOCK_DAMAGE = 100
 export const GLOCK_RANGE_PX = 800
-// TODO: SPEC does not define flashlight range; temporarily use Glock range.
-export const FLASHLIGHT_RANGE_PX = GLOCK_RANGE_PX
+export const FLASHLIGHT_RANGE_PX = 240
+export const FLASHLIGHT_ANGLE_DEG = 60
 export const GLOCK_MAGAZINE_SIZE = 15
 export const GLOCK_FIRE_INTERVAL_SECONDS = 0.4
 export const GLOCK_RELOAD_SECONDS = 3
@@ -53,7 +53,7 @@ export const MONSTER_WAVE_CHANCE_PERCENT = 85
 export const MONSTER_CHARGE_CHANCE_PERCENT = 15
 export const MONSTER_WAVE_HP_MULTIPLIER = 3
 export const MONSTER_WAVE_CHARGE_SECONDS = 3
-export const MONSTER_WAVE_RANGE_PX = 80
+export const MONSTER_WAVE_RANGE_PX = 160
 export const MONSTER_WAVE_RECOVERY_SECONDS = 3
 export const MONSTER_STUN_MIN_SECONDS = 1.5
 export const MONSTER_STUN_MAX_SECONDS = 2
@@ -66,6 +66,7 @@ export const MONSTER_CHARGE_RECOVERY_SECONDS = 3
 
 export const WEAKEST_MAX_HP = 500
 export const WEAKEST_WAVE_HP_MULTIPLIER = 1
+export const WEAKEST_AGGRO_RADIUS_PX = 480
 
 export const ITEM_WEIGHTS_KG = {
   food: 0.5,

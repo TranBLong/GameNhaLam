@@ -185,7 +185,7 @@ export class PhoneSystem {
         padding: { x: 24, y: 12 },
       })
       .setOrigin(0.5)
-      .setInteractive({ useHandCursor: true })
+      .setInteractive({ useHandCursor: true }).setScrollFactor(0)
     retry.on('pointerdown', () => this.scene.scene.restart())
     this.scene.add.container(0, 0, [shade, title, reason, retry]).setScrollFactor(0).setDepth(30)
   }

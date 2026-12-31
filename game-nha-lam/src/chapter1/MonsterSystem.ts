@@ -82,7 +82,7 @@ export class MonsterSystem {
       return
     }
     if (this.monster.state === 'wander') {
-      this.updateWander(deltaSeconds)
+      this.updateWander(deltaSeconds, vehicleMoving)
     } else {
       this.combat.update(deltaSeconds)
     }
@@ -108,7 +108,7 @@ export class MonsterSystem {
     this.stunRemaining = Math.max(0, this.stunRemaining - deltaSeconds)
   }
 
-  private updateWander(deltaSeconds: number): void {
+  private updateWander(deltaSeconds: number, vehicleMoving: boolean): void {
     const distance = Phaser.Math.Distance.Between(
       this.monster.root.x,
       this.monster.root.y,

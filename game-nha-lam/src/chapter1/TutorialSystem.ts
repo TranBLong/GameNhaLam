@@ -33,7 +33,7 @@ export class TutorialSystem {
         backgroundColor: '#f4d35e',
         padding: { x: 24, y: 12 },
       },
-    ).setOrigin(0.5).setInteractive({ useHandCursor: true })
+    ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setScrollFactor(0)
     const skipButton = scene.add.text(
       GAME_WIDTH - GAME_WIDTH / 12,
       GAME_HEIGHT * 0.8,
@@ -45,7 +45,7 @@ export class TutorialSystem {
         backgroundColor: '#424242',
         padding: { x: 16, y: 12 },
       },
-    ).setOrigin(0.5).setInteractive({ useHandCursor: true })
+    ).setOrigin(0.5).setInteractive({ useHandCursor: true }).setScrollFactor(0)
     this.overlay = scene.add.container(0, 0, [shade, this.content, this.nextButton, skipButton])
       .setScrollFactor(0)
       .setDepth(30)

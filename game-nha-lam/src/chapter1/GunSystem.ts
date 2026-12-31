@@ -124,7 +124,7 @@ export class GunSystem {
     const target = this.scene.input.activePointer.positionToCamera(
       this.scene.cameras.main,
     ) as Phaser.Math.Vector2
-    const start = this.player.getCenter()
+    const start = new Phaser.Math.Vector2(this.player.x, this.player.y)
     const direction = target.clone().subtract(start)
     if (direction.lengthSq() === 0) {
       direction.set(1, 0)

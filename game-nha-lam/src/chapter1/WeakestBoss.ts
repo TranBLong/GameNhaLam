@@ -9,6 +9,7 @@ import {
   MONSTER_DETECTION_RADIUS_PX,
   MONSTER_WAVE_CHANCE_PERCENT,
   MONSTER_WAVE_RANGE_PX,
+  WEAKEST_AGGRO_RADIUS_PX,
   PLAYER_MAX_MIND,
   ROAD_Y,
   WEAKEST_MAX_HP,
@@ -64,7 +65,7 @@ export class WeakestBoss {
 
   get isEnteringBossArea(): boolean {
     return !this.activated &&
-      this.player.x >= this.spawnX - MONSTER_DETECTION_RADIUS_PX
+      this.player.x >= this.spawnX - WEAKEST_AGGRO_RADIUS_PX
   }
 
   get status(): string {
