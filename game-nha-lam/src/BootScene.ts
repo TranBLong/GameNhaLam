@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { Chapter2CheckpointStore } from './chapter2/Chapter2CheckpointStore'
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -8,7 +9,8 @@ export class BootScene extends Phaser.Scene {
   create(): void {
     this.createTexture('player', 28, 28, 0xe8d7c2)
     this.createTexture('road-marker', 12, 12, 0xf4d35e)
-    this.scene.start('Chapter1')
+    const checkpoint = new Chapter2CheckpointStore().load()
+    this.scene.start(checkpoint ? 'Chapter2' : 'Chapter1', checkpoint ?? undefined)
   }
 
   private createTexture(

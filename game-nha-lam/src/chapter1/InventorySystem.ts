@@ -7,18 +7,17 @@ import {
   ITEM_WEIGHTS_KG,
   MAP_WIDTH,
   PLAYER_MAX_INVENTORY_KG,
-  ROAD_HEIGHT,
-  ROAD_Y,
 } from '../config'
-import { createWorldItem, ITEM_LABELS } from './InventoryItems'
-import type { Item, ItemKind, WorldItem } from './InventoryItems'
+import { ITEM_LABELS } from './InventoryItems'
+import type { Item, ItemKind, ItemLabels, WorldItem, WorldItemState } from './InventoryItems'
 import { InventoryMenu } from './InventoryMenu'
+import { WorldItemStore } from './WorldItemStore'
 
 export class InventorySystem {
-  private readonly worldItems: WorldItem[] = []
+  private readonly worldItems: WorldItemStore
   private readonly items: Item[] = []
-  private nextId = 0
   private readonly menu: InventoryMenu
+  private readonly itemLabels: ItemLabels
   private message = 'Nhấn I mở túi'
   isOpen = false
 
@@ -28,6 +27,9 @@ export class InventorySystem {
     private readonly onEatFood: () => void,
     private readonly onGunPickup: () => void,
     private readonly onGunDrop: () => void,
+    initialItems: Item[] = [],
+    foodLabel = ITEM_LABELS.food,
+    initialWorldItems: WorldItemState[] = [],
   ) {
     const keyboard = scene.input.keyboard
     if (!keyboard) {
@@ -35,6 +37,15 @@ export class InventorySystem {
     }
     this.keyE = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E)
     this.keyI = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.I)
+    this.items.push(...initialItems.map((item) => ({ ...item })))
+    this.itemLabels = { ...ITEM_LABELS, food: foodLabel }
+    this.worldItems = new WorldItemStore(
+      scene,
+      player,
+      this.itemLabels,
+      this.items,
+      initialWorldItems,
+    )
     this.menu = new InventoryMenu(scene, (id, button) => this.handleItemClick(id, button))
   }
 
@@ -46,29 +57,32 @@ export class InventorySystem {
   }
 
   scatterChapterItems(): void {
-    const kinds: ItemKind[] = [
-      ...Array.from({ length: CHAPTER1_FUEL_CANS }, () => 'fuel' as const),
-      ...Array.from({ length: CHAPTER1_FOOD_ITEMS }, () => 'food' as const),
-      ...Array.from({ length: CHAPTER1_AMMO_MAGAZINES }, () => 'ammo' as const),
-    ]
-    kinds.forEach((kind, index) => {
-      const x = (MAP_WIDTH * (index + 1)) / (kinds.length + 1)
-      const y =
-        kind === 'ammo'
-          ? ROAD_Y + ROAD_HEIGHT
-          : ROAD_Y + (index % 2 === 0 ? -ROAD_HEIGHT / 3 : ROAD_HEIGHT / 3)
-      this.worldItems.push(createWorldItem(this.scene, { id: this.nextId++, kind }, x, y))
-    })
+    this.scatterItems(CHAPTER1_FUEL_CANS, CHAPTER1_FOOD_ITEMS, CHAPTER1_AMMO_MAGAZINES)
+  }
+
+  scatterItems(fuelCans: number, foodItems: number, ammoMagazines: number): void {
+    this.worldItems.scatter(fuelCans, foodItems, ammoMagazines)
+  }
+
+  addWorldItem(kind: ItemKind, x: number, y: number, id?: number): WorldItem {
+    return this.worldItems.add(kind, x, y, id)
+  }
+
+  get carriedItems(): Item[] {
+    return this.items.map((item) => ({ ...item }))
+  }
+
+  get remainingWorldItems(): WorldItemState[] {
+    return this.worldItems.state
   }
 
   placeGunNearPlayer(): void {
     // TODO: specify Glock's chapter location in SPEC.md.
-    this.worldItems.push(createWorldItem(
-      this.scene,
-      { id: this.nextId++, kind: 'gun' },
+    this.worldItems.add(
+      'gun',
       this.player.x + this.player.displayWidth / 2,
       this.player.y,
-    ))
+    )
   }
 
   update(canPickUp = true): void {
@@ -96,23 +110,7 @@ export class InventorySystem {
   }
 
   private pickupNearest(): void {
-    let nearest: WorldItem | undefined
-    let nearestDistance = Number.POSITIVE_INFINITY
-    for (const item of this.worldItems) {
-      const distance = Phaser.Math.Distance.Between(
-        this.player.x,
-        this.player.y,
-        item.marker.x,
-        item.marker.y,
-      )
-      if (
-        distance <= this.player.displayWidth / 2 + item.marker.radius &&
-        distance < nearestDistance
-      ) {
-        nearest = item
-        nearestDistance = distance
-      }
-    }
+    const nearest = this.worldItems.findNearest()
     if (!nearest) {
       this.message = 'Không có vật phẩm gần đây'
       return
@@ -126,16 +124,14 @@ export class InventorySystem {
       this.onGunPickup()
     }
     this.removeWorldItem(nearest)
-    this.message = `Đã nhặt ${ITEM_LABELS[nearest.kind]}`
+    this.message = `Đã nhặt ${this.itemLabels[nearest.kind]}`
     if (this.isOpen) {
       this.drawMenu()
     }
   }
 
   private removeWorldItem(item: WorldItem): void {
-    this.worldItems.splice(this.worldItems.indexOf(item), 1)
-    item.marker.destroy()
-    item.label.destroy()
+    this.worldItems.remove(item)
   }
 
   get hasFuelCan(): boolean { return this.items.some((item) => item.kind === 'fuel') }
@@ -146,7 +142,7 @@ export class InventorySystem {
     const item = this.items.find((candidate) => candidate.kind === kind)
     if (!item) return false
     this.items.splice(this.items.indexOf(item), 1)
-    this.message = `Đã dùng ${ITEM_LABELS[kind]}`
+    this.message = `Đã dùng ${this.itemLabels[kind]}`
     if (this.isOpen) this.drawMenu()
     return true
   }
@@ -156,7 +152,7 @@ export class InventorySystem {
       this.weight,
       this.items.map((item) => ({
         id: item.id,
-        label: ITEM_LABELS[item.kind],
+        label: this.itemLabels[item.kind],
         weight: ITEM_WEIGHTS_KG[item.kind],
       })),
     )
@@ -177,7 +173,7 @@ export class InventorySystem {
   private consumeFood(item: Item): void {
     this.items.splice(this.items.indexOf(item), 1)
     this.onEatFood()
-    this.message = `Đã ăn dưa hấu: +${FOOD_HP_RESTORE} HP`
+    this.message = `Đã ăn ${this.itemLabels.food}: +${FOOD_HP_RESTORE} HP`
     this.drawMenu()
   }
 
@@ -191,8 +187,8 @@ export class InventorySystem {
       this.player.displayWidth,
       MAP_WIDTH - this.player.displayWidth,
     )
-    this.worldItems.push(createWorldItem(this.scene, item, x, this.player.y))
-    this.message = `Đã vứt ${ITEM_LABELS[item.kind]}`
+    this.worldItems.add(item.kind, x, this.player.y, item.id)
+    this.message = `Đã vứt ${this.itemLabels[item.kind]}`
     this.drawMenu()
   }
 }

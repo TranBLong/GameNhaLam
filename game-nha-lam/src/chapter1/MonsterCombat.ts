@@ -42,6 +42,8 @@ export class MonsterCombat {
     private readonly waveHealthMultiplier = MONSTER_WAVE_HP_MULTIPLIER,
     private readonly defeatedEvent = 'monster-defeated',
     private readonly canTakeDamage: () => boolean = () => true,
+    private readonly applyDamage?: (damage: number) => boolean,
+    private readonly waveStunDuration?: number,
   ) {
     scene.events.on('gunshot', this.onGunshot, this)
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.onShutdown, this)
@@ -83,9 +85,8 @@ export class MonsterCombat {
     )
     if (distance <= MONSTER_WAVE_RANGE_PX) {
       this.phone.receiveWaveAttack(MONSTER_STUN_BRAIN_GAIN_PERCENT)
-      this.stunPlayer(
-        Phaser.Math.FloatBetween(MONSTER_STUN_MIN_SECONDS, MONSTER_STUN_MAX_SECONDS),
-      )
+      this.stunPlayer(this.waveStunDuration ??
+        Phaser.Math.FloatBetween(MONSTER_STUN_MIN_SECONDS, MONSTER_STUN_MAX_SECONDS))
     }
     this.monster.hp = Math.min(this.monster.hp, this.baseHealth)
     this.monster.state = 'wave-recover'
@@ -140,8 +141,10 @@ export class MonsterCombat {
       this.canTakeDamage() &&
       this.distanceToSegment(this.monster.root, shot.start, shot.end) <= this.monster.body.radius
     ) {
-      this.monster.hp -= shot.damage
-      if (this.monster.hp <= 0) {
+      const defeated = this.applyDamage
+        ? this.applyDamage(shot.damage)
+        : (this.monster.hp -= shot.damage) <= 0
+      if (defeated) {
         this.monster.state = 'dead'
         this.monster.root.destroy()
         this.scene.events.emit(this.defeatedEvent)

@@ -2,6 +2,7 @@ import Phaser from 'phaser'
 import './style.css'
 import { BootScene } from './BootScene'
 import { Chapter1Scene } from './Chapter1Scene'
+import { Chapter2Scene } from './Chapter2Scene'
 import { GAME_HEIGHT, GAME_WIDTH } from './config'
 
 const app = document.querySelector<HTMLDivElement>('#app')
@@ -29,5 +30,5 @@ new Phaser.Game({
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  scene: [BootScene, Chapter1Scene],
+  scene: [BootScene, Chapter1Scene, Chapter2Scene],
 })

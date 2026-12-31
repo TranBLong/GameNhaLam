@@ -3,6 +3,7 @@ import { AMMO_PER_MAGAZINE } from '../config'
 
 export type ItemKind = 'food' | 'fuel' | 'ammo' | 'gun'
 export type Item = { id: number; kind: ItemKind }
+export type WorldItemState = Item & { x: number; y: number }
 export type WorldItem = Item & {
   marker: Phaser.GameObjects.Arc
   label: Phaser.GameObjects.Text
@@ -14,6 +15,7 @@ export const ITEM_LABELS: Record<ItemKind, string> = {
   ammo: `Băng đạn x${AMMO_PER_MAGAZINE}`,
   gun: 'Glock 19',
 }
+export type ItemLabels = Record<ItemKind, string>
 
 const ITEM_COLORS: Record<ItemKind, number> = {
   food: 0x4ca64c,
@@ -27,11 +29,12 @@ export function createWorldItem(
   item: Item,
   x: number,
   y: number,
+  labels: ItemLabels = ITEM_LABELS,
 ): WorldItem {
   // TODO: define pickup range in SPEC.md; the temporary marker radius is used for now.
   const marker = scene.add.circle(x, y, 12, ITEM_COLORS[item.kind]).setDepth(2)
   const label = scene.add
-    .text(x, y + 18, ITEM_LABELS[item.kind], {
+    .text(x, y + 18, labels[item.kind], {
       fontFamily: 'monospace',
       fontSize: '12px',
       color: '#ffffff',

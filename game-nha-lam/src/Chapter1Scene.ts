@@ -10,7 +10,9 @@ import { CheckpointStore, type CheckpointName } from './chapter1/CheckpointStore
 import { showChapterEnding } from './chapter1/ChapterEnding'
 import { WeakestBoss } from './chapter1/WeakestBoss'
 import { TutorialSystem } from './chapter1/TutorialSystem'
-import { CHAPTER1_DESTINATION_DISTANCE_KM, CHAPTER1_INITIAL_DISTANCE_KM, FOOD_HP_RESTORE, GAME_HOUR_SECONDS, MAP_HEIGHT, MAP_WIDTH, ROAD_HEIGHT, ROAD_Y } from './config'
+import type { ChapterRunState } from './ChapterRunState'
+import { drawTemporaryMap } from './TemporaryMap'
+import { CHAPTER1_DESTINATION_DISTANCE_KM, CHAPTER1_INITIAL_DISTANCE_KM, CHAPTER1_PLAYER_SPAWN_X, CHAPTER_EXIT_MARGIN_PLAYER_WIDTHS, FOOD_HP_RESTORE, GAME_HOUR_SECONDS, MAP_HEIGHT, MAP_WIDTH, ROAD_HEIGHT, ROAD_Y } from './config'
 
 export class Chapter1Scene extends Phaser.Scene {
   private player!: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody
@@ -26,7 +28,7 @@ export class Chapter1Scene extends Phaser.Scene {
   private checkpointStore!: CheckpointStore
   private firstMonsterDefeated = false
   private bossCheckpointSaved = false
-  private chapterComplete = false
+  private bossDefeated = false
   private remainingDistanceKm = CHAPTER1_INITIAL_DISTANCE_KM
 
   constructor() {
@@ -38,14 +40,14 @@ export class Chapter1Scene extends Phaser.Scene {
     const checkpoint = this.checkpointStore.load()
     this.firstMonsterDefeated = checkpoint?.firstMonsterDefeated ?? false
     this.bossCheckpointSaved = checkpoint?.checkpoint === 'before-boss'
-    this.chapterComplete = false
+    this.bossDefeated = false
     this.remainingDistanceKm = checkpoint?.remainingDistanceKm ?? CHAPTER1_INITIAL_DISTANCE_KM
     this.physics.world.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
     this.cameras.main.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
-    this.drawTemporaryMap()
+    drawTemporaryMap(this)
     this.player = this.physics.add.sprite(
-      checkpoint?.x ?? 160,
-      checkpoint?.y ?? ROAD_Y,
+      CHAPTER1_PLAYER_SPAWN_X,
+      ROAD_Y,
       'player',
     )
     this.player.setCollideWorldBounds(true)
@@ -101,7 +103,7 @@ export class Chapter1Scene extends Phaser.Scene {
     this.inventory.placeGunNearPlayer()
     this.events.once('monster-defeated', () => this.saveAfterFirstMonster())
     this.events.once('boss-defeated', () => {
-      this.chapterComplete = true
+      this.bossDefeated = true
       this.player.setVelocity(0, 0)
       showChapterEnding(this)
     })
@@ -110,7 +112,7 @@ export class Chapter1Scene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number): void {
-    if (this.tutorial.isOpen || this.phone.isGameOver || this.chapterComplete) {
+    if (this.tutorial.isOpen || this.phone.isGameOver) {
       return
     }
     this.phone.update(delta / 1000)
@@ -130,6 +132,19 @@ export class Chapter1Scene extends Phaser.Scene {
       this.saveCheckpoint('before-boss')
     }
     this.boss.update(deltaSeconds)
+    if (
+      this.bossDefeated &&
+      this.player.x >= MAP_WIDTH - this.player.displayWidth * CHAPTER_EXIT_MARGIN_PLAYER_WIDTHS
+    ) {
+      const state: ChapterRunState = {
+        phone: this.phone.state,
+        gun: this.gun.state,
+        inventory: this.inventory.carriedItems,
+        vehicle: this.vehicle.state,
+      }
+      this.scene.start('Chapter2', state)
+      return
+    }
     if (this.monster.isPlayerStunned) {
       this.inventory.close()
     } else {
@@ -180,20 +195,5 @@ export class Chapter1Scene extends Phaser.Scene {
       remainingDistanceKm: this.remainingDistanceKm,
       firstMonsterDefeated: this.firstMonsterDefeated,
     })
-  }
-
-  private drawTemporaryMap(): void {
-    this.add
-      .rectangle(MAP_WIDTH / 2, MAP_HEIGHT / 2, MAP_WIDTH, MAP_HEIGHT, 0x263629)
-      .setDepth(-2)
-    this.add
-      .rectangle(MAP_WIDTH / 2, ROAD_Y, MAP_WIDTH, ROAD_HEIGHT, 0x3d3d3d)
-      .setDepth(-1)
-    for (let x = 40; x < MAP_WIDTH; x += 160) {
-      this.add.rectangle(x, ROAD_Y, 72, 6, 0xf4d35e).setDepth(0)
-    }
-    for (let x = 200; x < MAP_WIDTH; x += 400) {
-      this.add.image(x, ROAD_Y - 160, 'road-marker').setDepth(0)
-    }
   }
 }

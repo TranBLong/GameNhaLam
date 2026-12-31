@@ -30,6 +30,7 @@ export class PlayerControls {
   private dashCooldown = 0
   private appliedMovement = new Phaser.Math.Vector2()
   private pendingMovement = new Phaser.Math.Vector2()
+  private lastMovementDirection = new Phaser.Math.Vector2(1, 0)
   private controlDelayRemaining = 0
 
   constructor(
@@ -60,9 +61,6 @@ export class PlayerControls {
   update(deltaSeconds: number, canMove: boolean, mindPercent: number): Movement {
     this.updateSprint(deltaSeconds)
     this.dashCooldown = Math.max(0, this.dashCooldown - deltaSeconds)
-    if (canMove && Phaser.Input.Keyboard.JustDown(this.keys.q) && this.dashCooldown <= 0) {
-      this.dash()
-    }
 
     const x = canMove
       ? Number(this.keys.d.isDown || this.cursors.right.isDown) -
@@ -75,6 +73,10 @@ export class PlayerControls {
     const desiredMovement = new Phaser.Math.Vector2(x, y)
     if (desiredMovement.lengthSq() > 0) {
       desiredMovement.normalize()
+      this.lastMovementDirection.copy(desiredMovement)
+    }
+    if (canMove && Phaser.Input.Keyboard.JustDown(this.keys.q) && this.dashCooldown <= 0) {
+      this.dash()
     }
     if (!canMove || mindPercent < MIND_BLUR_PERCENT) {
       this.appliedMovement.copy(desiredMovement)
@@ -130,23 +132,14 @@ export class PlayerControls {
   }
 
   private dash(): void {
-    const pointer = this.scene.input.activePointer.positionToCamera(
-      this.scene.cameras.main,
-    ) as Phaser.Math.Vector2
-    const direction = pointer.subtract(this.player.getCenter())
-    if (direction.lengthSq() === 0) {
-      direction.set(1, 0)
-    } else {
-      direction.normalize()
-    }
     this.player.setPosition(
       Phaser.Math.Clamp(
-        this.player.x + direction.x * DASH_DISTANCE_PX,
+        this.player.x + this.lastMovementDirection.x * DASH_DISTANCE_PX,
         this.player.displayWidth / 2,
         MAP_WIDTH - this.player.displayWidth / 2,
       ),
       Phaser.Math.Clamp(
-        this.player.y + direction.y * DASH_DISTANCE_PX,
+        this.player.y + this.lastMovementDirection.y * DASH_DISTANCE_PX,
         this.player.displayHeight / 2,
         MAP_HEIGHT - this.player.displayHeight / 2,
       ),

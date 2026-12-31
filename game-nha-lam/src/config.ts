@@ -4,7 +4,10 @@ export const PIXELS_PER_METER = 16
 
 export const MAP_WIDTH = 3200
 export const MAP_HEIGHT = 1200
+export const CHAPTER_EXIT_MARGIN_PLAYER_WIDTHS = 2
 
+// TODO: add the Chapter 1 spawn coordinates to SPEC.md.
+export const CHAPTER1_PLAYER_SPAWN_X = 160
 export const ROAD_Y = 600
 export const ROAD_HEIGHT = 260
 
@@ -12,6 +15,7 @@ export const PLAYER_SPEED_PX_PER_SECOND = 64
 export const PLAYER_RUN_SPEED_PX_PER_SECOND = 128
 export const MONSTER_WALK_SPEED_PX_PER_SECOND = 32
 export const WEAKEST_SPEED_PX_PER_SECOND = 80
+export const WEAKEST_SPEED_KM_PER_HOUR = 5
 export const CAR_SPEED_PX_PER_SECOND = 256
 
 export const PLAYER_MAX_HP = 100
@@ -98,3 +102,27 @@ export const CHAPTER1_FUEL_CANS = 2
 export const CHAPTER1_FOOD_ITEMS = 3
 export const CHAPTER1_AMMO_MAGAZINES = 1
 export const CAR_REFUEL_HOLD_SECONDS = 3
+
+export const CHAPTER2_INITIAL_DISTANCE_KM = 447
+export const CHAPTER2_DESTINATION_DISTANCE_KM = 387
+export const CHAPTER2_PLAYER_SPAWN_X = CHAPTER1_PLAYER_SPAWN_X
+export const CHAPTER2_FUEL_CANS = 2
+export const CHAPTER2_FOOD_ITEMS = 5
+export const CHAPTER2_FIRST_HOUSE_FOOD_ITEMS = 1
+export const CHAPTER2_AMMO_MAGAZINES = 4
+export const CHAPTER2_MONSTER_COUNT = 8
+// TODO: replace placeholder landmark positions after the level layout is specified.
+export const CHAPTER2_LANDMARK_XS = [400, 760, 1120, 1480, 2520] as const
+export const CHAPTER2_LANDMARK_Y = ROAD_Y - ROAD_HEIGHT / 2 - 54
+export const CHAPTER2_SAVE_STORAGE_KEY = 'game-nha-lam-chapter2'
+export const ARMOR_BOSS_ARMOR = 600
+export const ARMOR_BOSS_MAX_HP = 1500
+export const ARMOR_BOSS_SPEED_KM_PER_HOUR = 1
+export const ARMOR_BOSS_SPEED_PX_PER_SECOND =
+  (WEAKEST_SPEED_PX_PER_SECOND / WEAKEST_SPEED_KM_PER_HOUR) *
+  ARMOR_BOSS_SPEED_KM_PER_HOUR
+export const ARMOR_BOSS_STUN_SECONDS = 3
+// TODO: define the Armor hitbox size in SPEC.md; this is temporary art.
+export const ARMOR_BOSS_HITBOX_RADIUS_PX = 20
+// TODO: define landmark interaction range in SPEC.md.
+export const CHAPTER2_INTERACTION_RANGE_PX = PIXELS_PER_METER * 10

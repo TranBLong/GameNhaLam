@@ -1,10 +1,9 @@
 import Phaser from 'phaser'
 import walkmanMusicUrl from '../../../assets/walkman_music.mp3'
+import { PhoneHud } from './PhoneHud'
 import {
   BATTERY_FULL_DURATION_SECONDS,
   CAR_PHONE_CHARGE_PERCENT_PER_SECOND,
-  GAME_HEIGHT,
-  GAME_WIDTH,
   MIND_BLUR_PERCENT,
   MIND_GAME_OVER_PERCENT,
   MIND_INTERFERENCE_INTERVAL_MS,
@@ -18,15 +17,20 @@ import {
   WALKMAN_OFF_BRAIN_RESTORE_PER_SECOND,
 } from '../config'
 
+export type PhoneState = {
+  hp: number
+  mind: number
+  battery: number
+  musicEnabled: boolean
+}
+
 export class PhoneSystem {
   private hp = PLAYER_MAX_HP
   private mind = PLAYER_INITIAL_MIND
   private battery = PLAYER_INITIAL_BATTERY
   private musicEnabled = false
   private interferenceActive = false
-  private readonly statusText: Phaser.GameObjects.Text
-  private readonly hudPanel: Phaser.GameObjects.Rectangle
-  private readonly brainNoise: Phaser.GameObjects.Graphics
+  private readonly hud: PhoneHud
   private readonly musicAudio = new Audio(walkmanMusicUrl)
   isGameOver = false
 
@@ -34,22 +38,15 @@ export class PhoneSystem {
     private readonly scene: Phaser.Scene,
     private readonly player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
     private readonly isInventoryOpen: () => boolean,
+    initialState?: PhoneState,
   ) {
-    this.hudPanel = scene.add
-      .rectangle(12, 12, GAME_WIDTH - 24, 94, 0x11151a, 0.88)
-      .setOrigin(0)
-      .setScrollFactor(0)
-      .setDepth(10)
-    this.statusText = scene.add
-      .text(28, 22, '', {
-        fontFamily: 'monospace',
-        fontSize: '18px',
-        color: '#f5f2e9',
-        lineSpacing: 6,
-      })
-      .setScrollFactor(0)
-      .setDepth(11)
-    this.brainNoise = scene.add.graphics().setScrollFactor(0).setDepth(20)
+    if (initialState) {
+      this.hp = initialState.hp
+      this.mind = initialState.mind
+      this.battery = initialState.battery
+      this.musicEnabled = initialState.musicEnabled
+    }
+    this.hud = new PhoneHud(scene)
     scene.time.addEvent({
       delay: MIND_INTERFERENCE_INTERVAL_MS,
       loop: true,
@@ -57,6 +54,11 @@ export class PhoneSystem {
       callbackScope: this,
     })
     this.musicAudio.loop = true
+    if (this.musicEnabled && this.battery > 0) {
+      void this.musicAudio.play().catch(() => {
+        this.musicEnabled = false
+      })
+    }
     scene.input.on(Phaser.Input.Events.POINTER_DOWN, this.handlePointerDown, this)
     scene.game.canvas.addEventListener('contextmenu', this.preventContextMenu)
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.onShutdown, this)
@@ -65,6 +67,15 @@ export class PhoneSystem {
   get mindPercent(): number {
     return this.mind
   }
+  get state(): PhoneState {
+    return {
+      hp: this.hp,
+      mind: this.mind,
+      battery: this.battery,
+      musicEnabled: this.musicEnabled,
+    }
+  }
+
   update(deltaSeconds: number): void {
     if (this.musicEnabled && this.battery > 0) {
       this.battery = Math.max(
@@ -99,12 +110,15 @@ export class PhoneSystem {
   }
   chargePhone(deltaSeconds: number): void { this.battery = Math.min(PLAYER_INITIAL_BATTERY, this.battery + CAR_PHONE_CHARGE_PERCENT_PER_SECOND * deltaSeconds) }
   updateHud(distanceKm: number, sprintStatus: string, inventoryStatus: string): void {
-    this.statusText.setText(
-      `HP ${Math.ceil(this.hp)} / ${PLAYER_MAX_HP}    Não ${Math.ceil(this.mind)}%    Pin ${Math.ceil(this.battery)}%    Còn ${distanceKm.toFixed(1)} km\n` +
-        `Nhạc: ${this.musicEnabled ? 'Bật' : 'Tắt'} (chuột phải)    WASD di chuyển | Shift chạy | Q lướt\n` +
-        `${sprintStatus}    ${inventoryStatus}`,
+    this.hud.update(
+      distanceKm,
+      sprintStatus,
+      inventoryStatus,
+      this.hp,
+      this.mind,
+      this.battery,
+      this.musicEnabled,
     )
-    this.hudPanel.setSize(GAME_WIDTH - 24, this.statusText.height + 22)
   }
   private updateMindEffects(): void {
     const active = this.mind >= MIND_SCREEN_SHAKE_PERCENT
@@ -115,26 +129,14 @@ export class PhoneSystem {
       )
     }
     this.interferenceActive = active
-    this.brainNoise.setVisible(active)
+    this.hud.setBrainNoiseVisible(active)
     this.scene.game.canvas.style.filter =
       this.mind >= MIND_BLUR_PERCENT ? 'blur(2px) brightness(0.82)' : ''
   }
-
   private updateInterference(): void {
-    this.brainNoise.clear()
-    if (this.mind < MIND_SCREEN_SHAKE_PERCENT || this.isGameOver) {
-      return
-    }
-    this.brainNoise.fillStyle(0x9b2b83, 0.16)
-    for (let i = 0; i < 10; i += 1) {
-      this.brainNoise.fillRect(
-        Phaser.Math.Between(0, GAME_WIDTH - 1),
-        Phaser.Math.Between(0, GAME_HEIGHT),
-        Phaser.Math.Between(20, GAME_WIDTH / 2),
-        Phaser.Math.Between(1, 5),
-      )
-    }
+    this.hud.updateInterference(this.mind, this.isGameOver)
   }
+
   private handlePointerDown(pointer: Phaser.Input.Pointer): void {
     if (pointer.button !== 2 || this.isGameOver || this.isInventoryOpen()) {
       return
@@ -159,35 +161,7 @@ export class PhoneSystem {
     this.isGameOver = true
     this.player.setVelocity(0, 0)
     this.stopMusic()
-    const shade = this.scene.add
-      .rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, 0x000000, 0.78)
-      .setOrigin(0)
-    const title = this.scene.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 70, 'THUA CUỘC', {
-        fontFamily: 'monospace',
-        fontSize: '48px',
-        color: '#f3d9d3',
-      })
-      .setOrigin(0.5)
-    const reason = this.scene.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 15, message, {
-        fontFamily: 'monospace',
-        fontSize: '18px',
-        color: '#ffffff',
-      })
-      .setOrigin(0.5)
-    const retry = this.scene.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 55, 'Thử lại', {
-        fontFamily: 'monospace',
-        fontSize: '22px',
-        color: '#111111',
-        backgroundColor: '#f3d9d3',
-        padding: { x: 24, y: 12 },
-      })
-      .setOrigin(0.5)
-      .setInteractive({ useHandCursor: true }).setScrollFactor(0)
-    retry.on('pointerdown', () => this.scene.scene.restart())
-    this.scene.add.container(0, 0, [shade, title, reason, retry]).setScrollFactor(0).setDepth(30)
+    this.hud.showGameOver(message, () => this.scene.scene.restart())
   }
 
   private preventContextMenu = (event: MouseEvent): void => event.preventDefault()

@@ -21,7 +21,7 @@ Top-down pixel, kinh dị sinh tồn. Nhân vật nữ, nghe nhạc để chốn
 - Đâm (15%): chuẩn bị 1 s, lao tối đa 80 px, -50 HP, nghỉ 3 s.
 
 ## Boss Weakest
-- HP 500 (không x3 khi tụ lực), chủ động tìm người chơi khi người chơi cách 480 px theo chiều ngang, 2 chiêu như quái thường.
+- HP 500, tốc độ 5 km/h (80 px/s, không x3 khi tụ lực), chủ động tìm người chơi khi người chơi cách 480 px theo chiều ngang, 2 chiêu như quái thường.
 
 ## Vật phẩm
 - Đồ ăn +10 HP, 0,5 kg. Băng đạn 15 viên, 0,3 kg. Can xăng 5 L, 4 kg. Pin dự phòng 0,5 kg (chưa dùng ở Chương 1). Súng 0,7 kg.
@@ -34,3 +34,12 @@ Top-down pixel, kinh dị sinh tồn. Nhân vật nữ, nghe nhạc để chốn
 ## Mục tiêu Chương 1
 - Bắt đầu còn 500 km, đi 53 km tới Chương 2. Gặp Weakest ở cuối.
 - Lưu (localStorage): đầu chương, sau khi hạ quái đầu tiên, trước khu boss.
+
+## Chương 2
+- Bối cảnh: vùng quê ven biển; bắt đầu ở 447 km và đi 60 km tới Chương 3 (còn 387 km).
+- Dùng bố cục map đường ngang của Chương 1; spawn người chơi ở đầu map.
+- Rải 2 can xăng, 5 cá khô và 4 băng đạn; không có hộp tiếp tế.
+- Có khoảng 8 quái thường.
+- Boss Armor: giáp 600, HP 1500, tốc độ 1 km/h, choáng 3 giây; có hai chiêu như quái thường.
+- Lưu game ở đầu chương và trước khu vực boss.
+- TODO: chốt tốc độ hồi giáp của Armor sau playtest, bán kính tương tác và tọa độ chính xác của các địa điểm/vật phẩm.

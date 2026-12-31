@@ -10,6 +10,13 @@ import {
   GLOCK_RELOAD_SECONDS,
 } from '../config'
 
+export type GunState = {
+  hasGun: boolean
+  initialized: boolean
+  magazine: number
+  reserve: number
+}
+
 export class GunSystem {
   private readonly reloadKey: Phaser.Input.Keyboard.Key
   private hasGun = false
@@ -25,7 +32,14 @@ export class GunSystem {
     private readonly hasAmmoMagazine: () => boolean,
     private readonly isInputBlocked: () => boolean,
     private readonly isGameOver: () => boolean,
+    initialState?: GunState,
   ) {
+    if (initialState) {
+      this.hasGun = initialState.hasGun
+      this.initialized = initialState.initialized
+      this.magazine = initialState.magazine
+      this.reserve = initialState.reserve
+    }
     const keyboard = scene.input.keyboard
     if (!keyboard) {
       throw new Error('Keyboard input is unavailable')
@@ -43,6 +57,15 @@ export class GunSystem {
       ? ` | Đang nạp ${this.reloadRemaining.toFixed(1)} s`
       : ''
     return `Đạn trong súng / mang theo: ${this.magazine} / ${this.reserve}${reloading}`
+  }
+
+  get state(): GunState {
+    return {
+      hasGun: this.hasGun,
+      initialized: this.initialized,
+      magazine: this.magazine,
+      reserve: this.reserve,
+    }
   }
 
   pickup(): void {

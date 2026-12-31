@@ -22,7 +22,7 @@ export const tutorialDialogs: DialogEntry[] = [
   { title: 'F — đèn pin', instruction: 'Nhấn F để bật hoặc tắt đèn pin.', dialogue: '' },
   { title: 'E — nhặt đồ', instruction: 'Đứng gần vật phẩm rồi nhấn E để nhặt.', dialogue: '' },
   { title: 'I — túi đồ', instruction: 'Nhấn I để mở hoặc đóng túi đồ.', dialogue: '' },
-  { title: 'Q — lướt', instruction: 'Nhấn Q để lướt theo hướng con trỏ.', dialogue: '' },
+  { title: 'Q — lướt', instruction: 'Nhấn Q để lướt theo hướng di chuyển gần nhất.', dialogue: '' },
   {
     title: 'Space — thoát choáng',
     instruction: `Khi bị choáng, nhấn nhanh Space ${MONSTER_STUN_ESCAPE_SPAM_COUNT} lần để thoát sớm.`,

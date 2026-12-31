@@ -13,6 +13,7 @@ import {
 } from '../config'
 
 export type VehicleMovement = { isMoving: boolean; speedKmPerHour: number }
+export type VehicleState = { fuelLiters: number; isInCar: boolean }
 
 export class VehicleSystem {
   private readonly car: Phaser.GameObjects.Rectangle
@@ -34,6 +35,7 @@ export class VehicleSystem {
     private readonly player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
     private readonly hasFuelCan: () => boolean,
     private readonly consumeFuelCan: () => boolean,
+    initialState?: VehicleState,
   ) {
     const keyboard = scene.input.keyboard
     if (!keyboard) throw new Error('Keyboard input is unavailable')
@@ -50,6 +52,18 @@ export class VehicleSystem {
       player.displayHeight,
       0x526a7a,
     ).setDepth(2)
+    if (initialState) {
+      this.fuelLiters = initialState.fuelLiters
+      if (initialState.isInCar) {
+        this.isInCar = true
+        this.car.setPosition(this.player.x, this.player.y)
+        this.player.setVisible(false).setPosition(this.car.x, this.car.y)
+      }
+    }
+  }
+
+  get state(): VehicleState {
+    return { fuelLiters: this.fuelLiters, isInCar: this.isInCar }
   }
 
   get isDriving(): boolean {
