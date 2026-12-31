@@ -30,6 +30,7 @@ export class PhoneSystem {
   private battery = PLAYER_INITIAL_BATTERY
   private musicEnabled = false
   private interferenceActive = false
+  private readonly musicKey: Phaser.Input.Keyboard.Key
   private readonly hud: PhoneHud
   private readonly musicAudio = new Audio(walkmanMusicUrl)
   isGameOver = false
@@ -40,6 +41,11 @@ export class PhoneSystem {
     private readonly isInventoryOpen: () => boolean,
     initialState?: PhoneState,
   ) {
+    const keyboard = scene.input.keyboard
+    if (!keyboard) {
+      throw new Error('Keyboard input is unavailable')
+    }
+    this.musicKey = keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.Q)
     if (initialState) {
       this.hp = initialState.hp
       this.mind = initialState.mind
@@ -59,7 +65,6 @@ export class PhoneSystem {
         this.musicEnabled = false
       })
     }
-    scene.input.on(Phaser.Input.Events.POINTER_DOWN, this.handlePointerDown, this)
     scene.game.canvas.addEventListener('contextmenu', this.preventContextMenu)
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.onShutdown, this)
   }
@@ -77,6 +82,9 @@ export class PhoneSystem {
   }
 
   update(deltaSeconds: number): void {
+    if (Phaser.Input.Keyboard.JustDown(this.musicKey)) {
+      this.toggleMusic()
+    }
     if (this.musicEnabled && this.battery > 0) {
       this.battery = Math.max(
         0,
@@ -137,10 +145,8 @@ export class PhoneSystem {
     this.hud.updateInterference(this.mind, this.isGameOver)
   }
 
-  private handlePointerDown(pointer: Phaser.Input.Pointer): void {
-    if (pointer.button !== 2 || this.isGameOver || this.isInventoryOpen()) {
-      return
-    }
+  private toggleMusic(): void {
+    if (this.isGameOver || this.isInventoryOpen()) return
     if (this.musicEnabled) {
       this.stopMusic()
     } else if (this.battery > 0) {

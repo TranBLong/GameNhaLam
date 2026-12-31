@@ -8,8 +8,8 @@ Top-down pixel, kinh dị sinh tồn. Nhân vật nữ, nghe nhạc để chốn
 ## Người chơi
 - HP 100, Thanh Não 0%, pin 100%. Túi tối đa 15 kg.
 - Chạy (Shift) tối đa 5 s, sau đó 10 s không chạy được.
-- Q: lướt 48 px, hồi 5 s. F: đèn pin (hình nón 60°, dài 240 px, rọi theo con trỏ). I: túi. E: nhặt/tương tác/lên xuống xe.
-- Chuột phải: bật/tắt nhạc. Bật: Não -1%/s, pin tụt (100% = 14400 s). Tắt hoặc hết pin: Não +2%/s.
+- Chuột phải: lướt 48 px, hồi 5 s theo hướng di chuyển gần nhất. F: đèn pin (hình nón 60°, dài 240 px, rọi theo con trỏ). I: túi. E: nhặt/tương tác/lên xuống xe.
+- Q: bật/tắt nhạc. Bật: Não -1%/s, pin tụt (100% = 14400 s). Tắt hoặc hết pin: Não +2%/s.
 - Não >=50%: nhiễu màn hình; >=75%: mờ, điều khiển trễ; 100%: thua. HP 0: thua.
 
 ## Súng (Glock 19)
@@ -40,6 +40,6 @@ Top-down pixel, kinh dị sinh tồn. Nhân vật nữ, nghe nhạc để chốn
 - Dùng bố cục map đường ngang của Chương 1; spawn người chơi ở đầu map.
 - Rải 2 can xăng, 5 cá khô và 4 băng đạn; không có hộp tiếp tế.
 - Có khoảng 8 quái thường.
-- Boss Armor: giáp 600, HP 1500, tốc độ 1 km/h, choáng 3 giây; có hai chiêu như quái thường.
+- Boss Armor: giáp tối đa 600, hồi 25 giáp/giây sau 3 giây không nhận sát thương; HP 1500, tốc độ 1 km/h, choáng 3 giây; có hai chiêu như quái thường và bắn hitscan 50 sát thương mỗi 5 giây với 50% xác suất trong tầm 480 px.
 - Lưu game ở đầu chương và trước khu vực boss.
-- TODO: chốt tốc độ hồi giáp của Armor sau playtest, bán kính tương tác và tọa độ chính xác của các địa điểm/vật phẩm.
+- TODO: bán kính tương tác và tọa độ chính xác của các địa điểm/vật phẩm.

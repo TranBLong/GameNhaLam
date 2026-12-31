@@ -24,10 +24,11 @@ type Movement = {
 
 export class PlayerControls {
   private readonly cursors: Phaser.Types.Input.Keyboard.CursorKeys
-  private readonly keys: Record<'w' | 'a' | 's' | 'd' | 'shift' | 'q', Phaser.Input.Keyboard.Key>
+  private readonly keys: Record<'w' | 'a' | 's' | 'd' | 'shift', Phaser.Input.Keyboard.Key>
   private sprintRemaining = SPRINT_MAX_SECONDS
   private sprintCooldown = 0
   private dashCooldown = 0
+  private dashRequested = false
   private appliedMovement = new Phaser.Math.Vector2()
   private pendingMovement = new Phaser.Math.Vector2()
   private lastMovementDirection = new Phaser.Math.Vector2(1, 0)
@@ -48,8 +49,9 @@ export class PlayerControls {
       s: keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.S),
       d: keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D),
       shift: keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SHIFT),
-      q: keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.Q),
     }
+    scene.input.on(Phaser.Input.Events.POINTER_DOWN, this.handlePointerDown, this)
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.onShutdown, this)
   }
 
   get sprintStatus(): string {
@@ -75,7 +77,9 @@ export class PlayerControls {
       desiredMovement.normalize()
       this.lastMovementDirection.copy(desiredMovement)
     }
-    if (canMove && Phaser.Input.Keyboard.JustDown(this.keys.q) && this.dashCooldown <= 0) {
+    const shouldDash = this.dashRequested
+    this.dashRequested = false
+    if (canMove && shouldDash && this.dashCooldown <= 0) {
       this.dash()
     }
     if (!canMove || mindPercent < MIND_BLUR_PERCENT) {
@@ -145,5 +149,20 @@ export class PlayerControls {
       ),
     )
     this.dashCooldown = DASH_COOLDOWN_SECONDS
+  }
+
+  cancelPendingDash(): void {
+    this.dashRequested = false
+  }
+
+  private handlePointerDown(pointer: Phaser.Input.Pointer): void {
+    if (pointer.button === 2) {
+      this.dashRequested = true
+    }
+  }
+
+  private onShutdown(): void {
+    this.scene.input.off(Phaser.Input.Events.POINTER_DOWN, this.handlePointerDown, this)
+    this.dashRequested = false
   }
 }

@@ -154,6 +154,7 @@ export class Chapter1Scene extends Phaser.Scene {
     let isMoving = vehicleMovement.isMoving
     let speedKmPerHour = vehicleMovement.speedKmPerHour
     if (this.vehicle.isDriving) {
+      this.controls.cancelPendingDash()
       this.player.setVelocity(0, 0)
     } else {
       const movement = this.controls.update(

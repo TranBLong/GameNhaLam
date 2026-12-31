@@ -40,7 +40,7 @@ export class PhoneHud {
   ): void {
     this.statusText.setText(
       `HP ${Math.ceil(hp)} / ${PLAYER_MAX_HP}    Não ${Math.ceil(mind)}%    Pin ${Math.ceil(battery)}%    Còn ${distanceKm.toFixed(1)} km\n` +
-        `Nhạc: ${musicEnabled ? 'Bật' : 'Tắt'} (chuột phải)    WASD di chuyển | Shift chạy | Q lướt\n` +
+        `Nhạc: ${musicEnabled ? 'Bật' : 'Tắt'} (Q)    WASD di chuyển | Shift chạy | Chuột phải lướt\n` +
         `${sprintStatus}    ${inventoryStatus}`,
     )
     this.panel.setSize(GAME_WIDTH - 24, this.statusText.height + 22)

@@ -17,6 +17,8 @@ import {
   GAME_HEIGHT,
   GAME_HOUR_SECONDS,
   GAME_WIDTH,
+  MAP_HEIGHT,
+  MAP_WIDTH,
   ROAD_Y,
 } from './config'
 
@@ -96,6 +98,7 @@ export class Chapter2Scene extends Phaser.Scene {
     let isMoving = vehicleMovement.isMoving
     let speedKmPerHour = vehicleMovement.speedKmPerHour
     if (vehicle.isDriving) {
+      controls.cancelPendingDash()
       this.player.setVelocity(0, 0)
     } else {
       const movement = controls.update(

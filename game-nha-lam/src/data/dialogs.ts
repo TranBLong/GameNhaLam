@@ -22,13 +22,13 @@ export const tutorialDialogs: DialogEntry[] = [
   { title: 'F — đèn pin', instruction: 'Nhấn F để bật hoặc tắt đèn pin.', dialogue: '' },
   { title: 'E — nhặt đồ', instruction: 'Đứng gần vật phẩm rồi nhấn E để nhặt.', dialogue: '' },
   { title: 'I — túi đồ', instruction: 'Nhấn I để mở hoặc đóng túi đồ.', dialogue: '' },
-  { title: 'Q — lướt', instruction: 'Nhấn Q để lướt theo hướng di chuyển gần nhất.', dialogue: '' },
+  { title: 'Q — nhạc', instruction: 'Nhấn Q để bật hoặc tắt nhạc.', dialogue: '' },
   {
     title: 'Space — thoát choáng',
     instruction: `Khi bị choáng, nhấn nhanh Space ${MONSTER_STUN_ESCAPE_SPAM_COUNT} lần để thoát sớm.`,
     dialogue: '',
   },
-  { title: 'Chuột phải — nhạc', instruction: 'Nhấn chuột phải để bật hoặc tắt nhạc.', dialogue: '' },
+  { title: 'Chuột phải — lướt', instruction: 'Nhấn chuột phải để lướt theo hướng di chuyển gần nhất.', dialogue: '' },
   { title: 'Chuột trái — bắn', instruction: 'Ngắm bằng con trỏ rồi nhấn chuột trái để bắn.', dialogue: '' },
   { title: 'R — nạp đạn', instruction: 'Nhấn R để nạp đạn khi có đạn dự trữ.', dialogue: '' },
   {
