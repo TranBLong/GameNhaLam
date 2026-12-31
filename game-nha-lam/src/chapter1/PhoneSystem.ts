@@ -2,6 +2,7 @@ import Phaser from 'phaser'
 import walkmanMusicUrl from '../../../assets/walkman_music.mp3'
 import {
   BATTERY_FULL_DURATION_SECONDS,
+  CAR_PHONE_CHARGE_PERCENT_PER_SECOND,
   GAME_HEIGHT,
   GAME_WIDTH,
   MIND_BLUR_PERCENT,
@@ -64,7 +65,6 @@ export class PhoneSystem {
   get mindPercent(): number {
     return this.mind
   }
-
   update(deltaSeconds: number): void {
     if (this.musicEnabled && this.battery > 0) {
       this.battery = Math.max(
@@ -91,10 +91,13 @@ export class PhoneSystem {
     }
   }
 
-  heal(amount: number): void {
-    this.hp = Math.min(PLAYER_MAX_HP, this.hp + amount)
+  heal(amount: number): void { this.hp = Math.min(PLAYER_MAX_HP, this.hp + amount) }
+  takeDamage(amount: number): void { this.hp = Math.max(0, this.hp - amount) }
+  receiveWaveAttack(brainGain: number): void {
+    this.stopMusic()
+    this.mind = Math.min(MIND_GAME_OVER_PERCENT, this.mind + brainGain)
   }
-
+  chargePhone(deltaSeconds: number): void { this.battery = Math.min(PLAYER_INITIAL_BATTERY, this.battery + CAR_PHONE_CHARGE_PERCENT_PER_SECOND * deltaSeconds) }
   updateHud(distanceKm: number, sprintStatus: string, inventoryStatus: string): void {
     this.statusText.setText(
       `HP ${Math.ceil(this.hp)} / ${PLAYER_MAX_HP}    Não ${Math.ceil(this.mind)}%    Pin ${Math.ceil(this.battery)}%    Còn ${distanceKm.toFixed(1)} km\n` +
@@ -103,7 +106,6 @@ export class PhoneSystem {
     )
     this.hudPanel.setSize(GAME_WIDTH - 24, this.statusText.height + 22)
   }
-
   private updateMindEffects(): void {
     const active = this.mind >= MIND_SCREEN_SHAKE_PERCENT
     if (active && !this.interferenceActive) {
@@ -133,7 +135,6 @@ export class PhoneSystem {
       )
     }
   }
-
   private handlePointerDown(pointer: Phaser.Input.Pointer): void {
     if (pointer.button !== 2 || this.isGameOver || this.isInventoryOpen()) {
       return

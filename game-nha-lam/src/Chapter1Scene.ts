@@ -1,23 +1,32 @@
 import Phaser from 'phaser'
 import { InventorySystem } from './chapter1/InventorySystem'
+import { GunSystem } from './chapter1/GunSystem'
+import { MonsterSystem } from './chapter1/MonsterSystem'
+import { FlashlightSystem } from './chapter1/FlashlightSystem'
 import { PhoneSystem } from './chapter1/PhoneSystem'
 import { PlayerControls } from './chapter1/PlayerControls'
-import {
-  CHAPTER1_DESTINATION_DISTANCE_KM,
-  CHAPTER1_INITIAL_DISTANCE_KM,
-  FOOD_HP_RESTORE,
-  GAME_HOUR_SECONDS,
-  MAP_HEIGHT,
-  MAP_WIDTH,
-  ROAD_HEIGHT,
-  ROAD_Y,
-} from './config'
+import { VehicleSystem } from './chapter1/VehicleSystem'
+import { CheckpointStore, type CheckpointName } from './chapter1/CheckpointStore'
+import { showChapterEnding } from './chapter1/ChapterEnding'
+import { WeakestBoss } from './chapter1/WeakestBoss'
+import { TutorialSystem } from './chapter1/TutorialSystem'
+import { CHAPTER1_DESTINATION_DISTANCE_KM, CHAPTER1_INITIAL_DISTANCE_KM, FOOD_HP_RESTORE, GAME_HOUR_SECONDS, MAP_HEIGHT, MAP_WIDTH, ROAD_HEIGHT, ROAD_Y } from './config'
 
 export class Chapter1Scene extends Phaser.Scene {
   private player!: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody
   private controls!: PlayerControls
   private phone!: PhoneSystem
+  private gun!: GunSystem
   private inventory!: InventorySystem
+  private monster!: MonsterSystem
+  private vehicle!: VehicleSystem
+  private boss!: WeakestBoss
+  private flashlight!: FlashlightSystem
+  private tutorial!: TutorialSystem
+  private checkpointStore!: CheckpointStore
+  private firstMonsterDefeated = false
+  private bossCheckpointSaved = false
+  private chapterComplete = false
   private remainingDistanceKm = CHAPTER1_INITIAL_DISTANCE_KM
 
   constructor() {
@@ -25,31 +34,83 @@ export class Chapter1Scene extends Phaser.Scene {
   }
 
   create(): void {
-    this.remainingDistanceKm = CHAPTER1_INITIAL_DISTANCE_KM
+    this.checkpointStore = new CheckpointStore()
+    const checkpoint = this.checkpointStore.load()
+    this.firstMonsterDefeated = checkpoint?.firstMonsterDefeated ?? false
+    this.bossCheckpointSaved = checkpoint?.checkpoint === 'before-boss'
+    this.chapterComplete = false
+    this.remainingDistanceKm = checkpoint?.remainingDistanceKm ?? CHAPTER1_INITIAL_DISTANCE_KM
     this.physics.world.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
     this.cameras.main.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT)
     this.drawTemporaryMap()
-    this.player = this.physics.add.sprite(160, ROAD_Y, 'player')
+    this.player = this.physics.add.sprite(
+      checkpoint?.x ?? 160,
+      checkpoint?.y ?? ROAD_Y,
+      'player',
+    )
     this.player.setCollideWorldBounds(true)
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12)
 
     this.controls = new PlayerControls(this, this.player)
+    this.tutorial = new TutorialSystem(this)
     this.phone = new PhoneSystem(
       this,
       this.player,
-      () => this.inventory?.isOpen ?? false,
+      () =>
+        (this.inventory?.isOpen ?? false) ||
+        this.tutorial.isOpen ||
+        (this.monster?.isPlayerStunned ?? false),
+    )
+    this.gun = new GunSystem(
+      this,
+      this.player,
+      () => this.inventory?.consumeAmmoMagazine() ?? false,
+      () =>
+        (this.inventory?.isOpen ?? false) ||
+        this.tutorial.isOpen ||
+        (this.monster?.isPlayerStunned ?? false),
+      () => this.phone?.isGameOver ?? false,
     )
     this.inventory = new InventorySystem(
       this,
       this.player,
       () => this.phone.heal(FOOD_HP_RESTORE),
+      () => this.gun.pickup(),
+      () => this.gun.drop(),
     )
+    this.monster = new MonsterSystem(
+      this,
+      this.player,
+      this.phone,
+      this.firstMonsterDefeated,
+    )
+    this.vehicle = new VehicleSystem(
+      this,
+      this.player,
+      () => this.inventory?.hasFuelCan ?? false,
+      () => this.inventory?.consumeFuelCan() ?? false,
+    )
+    this.boss = new WeakestBoss(
+      this,
+      this.player,
+      this.phone,
+      (duration) => this.monster.applyStun(duration),
+    )
+    this.flashlight = new FlashlightSystem(this, this.player)
     this.inventory.scatterChapterItems()
+    this.inventory.placeGunNearPlayer()
+    this.events.once('monster-defeated', () => this.saveAfterFirstMonster())
+    this.events.once('boss-defeated', () => {
+      this.chapterComplete = true
+      this.player.setVelocity(0, 0)
+      showChapterEnding(this)
+    })
+    if (!checkpoint) this.saveCheckpoint('chapter-start')
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.player.setVelocity(0))
   }
 
   update(_time: number, delta: number): void {
-    if (this.phone.isGameOver) {
+    if (this.tutorial.isOpen || this.phone.isGameOver || this.chapterComplete) {
       return
     }
     this.phone.update(delta / 1000)
@@ -57,28 +118,68 @@ export class Chapter1Scene extends Phaser.Scene {
       return
     }
 
-    this.inventory.update()
-    const movement = this.controls.update(
-      delta / 1000,
-      !this.inventory.isOpen,
-      this.phone.mindPercent,
+    const deltaSeconds = delta / 1000
+    this.flashlight.update()
+    const vehicleMovement = this.vehicle.update(
+      deltaSeconds,
+      this.inventory.isOpen || this.monster.isPlayerStunned,
     )
-    this.player.setVelocity(
-      movement.x * movement.speedPxPerSecond,
-      movement.y * movement.speedPxPerSecond,
-    )
-    if (movement.isMoving) {
+    this.monster.update(deltaSeconds, vehicleMovement.isMoving)
+    if (!this.bossCheckpointSaved && this.boss.isEnteringBossArea) {
+      this.bossCheckpointSaved = true
+      this.saveCheckpoint('before-boss')
+    }
+    this.boss.update(deltaSeconds)
+    if (this.monster.isPlayerStunned) {
+      this.inventory.close()
+    } else {
+      this.inventory.update(!this.vehicle.isNearVehicle)
+    }
+    this.gun.update(deltaSeconds)
+    let isMoving = vehicleMovement.isMoving
+    let speedKmPerHour = vehicleMovement.speedKmPerHour
+    if (this.vehicle.isDriving) {
+      this.player.setVelocity(0, 0)
+    } else {
+      const movement = this.controls.update(
+        deltaSeconds,
+        !this.inventory.isOpen && !this.monster.isPlayerStunned,
+        this.phone.mindPercent,
+      )
+      this.player.setVelocity(movement.x * movement.speedPxPerSecond, movement.y * movement.speedPxPerSecond)
+      isMoving = movement.isMoving
+      speedKmPerHour = movement.speedKmPerHour
+    }
+    if (this.vehicle.isPhoneCharging) {
+      this.phone.chargePhone(deltaSeconds)
+    }
+    if (isMoving) {
       this.remainingDistanceKm = Math.max(
         CHAPTER1_DESTINATION_DISTANCE_KM,
         this.remainingDistanceKm -
-          (movement.speedKmPerHour * delta) / 1000 / GAME_HOUR_SECONDS,
+          (speedKmPerHour * deltaSeconds) / GAME_HOUR_SECONDS,
       )
     }
     this.phone.updateHud(
       this.remainingDistanceKm,
       this.controls.sprintStatus,
-      this.inventory.status,
+      `${this.inventory.status}\n${this.gun.status} | ${this.monster.status}\n${this.vehicle.status} ${this.boss.status} | ${this.flashlight.status}`,
     )
+  }
+
+  private saveAfterFirstMonster(): void {
+    this.firstMonsterDefeated = true
+    this.saveCheckpoint('after-first-monster')
+  }
+
+  private saveCheckpoint(checkpoint: CheckpointName): void {
+    this.checkpointStore.save({
+      checkpoint,
+      x: this.player.x,
+      y: this.player.y,
+      remainingDistanceKm: this.remainingDistanceKm,
+      firstMonsterDefeated: this.firstMonsterDefeated,
+    })
   }
 
   private drawTemporaryMap(): void {

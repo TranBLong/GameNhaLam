@@ -39,6 +39,8 @@ export const MIND_INTERFERENCE_SHAKE_INTENSITY = 0.002
 
 export const GLOCK_DAMAGE = 100
 export const GLOCK_RANGE_PX = 800
+// TODO: SPEC does not define flashlight range; temporarily use Glock range.
+export const FLASHLIGHT_RANGE_PX = GLOCK_RANGE_PX
 export const GLOCK_MAGAZINE_SIZE = 15
 export const GLOCK_FIRE_INTERVAL_SECONDS = 0.4
 export const GLOCK_RELOAD_SECONDS = 3
@@ -49,6 +51,7 @@ export const MONSTER_MAX_HP = 50
 export const MONSTER_DETECTION_RADIUS_PX = 32
 export const MONSTER_WAVE_CHANCE_PERCENT = 85
 export const MONSTER_CHARGE_CHANCE_PERCENT = 15
+export const MONSTER_WAVE_HP_MULTIPLIER = 3
 export const MONSTER_WAVE_CHARGE_SECONDS = 3
 export const MONSTER_WAVE_RANGE_PX = 80
 export const MONSTER_WAVE_RECOVERY_SECONDS = 3
@@ -62,6 +65,7 @@ export const MONSTER_CHARGE_DAMAGE = 50
 export const MONSTER_CHARGE_RECOVERY_SECONDS = 3
 
 export const WEAKEST_MAX_HP = 500
+export const WEAKEST_WAVE_HP_MULTIPLIER = 1
 
 export const ITEM_WEIGHTS_KG = {
   food: 0.5,
@@ -76,8 +80,12 @@ export const AMMO_PER_MAGAZINE = 15
 export const FUEL_CAN_CAPACITY_LITERS = 5
 export const CAR_FUEL_TANK_LITERS = 40
 export const CAR_KILOMETERS_PER_LITER = 10
+// TODO: SPEC does not define the car charging rate; mirror phone battery drain.
+export const CAR_PHONE_CHARGE_PERCENT_PER_SECOND =
+  PLAYER_INITIAL_BATTERY / BATTERY_FULL_DURATION_SECONDS
 export const CHAPTER1_INITIAL_DISTANCE_KM = 500
 export const CHAPTER1_DESTINATION_DISTANCE_KM = 53
+export const CHAPTER1_SAVE_STORAGE_KEY = 'game-nha-lam-chapter1'
 export const WALK_SPEED_KM_PER_HOUR = 4
 export const RUN_SPEED_KM_PER_HOUR = 8
 export const CAR_SPEED_KM_PER_HOUR = 80
