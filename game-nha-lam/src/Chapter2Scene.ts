@@ -6,6 +6,7 @@ import { createChapter2Systems } from './chapter2/Chapter2Systems'
 import type { Chapter2Systems } from './chapter2/Chapter2Systems'
 import { drawTemporaryMap } from './TemporaryMap'
 import { ProgressStore } from './ProgressStore'
+import { ChapterEntryStore } from './ChapterEntryStore'
 import {
   Chapter2CheckpointStore,
   isChapter2Checkpoint,
@@ -147,6 +148,9 @@ export class Chapter2Scene extends Phaser.Scene {
       state,
       worldItems: this.systems.inventory.remainingWorldItems,
     })
+    if (checkpoint === 'chapter-start') {
+      new ChapterEntryStore().saveIfMissing(2, this.incomingState ?? state)
+    }
   }
 
   private finishChapter(): void {

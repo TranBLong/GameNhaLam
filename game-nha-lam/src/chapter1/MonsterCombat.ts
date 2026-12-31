@@ -32,6 +32,8 @@ export type MonsterActor = {
 type Gunshot = { start: Phaser.Math.Vector2; end: Phaser.Math.Vector2; damage: number }
 
 export class MonsterCombat {
+  private chargeTarget?: Phaser.Math.Vector2
+
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
@@ -50,15 +52,17 @@ export class MonsterCombat {
   }
 
   startWaveCharge(): void {
+    this.chargeTarget = undefined
     this.monster.state = 'wave-charge'
     this.monster.timer = MONSTER_WAVE_CHARGE_SECONDS
     this.monster.hp *= this.waveHealthMultiplier
     this.monster.warning.setVisible(true)
   }
 
-  startChargePrepare(): void {
+  startChargePrepare(target?: Phaser.Math.Vector2, prepareSeconds = MONSTER_CHARGE_PREPARE_SECONDS): void {
     this.monster.state = 'charge-prepare'
-    this.monster.timer = MONSTER_CHARGE_PREPARE_SECONDS
+    this.monster.timer = prepareSeconds
+    this.chargeTarget = target?.clone()
   }
 
   update(deltaSeconds: number): void {
@@ -98,9 +102,11 @@ export class MonsterCombat {
     if (this.monster.timer > 0) {
       return
     }
+    const target = this.chargeTarget ??
+      new Phaser.Math.Vector2(this.player.x, this.player.y)
     const direction = new Phaser.Math.Vector2(
-      this.player.x - this.monster.root.x,
-      this.player.y - this.monster.root.y,
+      target.x - this.monster.root.x,
+      target.y - this.monster.root.y,
     )
     const distance = direction.length()
     if (distance > 0) {
@@ -120,6 +126,7 @@ export class MonsterCombat {
     }
     this.monster.state = 'charge-recover'
     this.monster.timer = MONSTER_CHARGE_RECOVERY_SECONDS
+    this.chargeTarget = undefined
   }
 
   private updateRecovery(deltaSeconds: number): void {

@@ -16,7 +16,7 @@ if (!app) {
 
 app.innerHTML = '<div id="game"></div>'
 
-new Phaser.Game({
+const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
   width: GAME_WIDTH,
@@ -43,4 +43,17 @@ new Phaser.Game({
     Chapter3Scene,
     Chapter4Scene,
   ],
+})
+
+const returnToMenu = (event: KeyboardEvent): void => {
+  if (event.code !== 'Escape') return
+  const activeScene = game.scene.getScenes<Phaser.Scene[]>(true)[0]
+  if (!activeScene || activeScene.scene.key === 'MainMenu') return
+  event.preventDefault()
+  activeScene.scene.start('MainMenu')
+}
+
+window.addEventListener('keydown', returnToMenu)
+game.events.once(Phaser.Core.Events.DESTROY, () => {
+  window.removeEventListener('keydown', returnToMenu)
 })

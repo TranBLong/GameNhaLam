@@ -93,8 +93,9 @@ export class ChapterSelectScene extends Phaser.Scene {
     ).setOrigin(0.5).setDepth(21).setInteractive({ useHandCursor: true })
     start.on('pointerdown', () => {
       if (!this.progress.isUnlocked(chapter)) return
+      const entryState = this.progress.chapterStartData(chapter)
       this.progress.startChapter(chapter)
-      this.scene.start(`Chapter${chapter}`, this.progress.chapterStartData(chapter))
+      this.scene.start(`Chapter${chapter}`, entryState)
     })
     cancel.on('pointerdown', () => {
       panel.destroy()

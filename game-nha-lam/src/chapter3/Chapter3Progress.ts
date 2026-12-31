@@ -2,6 +2,7 @@ import type Phaser from 'phaser'
 import type { ChapterRunState } from '../ChapterRunState'
 import type { Chapter3Checkpoint } from './Chapter3CheckpointStore'
 import { Chapter3CheckpointStore } from './Chapter3CheckpointStore'
+import { ChapterEntryStore } from '../ChapterEntryStore'
 import { ProgressStore } from '../ProgressStore'
 import type { Chapter3Systems } from './Chapter3Systems'
 import type { Chapter3Environment } from './Chapter3Environment'
@@ -37,7 +38,12 @@ export class Chapter3Progress {
     systems: Chapter3Systems,
     environment: Chapter3Environment,
   ): void {
-    if (checkpoint === 'chapter-complete') new ProgressStore().complete(3)
+    if (checkpoint === 'chapter-start') new ChapterEntryStore().saveIfMissing(3, this.runState(systems))
+    if (checkpoint === 'chapter-complete') {
+      const progression = new ProgressStore()
+      progression.complete(3)
+      progression.saveChapterEntry(4, this.runState(systems))
+    }
     this.store.save({
       checkpoint,
       x: player.x,

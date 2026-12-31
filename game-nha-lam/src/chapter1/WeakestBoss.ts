@@ -2,6 +2,7 @@ import Phaser from 'phaser'
 import type { PhoneSystem } from './PhoneSystem'
 import { MonsterCombat } from './MonsterCombat'
 import type { MonsterActor } from './MonsterCombat'
+import { isBossPlayerDetected } from '../BossDetection'
 import {
   MAP_HEIGHT,
   MAP_WIDTH,
@@ -9,7 +10,6 @@ import {
   MONSTER_DETECTION_RADIUS_PX,
   MONSTER_WAVE_CHANCE_PERCENT,
   MONSTER_WAVE_RANGE_PX,
-  WEAKEST_AGGRO_RADIUS_PX,
   PLAYER_MAX_MIND,
   ROAD_Y,
   WEAKEST_MAX_HP,
@@ -64,8 +64,7 @@ export class WeakestBoss {
   }
 
   get isEnteringBossArea(): boolean {
-    return !this.activated &&
-      this.player.x >= this.spawnX - WEAKEST_AGGRO_RADIUS_PX
+    return !this.activated && isBossPlayerDetected(this.boss.root, this.player)
   }
 
   get status(): string {
@@ -77,7 +76,8 @@ export class WeakestBoss {
   }
 
   update(deltaSeconds: number): void {
-    if (!this.activated && this.isEnteringBossArea) {
+    const playerDetected = isBossPlayerDetected(this.boss.root, this.player)
+    if (!this.activated && playerDetected) {
       this.activated = true
     }
     if (!this.activated || this.boss.state === 'dead') return
@@ -85,6 +85,7 @@ export class WeakestBoss {
       this.combat.update(deltaSeconds)
       return
     }
+    if (!playerDetected) return
     const direction = new Phaser.Math.Vector2(
       this.player.x - this.boss.root.x,
       this.player.y - this.boss.root.y,

@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
 import type { PhoneSystem } from '../chapter1/PhoneSystem'
+import { isBossPlayerDetected } from '../BossDetection'
 import { distanceToSegment, segmentIntersectsCircle } from './CombatGeometry'
 import {
   BEAST_BOSS_MAX_HP, BEAST_BOSS_SPEED_PX_PER_SECOND, BEAST_CHARGE_CHANCE_PERCENT,
@@ -8,7 +9,7 @@ import {
   BEAST_WAVE_EFFECT_RADIUS_PX, BEAST_WAVE_RANGE_PX, BEAST_WAVE_RECOVERY_SECONDS,
   CHAPTER_EXIT_MARGIN_PLAYER_WIDTHS, MAP_HEIGHT, MAP_WIDTH, MONSTER_CHARGE_DAMAGE,
   MONSTER_STUN_BRAIN_GAIN_PERCENT, MONSTER_STUN_MAX_SECONDS, MONSTER_STUN_MIN_SECONDS,
-  MONSTER_HITBOX_RADIUS_PX, ROAD_Y, WEAKEST_AGGRO_RADIUS_PX,
+  MONSTER_HITBOX_RADIUS_PX,   ROAD_Y,
 } from '../config'
 
 type BeastState = 'hunt' | 'charge-prepare' | 'charge' | 'charge-rest' | 'wave-charge' | 'wave-rest' | 'dead'
@@ -52,8 +53,7 @@ export class BeastBoss {
   }
 
   get isEnteringBossArea(): boolean {
-    return !this.activated &&
-      this.player.x >= this.root.x - WEAKEST_AGGRO_RADIUS_PX
+    return !this.activated && isBossPlayerDetected(this.root, this.player)
   }
 
   get status(): string {
@@ -67,7 +67,8 @@ export class BeastBoss {
   }
 
   update(deltaSeconds: number): void {
-    if (!this.activated && this.isEnteringBossArea) this.activated = true
+    const playerDetected = isBossPlayerDetected(this.root, this.player)
+    if (!this.activated && playerDetected) this.activated = true
     if (!this.activated || this.state === 'dead') return
     if (this.state === 'charge-prepare') {
       this.updateTimer(deltaSeconds, () => this.beginCharge())
@@ -85,6 +86,7 @@ export class BeastBoss {
       this.updateTimer(deltaSeconds, () => { this.state = 'hunt' })
       return
     }
+    if (!playerDetected) return
     const direction = new Phaser.Math.Vector2(
       this.player.x - this.root.x,
       this.player.y - this.root.y,

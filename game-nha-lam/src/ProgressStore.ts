@@ -7,6 +7,8 @@ import {
 import { CheckpointStore } from './chapter1/CheckpointStore'
 import { Chapter2CheckpointStore } from './chapter2/Chapter2CheckpointStore'
 import { Chapter3CheckpointStore } from './chapter3/Chapter3CheckpointStore'
+import { ChapterEntryStore } from './ChapterEntryStore'
+import type { ChapterRunState } from './ChapterRunState'
 
 export type ResumeTarget = { scene: string; data?: unknown } | undefined
 type ProgressData = { unlocked: number[]; completed: number[] }
@@ -15,6 +17,7 @@ export class ProgressStore {
   private readonly chapter1 = new CheckpointStore()
   private readonly chapter2 = new Chapter2CheckpointStore()
   private readonly chapter3 = new Chapter3CheckpointStore()
+  private readonly entries = new ChapterEntryStore()
 
   hasSave(): boolean {
     return !!this.chapter1.load() || !!this.chapter2.load() || !!this.chapter3.load()
@@ -64,7 +67,21 @@ export class ProgressStore {
   }
 
   chapterStartData(chapter: number): unknown {
+    const savedEntry = this.entries.load(chapter)
+    if (savedEntry) return savedEntry
+    if (chapter === 2) {
+      const checkpoint = this.chapter2.load()
+      return checkpoint?.checkpoint === 'chapter-start' ? checkpoint.state : undefined
+    }
+    if (chapter === 3) {
+      const checkpoint = this.chapter3.load()
+      return checkpoint?.checkpoint === 'chapter-start' ? checkpoint.state : undefined
+    }
     return chapter === 4 ? this.chapter3.load()?.state : undefined
+  }
+
+  saveChapterEntry(chapter: number, state: ChapterRunState): void {
+    this.entries.saveIfMissing(chapter, state)
   }
 
   complete(chapter: number): void {
@@ -96,6 +113,7 @@ export class ProgressStore {
       localStorage.removeItem(CHAPTER2_SAVE_STORAGE_KEY)
       localStorage.removeItem(CHAPTER3_SAVE_STORAGE_KEY)
       localStorage.removeItem(PROGRESSION_STORAGE_KEY)
+      this.entries.reset()
     } catch (error) {
       console.error('Không thể xóa tiến trình đã lưu.', error)
     }
