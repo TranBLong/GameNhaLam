@@ -176,7 +176,7 @@ export class PhoneSystem {
     ) return
     this.toggleMusic()
   }
-  private stopMusic(): void {
+  stopMusic(): void {
     this.musicEnabled = false
     this.musicAudio.pause()
     this.musicAudio.currentTime = 0

@@ -48,6 +48,7 @@ export class MonsterCombat {
     private readonly canTakeDamage: () => boolean = () => true,
     private readonly applyDamage?: (damage: number) => boolean,
     private readonly waveStunDuration?: number,
+    private readonly destroyOnDefeat = true,
   ) {
     scene.events.on('gunshot', this.onGunshot, this)
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.onShutdown, this)
@@ -167,7 +168,7 @@ export class MonsterCombat {
         : (this.monster.hp -= shot.damage) <= 0
       if (defeated) {
         this.monster.state = 'dead'
-        this.monster.root.destroy()
+        if (this.destroyOnDefeat) this.monster.root.destroy()
         this.scene.events.emit(this.defeatedEvent)
         this.destroy()
         return

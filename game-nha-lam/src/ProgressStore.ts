@@ -3,6 +3,7 @@ import {
   CHAPTER2_SAVE_STORAGE_KEY,
   CHAPTER3_SAVE_STORAGE_KEY,
   CHAPTER4_SAVE_STORAGE_KEY,
+  CHAPTER5_SAVE_STORAGE_KEY,
   PROGRESSION_STORAGE_KEY,
 } from './config'
 import { CheckpointStore } from './chapter1/CheckpointStore'
@@ -11,6 +12,7 @@ import { Chapter3CheckpointStore } from './chapter3/Chapter3CheckpointStore'
 import { ChapterEntryStore } from './ChapterEntryStore'
 import type { ChapterRunState } from './ChapterRunState'
 import { Chapter4CheckpointStore } from './chapter4/Chapter4CheckpointStore'
+import { Chapter5CheckpointStore } from './chapter5/Chapter5CheckpointStore'
 
 export type ResumeTarget = { scene: string; data?: unknown } | undefined
 type ProgressData = { unlocked: number[]; completed: number[] }
@@ -20,11 +22,14 @@ export class ProgressStore {
   private readonly chapter2 = new Chapter2CheckpointStore()
   private readonly chapter3 = new Chapter3CheckpointStore()
   private readonly chapter4 = new Chapter4CheckpointStore()
+  private readonly chapter5 = new Chapter5CheckpointStore()
   private readonly entries = new ChapterEntryStore()
 
   hasSave(): boolean {
-    return !!this.chapter1.load() || !!this.chapter2.load() ||
-      !!this.chapter3.load() || !!this.chapter4.load()
+    return !this.isCompleted(5) && (
+      !!this.chapter1.load() || !!this.chapter2.load() ||
+      !!this.chapter3.load() || !!this.chapter4.load() || !!this.chapter5.load()
+    )
   }
 
   isUnlocked(chapter: number): boolean {
@@ -45,6 +50,8 @@ export class ProgressStore {
   }
 
   currentChapter(): number {
+    if (this.isCompleted(5)) return 5
+    if (this.chapter5.load()) return 5
     const chapter4 = this.chapter4.load()
     if (chapter4) return chapter4.phase === 'complete' ? 5 : 4
     const chapter3 = this.chapter3.load()
@@ -57,6 +64,9 @@ export class ProgressStore {
   }
 
   resumeTarget(): ResumeTarget {
+    if (this.isCompleted(5)) return undefined
+    const chapter5 = this.chapter5.load()
+    if (chapter5) return { scene: 'Chapter5', data: chapter5 }
     const chapter4 = this.chapter4.load()
     if (chapter4) {
       return chapter4.phase === 'complete'
@@ -94,9 +104,8 @@ export class ProgressStore {
       return this.chapter4.load() ?? this.chapter3.load()?.state
     }
     if (chapter === 5) {
-      return this.chapter4.load()?.phase === 'complete'
-        ? this.chapter4.load()
-        : this.entries.load(5)
+      return this.chapter5.load() ?? this.entries.load(5) ??
+        (this.chapter4.load()?.phase === 'complete' ? this.chapter4.load() : undefined)
     }
     return undefined
   }
@@ -118,6 +127,7 @@ export class ProgressStore {
       1: CHAPTER1_SAVE_STORAGE_KEY,
       2: CHAPTER2_SAVE_STORAGE_KEY,
       3: CHAPTER3_SAVE_STORAGE_KEY,
+      5: CHAPTER5_SAVE_STORAGE_KEY,
     }
     const key = keys[chapter]
     if (!key) return
@@ -134,6 +144,7 @@ export class ProgressStore {
       localStorage.removeItem(CHAPTER2_SAVE_STORAGE_KEY)
       localStorage.removeItem(CHAPTER3_SAVE_STORAGE_KEY)
       localStorage.removeItem(CHAPTER4_SAVE_STORAGE_KEY)
+      localStorage.removeItem(CHAPTER5_SAVE_STORAGE_KEY)
       localStorage.removeItem(PROGRESSION_STORAGE_KEY)
       this.entries.reset()
     } catch (error) {

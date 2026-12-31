@@ -37,6 +37,7 @@ export class PlayerControls {
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
+    private readonly speedMultiplier = 1,
   ) {
     const keyboard = scene.input.keyboard
     if (!keyboard) {
@@ -115,9 +116,10 @@ export class PlayerControls {
       y: this.appliedMovement.y,
       isMoving: this.appliedMovement.lengthSq() > 0,
       speedPxPerSecond: sprinting
-        ? PLAYER_RUN_SPEED_PX_PER_SECOND
-        : PLAYER_SPEED_PX_PER_SECOND,
-      speedKmPerHour: sprinting ? RUN_SPEED_KM_PER_HOUR : WALK_SPEED_KM_PER_HOUR,
+        ? PLAYER_RUN_SPEED_PX_PER_SECOND * this.speedMultiplier
+        : PLAYER_SPEED_PX_PER_SECOND * this.speedMultiplier,
+      speedKmPerHour: (sprinting ? RUN_SPEED_KM_PER_HOUR : WALK_SPEED_KM_PER_HOUR) *
+        this.speedMultiplier,
     }
   }
 

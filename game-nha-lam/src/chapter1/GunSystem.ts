@@ -33,6 +33,7 @@ export class GunSystem {
     private readonly isInputBlocked: () => boolean,
     private readonly isGameOver: () => boolean,
     initialState?: GunState,
+    private readonly fireIntervalSeconds = GLOCK_FIRE_INTERVAL_SECONDS,
   ) {
     if (initialState) {
       this.hasGun = initialState.hasGun
@@ -130,7 +131,7 @@ export class GunSystem {
     const now = this.scene.time.now
     if (
       this.lastShotAt !== undefined &&
-      now - this.lastShotAt < GLOCK_FIRE_INTERVAL_SECONDS * 1000
+      now - this.lastShotAt < this.fireIntervalSeconds * 1000
     ) {
       return
     }

@@ -9,6 +9,7 @@ export class FlashlightSystem {
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly player: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody,
+    private readonly rangeMultiplier = 1,
   ) {
     const keyboard = scene.input.keyboard
     if (!keyboard) throw new Error('Keyboard input is unavailable')
@@ -34,7 +35,13 @@ export class FlashlightSystem {
     const half = Phaser.Math.DegToRad(FLASHLIGHT_ANGLE_DEG / 2)
 
     this.glow.fillStyle(0xffdf8a, 0.25)
-    this.glow.slice(this.player.x, this.player.y, FLASHLIGHT_RANGE_PX, angle - half, angle + half)
+    this.glow.slice(
+      this.player.x,
+      this.player.y,
+      FLASHLIGHT_RANGE_PX * this.rangeMultiplier,
+      angle - half,
+      angle + half,
+    )
     this.glow.fillPath()
   }
 }
